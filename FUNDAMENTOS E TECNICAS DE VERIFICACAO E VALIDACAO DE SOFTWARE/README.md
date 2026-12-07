@@ -109,6 +109,30 @@ Introduz os conceitos de controle e garantia da qualidade de software, conceitua
 
 ---
 
+## 📂 Estrutura de Pastas e Arquivos
+
+| Pasta / Arquivo | Conteúdo |
+| :--- | :--- |
+| `01 - Plano de Ensino/` | Documentos do plano de ensino da disciplina. |
+| `02 - Slides das Aulas/` | Slides apresentados em aula. |
+| `03 - Transcricoes/` | Transcrições e anotações das aulas. |
+| `04 - Material Complementar/` | Materiais de apoio e leitura complementar. |
+| `05 - Atividade 04 - RTF (Time 31)/` | Artefatos da Atividade 04 — Revisão Técnica Formal (Time 31). |
+| `06 - Site de Estudo/` | Materiais e versão estática do site de estudos. |
+| `07 - Simulado P2/` | Simulados preparatórios para a P2. |
+| `08 - Resumao P2/` | Resumão consolidado de V&V para a P2. |
+| `09 - Prompt para IA/` | Prompts de apoio ao estudo da disciplina. |
+| `site-estudo-vv/` | Aplicação web interativa de estudo de V&V. |
+| `Aulas_10_a_15_Explicadas_P2.pdf` | Guia explicativo das aulas 10 a 15 em PDF. |
+| `Aula_01_Slides_Interativos_VV.html` | Slides interativos em HTML da Aula 01. |
+| `Guia_Completo_P2_Mobile.pdf` | Guia completo para P2 formatado para leitura mobile. |
+| `Simulados_P2_Completos.pdf` | Caderno completo de simulados P2 em PDF. |
+| `Simulado_Interativo_P2.html` | Simulado interativo em HTML para a P2. |
+| `CALENDARIO_AULAS.txt` | Calendário de aulas da disciplina. |
+| `Plano_de_Ensino.txt` | Plano de ensino em texto. |
+
+---
+
 **Disciplina:** 12544 - FUNDAMENTOS E TÉCNICAS DE VERIFICAÇÃO E VALIDAÇÃO DE SOFTWARE  
 **Curso:** 21813 - ENGENHARIA DE SOFTWARE  
 **Período:** 2026/2

@@ -24,18 +24,84 @@
 
 | Diretório | Conteúdo Principal |
 | :--- | :--- |
-| **`PARADIGMA E PROGRAMACAO ORIENTADA A OBJETOS/`** | Aulas, apostilas, exercícios em Java, implementações de filas e estruturas genéricas, provas antigas e pasta `Estudos_Java`. |
-| **`ESTUDOS DE BANCO DE DADOS II/`** | Práticas, dicionário de dados, scripts de consultas e minicurso de PL/SQL (`PLSQL-Minicurso` com `%ROWTYPE` e tipos customizados). |
-| **`FUNDAMENTOS DE SISTEMAS OPERACIONAIS/`** | Slides, transcrições e guias (processos, threads, escalonamento, sincronização, E/S e paginação), listas, simulados e materiais do Seminário de SO (`demo_crowdstrike_sim.c`, roteiro, slides e scripts). |
-| **`ANALISE E PROJETO DE SISTEMAS II/`** | Modelos Astah (`.asta`), diagramas exportados (classes, sequência, máquina de estados, atividades e comunicação) e exercícios de modelagem UML. |
-| **`FUNDAMENTOS E TECNICAS DE VERIFICACAO E VALIDACAO DE SOFTWARE/`** | Plano de ensino, calendário, materiais da disciplina e aplicação web de estudo (`site-estudo-vv`). |
-| **`INTRODUCAO AS TECNOLOGIAS PARA WEB/`** | Laboratórios HTML5, CSS3, JavaScript, Fetch API (`atv06-viacep`), APIs em Node/TypeScript (`api-Musica`) e projetos de estudo e simulados. |
-| **`NOCOES DE CALCULO DIFERENCIAL E INTEGRAL/`** | Plano de ensino, unidades, slides de aulas (funções, limites, derivadas e integrais), listas de exercícios, resumos e simulados. |
-| **`PROJETO INTEGRADOR IV - ENGENHARIA DE SOFTWARE/`** | Apresentação, testes OO e documentos do projeto **AlugaMáquina**. |
-| **`PROJETO INTEGRADOR II - DEVTRACK/`** | Formulário de registro de atividades autônomas e documentos de apoio do projeto **DevTrack**. |
-| **`PROVAS E MATERIAIS GERAIS/`** | Caderno consolidado `Provas da Turma.pdf` e transcrições gerais de provas antigas. |
-| **`FILOSOFIA, INFORMACAO E SOCIEDADE/`** | Pasta estrutural da disciplina. |
-| **`IDEACAO E VALIDACAO DE PRODUTOS DE SOFTWARE/`** | Pasta estrutural da disciplina. |
+| [**`PARADIGMA E PROGRAMACAO ORIENTADA A OBJETOS/`**](./PARADIGMA%20E%20PROGRAMACAO%20ORIENTADA%20A%20OBJETOS/) | Aulas, apostilas, exercícios em Java, implementações de filas e estruturas genéricas, provas antigas e pasta `Estudos_Java`. |
+| [**`ESTUDOS DE BANCO DE DADOS II/`**](./ESTUDOS%20DE%20BANCO%20DE%20DADOS%20II/) | Práticas, dicionário de dados, scripts de consultas e minicurso de PL/SQL (`PLSQL-Minicurso` com `%ROWTYPE` e tipos customizados). |
+| [**`FUNDAMENTOS DE SISTEMAS OPERACIONAIS/`**](./FUNDAMENTOS%20DE%20SISTEMAS%20OPERACIONAIS/) | Slides, transcrições e guias (processos, threads, escalonamento, sincronização, E/S e paginação), listas, simulados e materiais do Seminário de SO (`demo_crowdstrike_sim.c`, roteiro, slides e scripts). |
+| [**`ANALISE E PROJETO DE SISTEMAS II/`**](./ANALISE%20E%20PROJETO%20DE%20SISTEMAS%20II/) | Modelos Astah (`.asta`), diagramas exportados (classes, sequência, máquina de estados, atividades e comunicação) e exercícios de modelagem UML. |
+| [**`FUNDAMENTOS E TECNICAS DE VERIFICACAO E VALIDACAO DE SOFTWARE/`**](./FUNDAMENTOS%20E%20TECNICAS%20DE%20VERIFICACAO%20E%20VALIDACAO%20DE%20SOFTWARE/) | Plano de ensino, calendário, materiais da disciplina e aplicação web de estudo (`site-estudo-vv`). |
+| [**`INTRODUCAO AS TECNOLOGIAS PARA WEB/`**](./INTRODUCAO%20AS%20TECNOLOGIAS%20PARA%20WEB/) | Laboratórios HTML5, CSS3, JavaScript, Fetch API (`atv06-viacep`), APIs em Node/TypeScript (`api-Musica`) e projetos de estudo e simulados. |
+| [**`NOCOES DE CALCULO DIFERENCIAL E INTEGRAL/`**](./NOCOES%20DE%20CALCULO%20DIFERENCIAL%20E%20INTEGRAL/) | Plano de ensino, unidades, slides de aulas (funções, limites, derivadas e integrais), listas de exercícios, resumos e simulados. |
+| [**`PROJETO INTEGRADOR IV - ENGENHARIA DE SOFTWARE/`**](./PROJETO%20INTEGRADOR%20IV%20-%20ENGENHARIA%20DE%20SOFTWARE/) | Apresentação, testes OO e documentos do projeto **AlugaMáquina**. |
+| [**`PROJETO INTEGRADOR II - DEVTRACK/`**](./PROJETO%20INTEGRADOR%20II%20-%20DEVTRACK/) | Formulário de registro de atividades autônomas e documentos de apoio do projeto **DevTrack**. |
+| [**`PROVAS E MATERIAIS GERAIS/`**](./PROVAS%20E%20MATERIAIS%20GERAIS/) | Caderno consolidado `Provas da Turma.pdf` e transcrições gerais de provas antigas. |
+| [**`FILOSOFIA, INFORMACAO E SOCIEDADE/`**](./FILOSOFIA,%20INFORMACAO%20E%20SOCIEDADE/) | Pasta estrutural da disciplina. |
+| [**`IDEACAO E VALIDACAO DE PRODUTOS DE SOFTWARE/`**](./IDEACAO%20E%20VALIDACAO%20DE%20PRODUTOS%20DE%20SOFTWARE/) | Pasta estrutural da disciplina. |
+
+---
+
+## 🗂️ Estrutura de Pastas e Subpastas
+
+```text
+Quarto-Semestre-ENG-de-Software/
+├── ANALISE E PROJETO DE SISTEMAS II/
+│   ├── 01 - Slides das Aulas/
+│   ├── 02 - Transcricoes/
+│   ├── 03 - Listas e Exercicios/
+│   ├── 04 - Modelos Astah (.asta)/
+│   ├── 05 - Imagens dos Diagramas/
+│   ├── 06 - Exercicio 02 - Sistema Restaurante/
+│   └── 07 - Exercicio 02 - Kauan (Restaurante)/
+├── ESTUDOS DE BANCO DE DADOS II/
+│   ├── PLSQL-Minicurso/
+│   ├── Pratica/
+│   └── Teorica/
+├── FILOSOFIA, INFORMACAO E SOCIEDADE/
+├── FUNDAMENTOS DE SISTEMAS OPERACIONAIS/
+│   ├── 01 - Slides das Aulas/
+│   ├── 02 - Transcricoes e Guias/
+│   ├── 03 - Listas e Exemplos Praticos/
+│   ├── 04 - Provas Antigas/
+│   └── 05 - Seminario SO/
+├── FUNDAMENTOS E TECNICAS DE VERIFICACAO E VALIDACAO DE SOFTWARE/
+│   ├── 01 - Plano de Ensino/
+│   ├── 02 - Slides das Aulas/
+│   ├── 03 - Transcricoes/
+│   ├── 04 - Material Complementar/
+│   ├── 05 - Atividade 04 - RTF (Time 31)/
+│   ├── 06 - Site de Estudo/
+│   ├── 07 - Simulado P2/
+│   ├── 08 - Resumao P2/
+│   ├── 09 - Prompt para IA/
+│   └── site-estudo-vv/
+├── IDEACAO E VALIDACAO DE PRODUTOS DE SOFTWARE/
+├── INTRODUCAO AS TECNOLOGIAS PARA WEB/
+│   ├── atv06-viacep/
+│   ├── course_files_export/
+│   ├── estudoP2/
+│   ├── estudoP3/
+│   └── simulado/
+├── NOCOES DE CALCULO DIFERENCIAL E INTEGRAL/
+│   ├── 01 - Plano de Ensino e Bibliografia/
+│   ├── 02 - Unidades e Apostilas/
+│   ├── 03 - Slides das Aulas/
+│   ├── 04 - Transcricoes e Resumos/
+│   ├── 05 - Listas de Exercicios/
+│   └── 06 - Provas Antigas e Simulados/
+├── PARADIGMA E PROGRAMACAO ORIENTADA A OBJETOS/
+│   ├── Aulas/
+│   ├── Estudos_Java/
+│   ├── Exercicios/
+│   ├── Jogo Da Velha/
+│   ├── Pratica/
+│   ├── Prova/
+│   ├── Simulado/
+│   ├── Sintaxe/
+│   ├── Teorica/
+│   └── treino_p2/
+├── PROJETO INTEGRADOR II - DEVTRACK/
+├── PROJETO INTEGRADOR IV - ENGENHARIA DE SOFTWARE/
+└── PROVAS E MATERIAIS GERAIS/
+```
 
 ---
 

@@ -91,10 +91,18 @@ Onde:
 
 ---
 
-## 📂 ARQUIVOS DISPONÍVEIS
+## 📂 Estrutura de Pastas e Arquivos
 
-- `Plano_de_Ensino.txt` - Plano completo da disciplina
-- `Aula_01_Funcoes_1Grau.txt` - Aula 1: Funções de 1º Grau
+| Pasta / Arquivo | Conteúdo |
+| :--- | :--- |
+| `01 - Plano de Ensino e Bibliografia/` | Plano de ensino em apresentação e lista bibliográfica. |
+| `02 - Unidades e Apostilas/` | Apostilas e unidades teóricas (Funções, Integrais). |
+| `03 - Slides das Aulas/` | Slides das aulas (Funções, Limites, Derivadas, Regra da Cadeia, Otimização e Integrais). |
+| `04 - Transcricoes e Resumos/` | Transcrições de aulas e resumos de revisão. |
+| `05 - Listas de Exercicios/` | Listas de exercícios e resumos de derivadas, aplicações e revisão P1. |
+| `06 - Provas Antigas e Simulados/` | Provas antigas (`P1/`, `P2/`) e simulados completos para P2. |
+| `Aula_01_Funcoes_1Grau.txt` | Resumo em texto da Aula 1 (Funções de 1º Grau). |
+| `Plano_de_Ensino.txt` | Plano completo da disciplina em texto. |
 
 ---
 

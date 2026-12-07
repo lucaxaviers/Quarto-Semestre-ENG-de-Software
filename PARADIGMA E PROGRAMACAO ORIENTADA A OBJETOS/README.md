@@ -261,12 +261,21 @@ public void setTelefone(String novoTelefone) {
 
 ---
 
-## 📂 ARQUIVOS DISPONÍVEIS
+## 📂 Estrutura de Pastas e Arquivos
 
-- `Aula_01_03-08-2026.txt` - Aula 1: Visão Geral
-- `Aula_02_Modelagem_Sistemas_OO.txt` - Aula 2: Modelagem de Sistemas
-- `CALENDARIO_AULAS.txt` - Calendário detalhado
-- `README.md` - Este arquivo
+| Pasta / Arquivo | Conteúdo |
+| :--- | :--- |
+| `Aulas/` | Materiais completos organizados em `0) PLANO DE ENSINO`, `1) APOSTILA`, `2) EXEMPLOS E EXERCÍCIOS`, `3) AULAS ASSÍNCRONAS MINISTRADAS`, `4) PROVAS` e `5) TRABALHOS (valendo nota)`. |
+| `Estudos_Java/` | Exercícios avulsos de estudo em Java (`Complexos.java`, `Vetor2d.java`, `VetorEspaco.java`). |
+| `Exercicios/` | Listas e códigos Java resolvidos separados por nível (`Facil/`, `Médio/`). |
+| `Jogo Da Velha/` | Projeto Jogo da Velha orientado a objetos (`Velha.java`, pacotes `jogador/` e `jogo/`). |
+| `Pratica/` | Laboratórios práticos da disciplina (`Aula 1/`, `Aula 3/Horario.java`). |
+| `Prova/` | Materiais de avaliação (`Prova 1/`, `Prova 2/` e `Provas Antigas (Fotos)/`). |
+| `Simulado/` | Exercícios de simulado em Java (`PadraoFila.java`). |
+| `Sintaxe/` | Cola e referência de sintaxe Java (`Clonador.java`, `Superclasse.java`, `Subclasse.java`, `NomeDaInterface.java` e guias `.md` de prova escrita). |
+| `Teorica/` | Anotações e roteiros teóricos das aulas (`Aula 1/`). |
+| `treino_p2/` | Implementações de treino para P2 (`Clonador.java`, `FilaGenerica.java`, `FilaPreferencialConsultavel.java`, `PadraoDeFilaPreferencial.java`). |
+| `Sintaxe.java` | Arquivo de referência rápida de sintaxe Java na raiz. |
 
 ---
 
