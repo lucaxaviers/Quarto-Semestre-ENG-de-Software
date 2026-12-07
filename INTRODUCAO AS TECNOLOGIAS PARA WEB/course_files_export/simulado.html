@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado - Tecnologias Web (Fetch, Oracle, Autenticação)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 0 auto; padding: 24px 16px; line-height: 1.5; }
+  fieldset { border: 1px solid #8886; border-radius: 8px; margin: 0 0 20px; padding: 16px; min-width: 0; }
+  legend { font-weight: 700; padding: 0 6px; }
+  p.enunciado { margin: 0 0 10px; }
+  pre { background: #8882; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  label { display: flex; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+  label:hover { background: #8881; }
+  label.certa { border-color: #2e9d57; background: #2e9d5722; }
+  label.errada { border-color: #d64545; background: #d6454522; }
+  .explicacao { margin-top: 10px; padding: 10px; border-left: 4px solid #3b82f6; background: #3b82f61a; }
+  button { font: inherit; padding: 10px 20px; border-radius: 6px; border: 0; background: #2563eb; color: #fff; cursor: pointer; margin-right: 8px; }
+  #resultado { font-size: 1.2rem; font-weight: 700; margin: 16px 0; }
+</style>
+</head>
+<body>
+<h1>Simulado - Introdução às Tecnologias Web</h1>
+<p>18 questões, 8 alternativas cada, uma correta. A ordem das alternativas muda a cada tentativa.</p>
+<form id="prova"></form>
+<div id="resultado" role="status"></div>
+<button type="button" id="corrigir">Corrigir</button>
+<button type="button" id="refazer">Refazer</button>
+
+<script>
+// Em cada questão, a PRIMEIRA alternativa é a correta (a tela embaralha).
+const questoes = [
+// ---------- Fetch (Aulas 08/09) ----------
+{ t: "Fetch", q: "Sobre a função fetch usada no frontend, assinale a alternativa correta.",
+  a: ["Ela envia a requisição HTTP, mas não atualiza a tela sozinha: o JavaScript precisa manipular o HTML com os dados recebidos.",
+      "Ela atualiza automaticamente a tabela HTML quando a resposta é um array.",
+      "Ela só consegue fazer requisições do tipo GET.",
+      "Ela devolve diretamente o objeto JavaScript, sem precisar chamar resposta.json().",
+      "Ela roda apenas no backend, dentro do Express.",
+      "Ela dispensa await ou Promises, pois é síncrona.",
+      "Ela substitui o CORS, liberando o acesso entre origens.",
+      "Ela grava os dados diretamente no banco Oracle."],
+  e: "fetch apenas busca ou envia dados. Quem atualiza a tela é o seu JavaScript." },
+{ t: "Fetch", q: "Qual opção está correta para cadastrar um aluno com fetch?",
+  a: ['method: "POST", header "Content-Type": "application/json" e body: JSON.stringify(aluno)',
+      'method: "POST", header "Content-Type": "text/html" e body: aluno',
+      'method: "GET", header "Content-Type": "application/json" e body: JSON.stringify(aluno)',
+      'method: "POST", header "Content-Type": "application/json" e body: JSON.parse(aluno)',
+      'method: "PUT", sem headers, e body: aluno.toString()',
+      'method: "POST", sem body, enviando os dados em req.params',
+      'method: "CREATE", header "Accept": "text/plain" e body: aluno',
+      'method: "POST", header "Content-Type": "application/json" e query: aluno'],
+  e: "JSON.stringify transforma o objeto em texto JSON e o Content-Type informa o formato. O backend lê em req.body." },
+{ t: "Fetch", q: "Considerando o código abaixo, o que acontece se a API responder com status 404 e um JSON com a propriedade mensagem?",
+  code: 'const resposta = await fetch(`${API_BASE_URL}/alunos/${ra}`);\nconst dados = await resposta.json();\nif (!resposta.ok) {\n  throw new Error(dados.mensagem || "Erro na requisição");\n}\nreturn dados;',
+  a: ["resposta.ok é false e a função lança um Error com a mensagem vinda da API.",
+      "resposta.ok é true, pois houve resposta do servidor, e os dados são retornados.",
+      "O fetch rejeita sozinho antes de chegar ao resposta.json().",
+      "A função retorna null sem lançar erro.",
+      'O erro sempre terá o texto "Erro na requisição", mesmo havendo dados.mensagem.',
+      "O navegador redireciona automaticamente para index.html.",
+      "resposta.json() é ignorado porque o status não é 200.",
+      "Ocorre um erro de CORS obrigatoriamente."],
+  e: "resposta.ok só é true em 200-299. fetch não rejeita por causa de 404, por isso a verificação manual." },
+{ t: "Fetch", q: "O frontend está em http://localhost:5500 e a API em http://localhost:3000, e o navegador bloqueia as chamadas. Qual a correção adotada na aula?",
+  a: ["Instalar o pacote cors no backend e usar app.use(cors()).",
+      "Adicionar app.use(express.json()) no frontend.",
+      "Trocar todos os fetch por JSON.stringify.",
+      "Instalar o pacote cors no navegador e importá-lo no HTML.",
+      "Nada precisa mudar, pois as duas são localhost e portanto têm a mesma origem.",
+      "Usar o método DELETE no lugar de GET.",
+      "Colocar await fora de uma função async.",
+      "Remover o header Content-Type de todas as respostas do banco."],
+  e: "Portas diferentes significam origens diferentes. O backend precisa autorizar o acesso." },
+{ t: "Fetch", q: 'Ao chamar listarAlunosApi("Ativo"), como o filtro chega ao backend?',
+  a: ["Pela URL /alunos?situacao=Ativo, lido em req.query.situacao.",
+      "Pela URL /alunos/Ativo, lido em req.query.situacao.",
+      "Pela URL /alunos?situacao=Ativo, lido em req.params.situacao.",
+      "No corpo do GET, lido em req.body.situacao.",
+      "Por um cookie chamado situacao.",
+      "Pelo header Content-Type, lido em req.headers.situacao.",
+      "Pela URL /alunos#Ativo, lido em req.query.situacao.",
+      "O filtro nunca chega ao backend, pois o fetch filtra a resposta sozinho."],
+  e: "O que vem depois de ? é query parameter (req.query). O :ra do caminho é req.params." },
+{ t: "Fetch", q: "Por que a função renderizarTabela faz tabela.innerHTML = \"\" antes do forEach?",
+  a: ["Para limpar as linhas antigas e evitar que os dados fiquem duplicados a cada recarregamento.",
+      "Para apagar os registros no backend antes de listar.",
+      "Para converter o array em JSON.",
+      "Para habilitar o CORS na tabela.",
+      "Porque o forEach só funciona em elementos vazios.",
+      "Para abrir o modal do Bootstrap.",
+      "Para enviar uma requisição DELETE de cada linha.",
+      "Para aguardar a resposta do fetch."],
+  e: "Como as linhas são adicionadas com +=, sem a limpeza a tabela acumula conteúdo." },
+
+// ---------- Oracle (Aula 10) ----------
+{ t: "Oracle", q: "Qual a principal mudança ao trocar o array em memória pela tabela alunos no Oracle?",
+  a: ["Os dados passam a persistir independentemente da execução do backend, mantendo a mesma interface HTTP.",
+      "O navegador passa a acessar o banco diretamente com usuário e senha.",
+      "Todas as rotas HTTP precisam mudar de nome.",
+      "Os dados passam a ser perdidos somente quando a página é atualizada.",
+      "O frontend passa a usar o driver oracledb.",
+      "O Express deixa de ser necessário.",
+      "As validações em execução deixam de existir, pois o TypeScript valida o JSON.",
+      "Os callbacks das rotas passam a ser obrigatoriamente síncronos."],
+  e: "HTTP liga frontend e API; o driver oracledb liga API e banco. As credenciais ficam no backend." },
+{ t: "Oracle", q: "Sobre as constraints da tabela alunos, qual associação está correta?",
+  a: ["UNIQUE no e-mail impede que dois alunos tenham o mesmo e-mail.",
+      "PRIMARY KEY no RA permite RA nulo, mas não repetido.",
+      "NOT NULL impede valores repetidos na coluna.",
+      "DEFAULT 'Ativo' substitui qualquer situação enviada no INSERT.",
+      "CHECK preenche automaticamente o semestre quando omitido.",
+      "UNIQUE restringe a situação aos quatro valores permitidos.",
+      "PRIMARY KEY gera o RA automaticamente por sequência neste exemplo.",
+      "As constraints só funcionam se a API também validar os dados."],
+  e: "DEFAULT só age quando a coluna é omitida. O RA é informado no cadastro, sem sequência nem IDENTITY." },
+{ t: "Oracle", q: "Qual é o papel de conn.close() dentro do bloco finally nas rotas?",
+  a: ["Devolver a conexão ao pool, mesmo quando há return ou erro.",
+      "Encerrar o pool inteiro após cada requisição.",
+      "Confirmar (COMMIT) o INSERT executado.",
+      "Desfazer a transação sempre.",
+      "Desligar o servidor Express.",
+      "Executar somente quando o SELECT dá certo.",
+      "Apagar o arquivo .env da memória.",
+      "Criar uma nova conexão para a próxima rota."],
+  e: "Com pool, close() na conexão devolve a conexão. Quem encerra o pool é closePool()." },
+{ t: "Oracle", q: "Um INSERT executado pela API com conn.execute(sql, binds, ...) precisa ser confirmado ao concluir. O que deve ir no terceiro argumento?",
+  a: ["{ autoCommit: true }", "{ commit: \"auto\" }", "{ poolMax: 10 }", "{ outFormat: true }",
+      "{ ra, nome, email }", "{ autoClose: true }", "{ rowsAffected: 1 }", "{ persist: true }"],
+  e: "autoCommit: true confirma a alteração. Os valores vão no segundo argumento (binds)." },
+{ t: "Oracle", q: "O frontend recebe as propriedades RA e NOME em maiúsculas, mas espera aluno.ra e aluno.nome. Qual a solução?",
+  a: ['Usar aliases com aspas duplas, como SELECT ra AS "ra", nome AS "nome".',
+      "Apenas definir OUT_FORMAT_OBJECT, que já converte os nomes para minúsculas.",
+      "Escrever SELECT ra AS ra, nome AS nome, sem aspas.",
+      "Usar autoCommit: true no SELECT.",
+      "Adicionar UNIQUE nas colunas.",
+      "Aumentar o poolMax.",
+      "Usar aspas simples: SELECT ra AS 'RA'.",
+      "Habilitar cors() novamente."],
+  e: "OUT_FORMAT_OBJECT faz as linhas virarem objetos, mas não muda as letras. O alias entre aspas duplas preserva o nome exato." },
+{ t: "Oracle", q: "Na versão da Aula 10, o que acontece em DELETE /alunos/:ra quando o aluno existe?",
+  a: ["Executa um UPDATE para situacao = 'Inativo' e responde 200 com mensagem e aluno.",
+      "Executa DELETE FROM alunos e responde 204 sem corpo.",
+      "Executa DELETE FROM alunos e responde 200 com um array vazio.",
+      "Executa um UPDATE para situacao = 'Inativo' e responde 201 apenas com o aluno.",
+      "Executa um INSERT em uma tabela de inativos.",
+      "Altera a situação para 'Trancado' e responde 200.",
+      "Remove o aluno apenas do array em memória.",
+      "Responde 404, pois a exclusão lógica não altera linhas."],
+  e: "É exclusão lógica: a linha continua na tabela. Se rowsAffected for 0, a resposta é 404." },
+
+// ---------- Autenticação (Aula 11) ----------
+{ t: "Autenticação", q: "Maria (perfil Consulta) fez login corretamente e tenta cadastrar um aluno. Qual o resultado?",
+  a: ["403, pois está autenticada, mas não tem permissão para a operação.",
+      "401, pois todo usuário sem perfil Admin é considerado não autenticado.",
+      "201, pois qualquer usuário autenticado pode cadastrar.",
+      "400, pois o perfil não foi enviado no body.",
+      "404, pois a rota não existe para o perfil Consulta.",
+      "200, mas o INSERT é feito sem COMMIT.",
+      "500, pois a sessão é destruída.",
+      "302 para a tela de login, encerrando a sessão."],
+  e: "401 = sem sessão válida (exigirLogin). 403 = autenticado sem permissão (exigirAdmin)." },
+{ t: "Autenticação", q: "Com express-session, onde ficam os dados do usuário logado e o que vai no cookie portal.sid?",
+  a: ["Os dados ficam no servidor; o cookie leva o identificador assinado da sessão.",
+      "Os dados e a senha ficam no cookie; o servidor não guarda nada.",
+      "O hash da senha fica no cookie e é comparado a cada requisição.",
+      "Os dados ficam no localStorage; o cookie leva a senha.",
+      "Os dados ficam em uma variável global do primeiro HTML.",
+      "O cookie leva o perfil, que o usuário pode escolher.",
+      "A sessão fica na tabela alunos; o cookie leva o RA.",
+      "O cookie leva o SESSION_SECRET."],
+  e: "Senha e hash ficam fora da sessão e das respostas. O SESSION_SECRET fica só no ambiente do servidor." },
+{ t: "Autenticação", q: "Considere a string bcrypt $2b$12$... Qual afirmação é correta?",
+  a: ["O 12 é o fator de custo, e o salt está incluído no próprio valor armazenado.",
+      "O 12 é o tamanho mínimo da senha.",
+      "O 12 é a quantidade de caracteres do hash.",
+      "O salt deve ser removido antes de salvar no banco.",
+      "O valor pode ser descriptografado com o SESSION_SECRET.",
+      "Duas gerações com a mesma senha sempre produzem a mesma string.",
+      "O $2b$ indica o perfil do usuário.",
+      "Aumentar o custo de 12 para 13 não muda o trabalho necessário."],
+  e: "Estrutura: variante, custo, 22 caracteres de salt e 31 do resultado (60 no total). +1 no custo aproximadamente dobra o trabalho." },
+{ t: "Autenticação", q: "Como o backend verifica a senha no login?",
+  a: ["Usa bcrypt.compare(senhaDigitada, usuario.senhaHash), que retorna verdadeiro ou falso.",
+      "Descriptografa o senha_hash e compara os textos.",
+      "Gera um novo hash com bcrypt.hash e compara as duas strings com ===.",
+      "Compara a senha digitada diretamente com a coluna senha_hash no WHERE.",
+      "Decodifica o hash em Base64.",
+      "Envia o hash ao navegador para a comparação.",
+      "Calcula SHA-256 do e-mail e compara com o cookie.",
+      "Confere apenas se o e-mail existe na tabela."],
+  e: "Um novo hash teria outro salt e seria diferente. compare usa o salt e o custo guardados." },
+{ t: "Autenticação", q: "Qual é a função da opção httpOnly: true no cookie de sessão?",
+  a: ["Impedir que o cookie seja lido por document.cookie.",
+      "Fazer o cookie ser enviado somente por HTTPS.",
+      "Definir a validade de 30 minutos.",
+      "Restringir envios do cookie entre sites.",
+      "Assinar o identificador da sessão.",
+      "Criptografar a senha no banco.",
+      "Impedir qualquer envio do cookie em requisições HTTP.",
+      "Salvar a sessão mesmo sem alterações."],
+  e: "secure = só HTTPS; maxAge = validade; sameSite = restringe envios entre sites; secret = assinatura." },
+{ t: "Autenticação", q: "O backend, usando MemoryStore, é reiniciado. O que acontece?",
+  a: ["As sessões deixam de existir, mas usuários e alunos continuam gravados no Oracle.",
+      "As sessões continuam válidas até o maxAge, pois ficam no cookie.",
+      "Usuários e alunos são apagados do Oracle.",
+      "Apenas os usuários Admin precisam logar novamente.",
+      "O navegador envia a senha automaticamente e recria a sessão.",
+      "O perfil de todos passa a ser Consulta, mantendo a sessão.",
+      "O SESSION_SECRET restaura as sessões a partir do banco.",
+      "Nada muda, pois MemoryStore é adequado para produção."],
+  e: "MemoryStore guarda as sessões na memória de um único processo e não é adequado para produção." }
+];
+
+const prova = document.getElementById("prova");
+const letras = "ABCDEFGH";
+
+function el(tag, texto, classe) {
+  const e = document.createElement(tag);
+  if (texto) e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+}
+
+function embaralhar(lista) {
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  return lista;
+}
+
+function montar() {
+  prova.replaceChildren();
+  document.getElementById("resultado").textContent = "";
+  questoes.forEach((q, n) => {
+    const bloco = el("fieldset");
+    bloco.append(el("legend", `Questão ${n + 1} - ${q.t}`), el("p", q.q, "enunciado"));
+    if (q.code) bloco.append(el("pre", q.code));
+    embaralhar(q.a.map((texto, i) => ({ texto, certa: i === 0 }))).forEach((alt, i) => {
+      const rotulo = el("label");
+      const radio = el("input");
+      radio.type = "radio";
+      radio.name = "q" + n;
+      if (alt.certa) radio.dataset.certa = "1";
+      rotulo.append(radio, el("span", `${letras[i]}) ${alt.texto}`));
+      bloco.append(rotulo);
+    });
+    prova.append(bloco);
+  });
+}
+
+function corrigir() {
+  let acertos = 0;
+  const porTema = {};
+  prova.querySelectorAll("fieldset").forEach((bloco, n) => {
+    const q = questoes[n];
+    const certa = bloco.querySelector("[data-certa]");
+    const marcada = bloco.querySelector("input:checked");
+    porTema[q.t] ??= [0, 0];
+    porTema[q.t][1]++;
+    if (marcada === certa) { acertos++; porTema[q.t][0]++; }
+    else if (marcada) marcada.parentElement.classList.add("errada");
+    certa.parentElement.classList.add("certa");
+    if (!bloco.querySelector(".explicacao")) {
+      const prefixo = !marcada ? "Em branco. " : marcada === certa ? "Acertou. " : "Errou. ";
+      bloco.append(el("div", prefixo + q.e, "explicacao"));
+    }
+    bloco.disabled = true;
+  });
+  const detalhe = Object.entries(porTema).map(([t, [a, total]]) => `${t}: ${a}/${total}`).join(" | ");
+  const saida = document.getElementById("resultado");
+  saida.textContent = `Acertos: ${acertos}/${questoes.length} (${detalhe})`;
+  saida.scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("corrigir").addEventListener("click", corrigir);
+document.getElementById("refazer").addEventListener("click", () => { montar(); scrollTo(0, 0); });
+montar();
+</script>
+</body>
+</html>

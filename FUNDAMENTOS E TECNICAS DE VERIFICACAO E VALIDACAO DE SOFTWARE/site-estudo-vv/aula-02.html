@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 02 — Caixa-Preta, Valor Limite e Thread Testing | Prof. Ivan Granja</title>
+  <link rel="stylesheet" href="slides.css" />
+</head>
+<body data-module="vv2" data-next-msg="Excelente domínio da Aula 2. Clique abaixo para avançar para a Aula 3 (Teste OO, Estáticas & Métricas).">
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <nav class="module-switcher" aria-label="Módulos do curso">
+          <a class="mod-link" href="index.html">Aula 1</a>
+          <a class="mod-link active" href="aula-02.html">Aula 2</a>
+          <a class="mod-link" href="aula-03.html">Aula 3</a>
+          <a class="mod-link" href="aula-04.html">Aula 4</a>
+          <a class="mod-link" href="simulado-rec.html">Simulado REC</a>
+        </nav>
+        <span class="topbar-title">Caixa-Preta, BVA e Thread Testing (Prof. Ivan Granja)</span>
+      </div>
+      <div class="nav-controls">
+        <span class="quiz-progress" id="quizProgress" title="Exercícios respondidos nos slides 1 a 6">Exercícios 0/6</span>
+        <button class="btn btn-ghost" id="btnResetAll" type="button" title="Apagar respostas salvas">Zerar</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 7</span>
+        <button class="btn" id="btnPrev" type="button" aria-label="Slide anterior">Anterior</button>
+        <button class="btn btn-primary" id="btnNext" type="button" aria-label="Próximo slide">Próximo</button>
+      </div>
+    </div>
+    <nav class="slide-pills" id="slidePills" aria-label="Índice dos slides">
+      <button class="pill-btn active" data-slide="0" type="button">1. Mapa &amp; Siglas</button>
+      <button class="pill-btn" data-slide="1" type="button">2. Part. Equivalência</button>
+      <button class="pill-btn" data-slide="2" type="button">3. Valor Limite (BVA)</button>
+      <button class="pill-btn" data-slide="3" type="button">4. Decisão &amp; Causa-Efeito</button>
+      <button class="pill-btn" data-slide="4" type="button">5. Thread &amp; ASF</button>
+      <button class="pill-btn" data-slide="5" type="button">6. FSM &amp; Caso P2</button>
+      <button class="pill-btn" data-slide="6" type="button">7. Simulado (5 Questões)</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-index="0">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 1 · Visão Geral do Módulo 2</span>
+        <span class="slide-ref">Coração da P2</span>
+      </div>
+      <h1 class="slide-title">Técnicas Caixa-Preta e Thread Testing na prática.</h1>
+      <p class="slide-lead">
+        Este módulo concentra as questões discursivas da <strong>P2</strong>: escolher em quais campos aplicar <strong>Particionamento de Equivalência</strong> e <strong>Análise de Valores de Fronteira (BVA)</strong>, e traçar caminhos completos (<em>threads</em>) em uma <strong>Máquina de Estados</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Aplicabilidade por Nível de Teste</span>
+          <table>
+            <thead>
+              <tr><th>Técnica</th><th>Unidade</th><th>Integração</th><th>Aceitação</th><th>Sistema</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Part. Equivalência (EP)</strong></td><td>Sim</td><td>Não</td><td>Sim</td><td>Não*</td></tr>
+              <tr><td><strong>Valor Limite (BVA)</strong></td><td>Sim</td><td>Não</td><td>Sim</td><td>Não*</td></tr>
+              <tr><td><strong>Thread Testing (FSM)</strong></td><td>Não</td><td>Sim</td><td>Sim (E2E)</td><td>Sim</td></tr>
+            </tbody>
+          </table>
+          <p class="term-desc" style="margin-top:10px;">*Em Sistema, a complexidade das entradas tende a ser alta demais para aplicar EP/BVA diretamente.</p>
+        </div>
+
+        <div class="box-subtle">
+          <span class="box-label">Glossário do Módulo 2 (PT / EN + Siglas)</span>
+          <table>
+            <thead>
+              <tr><th>Sigla</th><th>Inglês (Original)</th><th>Português</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>EP</code></td><td>Equivalence Partitioning</td><td>Particionamento de Equivalência</td></tr>
+              <tr><td><code>BVA</code></td><td>Boundary Value Analysis</td><td>Análise de Valores de Fronteira (Partição Limite)</td></tr>
+              <tr><td><code>DT</code></td><td>Decision Table</td><td>Tabela de Decisão</td></tr>
+              <tr><td><code>CEG</code></td><td>Cause-Effect Graph</td><td>Grafo Causa-Efeito</td></tr>
+              <tr><td><code>ASF</code></td><td>Atomic System Function</td><td>Função/Ação Atômica do Sistema</td></tr>
+              <tr><td><code>FSM</code></td><td>Finite State Machine</td><td>Máquina de Estados Finitos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a2q1">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 1</span></div>
+        <p class="quiz-question">Segundo o mapeamento das técnicas nos níveis de teste, em quais níveis o Particionamento de Equivalência e o BVA são diretamente aplicáveis?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Exclusivamente em Testes de Integração e Sistema.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Principalmente nos níveis de Unidade e Aceitação.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Apenas em Testes de Sistema, por exigirem ambiente de produção.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. EP e BVA aplicam-se diretamente em Unidade (testando funções/classes) e Aceitação (testando campos de UI e regras de negócio)." data-err="Incorreto. Conforme a tabela, EP e BVA aplicam-se em Unidade e Aceitação, não em Integração ou Sistema."></div>
+      </div>
+
+      <div class="footer-nav">
+        <a class="btn" href="index.html">Voltar à Aula 1</a>
+        <button class="btn btn-primary" onclick="goToSlide(1)" type="button">Ir para Slide 2: Particionamento de Equivalência</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-index="1">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 2 · Particionamento de Equivalência (EP)</span>
+        <span class="slide-ref">Cai em P2 Q6.1</span>
+      </div>
+      <h2 class="slide-title">Divida o domínio em classes para não repetir dados equivalentes.</h2>
+      <p class="slide-lead">
+        Se o sistema trata todos os valores de um intervalo da mesma forma, testar um único representante da classe equivale a testar todos os outros.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 155" role="img" aria-label="Particionamento de Equivalência da variável Média (0 a 10)">
+          <rect x="10" y="10" width="800" height="135" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <text x="410" y="34" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Exemplo Clássico: Variável Média (domínio válido [0..10])</text>
+
+          <rect x="28" y="54" width="160" height="68" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="108" y="76" text-anchor="middle" fill="#991B1B" font-size="11" font-weight="700">Inválida I1: x &lt; 0</text>
+          <text x="108" y="94" text-anchor="middle" fill="#991B1B" font-size="10">Nota inferior a 0</text>
+          <text x="108" y="110" text-anchor="middle" fill="#6E6E73" font-size="10">Ex.: -2</text>
+
+          <rect x="204" y="54" width="200" height="68" rx="10" fill="#FFFFFF" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="304" y="76" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="700">Válida V1: [0 .. 5)</text>
+          <text x="304" y="94" text-anchor="middle" fill="#1D1D1F" font-size="10">Reprovação</text>
+          <text x="304" y="110" text-anchor="middle" fill="#6E6E73" font-size="10">Ex.: 3,5</text>
+
+          <rect x="420" y="54" width="200" height="68" rx="10" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="520" y="76" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="700">Válida V2: [5 .. 10]</text>
+          <text x="520" y="94" text-anchor="middle" fill="#1D1D1F" font-size="10">Aprovação</text>
+          <text x="520" y="110" text-anchor="middle" fill="#6E6E73" font-size="10">Ex.: 7,5</text>
+
+          <rect x="636" y="54" width="156" height="68" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="714" y="76" text-anchor="middle" fill="#991B1B" font-size="11" font-weight="700">Inválida I2: x &gt; 10</text>
+          <text x="714" y="94" text-anchor="middle" fill="#991B1B" font-size="10">Acima do limite</text>
+          <text x="714" y="110" text-anchor="middle" fill="#6E6E73" font-size="10">Ex.: 12</text>
+        </svg>
+        <div class="diagram-caption">Domínio contínuo particionado em 2 classes válidas (V1, V2) e 2 inválidas (I1, I2).</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">As 6 Etapas da Técnica</span>
+          <div class="term-item">
+            <div class="term-title">Particionamento de Equivalência — EP</div>
+            <div class="term-en">Equivalence Partitioning (EP)</div>
+            <p class="term-desc">
+              1. <strong>Identificar</strong> classes de entrada (válidas e inválidas).<br/>
+              2. <strong>Refinar</strong> classes de entrada tratadas de modo diferente nos requisitos.<br/>
+              3. <strong>Identificar</strong> classes de saída.<br/>
+              4. <strong>Refinar</strong> classes de saída (ex.: desmembrar mensagens de erro).<br/>
+              5. <strong>Relacionar</strong> entradas e saídas (tabela/plano cartesiano).<br/>
+              6. <strong>Instanciar</strong> os dados de teste (massa positiva e negativa).
+            </p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Classes por Tipo de Entrada</div>
+            <p class="term-desc">
+              <span class="kw-pill">Intervalo</span> 1 válida + 1 ou 2 inválidas<br/>
+              <span class="kw-pill">Valor (ponto) / Lógica / Conjunto</span> 1 válida + 1 inválida
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-box">
+            <span class="box-label">Dia a dia + Resolução da P2 Q6.1 (Tela de Crédito)</span>
+            <p class="term-desc">
+              Na UI do nó 4 da P2 temos: <strong>Número do Cartão</strong>, <strong>Código de Segurança (CVV)</strong>, <strong>Data de Validade</strong>, <strong>Número de Parcelas</strong>, <strong>Nome</strong> e 4 botões.<br/>
+              <strong>Onde aplicar EP?</strong> Nos <strong>campos de entrada de dados</strong> (todos os 5 campos digitáveis/selecionáveis), pois cada um possui partições válidas e inválidas:
+            </p>
+<pre>• Número de Parcelas: Válida [1..6] | Inválidas [&lt;=0], [&gt;6], [texto]
+• CVV: Válida [3 ou 4 dígitos] | Inválida [&lt;3, &gt;4, letras]
+• Número do Cartão: Válida [13-16 dígitos Luhn] | Inválida [curto/letras]
+• Nome: Válida [alfabético não vazio] | Inválida [vazio/números]
+• Data de Validade: Válida [mês/ano &gt;= atual] | Inválida [vencida]</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> A principal aplicação de EP é a <strong>geração de diversidade de massa de dados</strong> (não criar novos casos de teste para valores equivalentes). Ao justificar na P2, cite que os valores de uma mesma partição recebem <strong>comportamento equivalente</strong> do sistema e separe em classes <strong>válidas e inválidas</strong>.
+      </div>
+
+      <div class="quiz-box" data-quiz="a2q2">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 2</span></div>
+        <p class="quiz-question">Uma regra de abono salarial paga R$ 350 para quem recebe entre o mínimo (R$ 1.412) e R$ 2.000 (inclusive), e R$ 0 acima de R$ 2.000. Quantas classes válidas e inválidas existem para a entrada Salário?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) 1 classe válida e 0 inválidas.</button>
+          <button class="option-btn" data-correct="true" type="button">b) 2 classes válidas ([1412..2000] e &gt;2000) e 1 classe inválida (&lt;1412).</button>
+          <button class="option-btn" data-correct="false" type="button">c) 4 classes válidas e 2 inválidas, pois é necessário testar cada centavo da faixa.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Como salários [1412..2000] recebem R$ 350 e >2000 recebem R$ 0, o refinamento gera 2 partições válidas e 1 inválida (abaixo do salário mínimo)." data-err="Incorreto. Na etapa 2, quando duas faixas produzem resultados distintos (R$ 350 vs R$ 0), dividimos em 2 classes válidas, além da classe inválida abaixo do mínimo."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(0)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(2)" type="button">Ir para Slide 3: Valor Limite (BVA)</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-index="2">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 3 · Análise de Valores de Fronteira (BVA)</span>
+        <span class="slide-ref">Cai em P2 Q6.2 (pegadinha dos botões)</span>
+      </div>
+      <h2 class="slide-title">Erros moram nas fronteiras — nunca em botões.</h2>
+      <p class="slide-lead">
+        Erros de programação como <code>&lt;</code> no lugar de <code>&lt;=</code> acontecem exatamente nas bordas dos intervalos. BVA complementa o Particionamento de Equivalência.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 155" role="img" aria-label="Análise de Valores de Fronteira para Número de Parcelas [1..6]">
+          <rect x="10" y="10" width="800" height="135" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <text x="410" y="34" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Aplicação Direta na P2: Campo "Número de Parcelas" (Guarda do diagrama: [parcelas &gt; 6])</text>
+
+          <!-- Linha base -->
+          <line x1="70" y1="88" x2="750" y2="88" stroke="#D1D5DB" stroke-width="3"/>
+          <line x1="250" y1="88" x2="570" y2="88" stroke="#0066CC" stroke-width="5"/>
+
+          <!-- Pontos -->
+          <circle cx="140" cy="88" r="14" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <text x="140" y="92" text-anchor="middle" fill="#991B1B" font-size="12" font-weight="700">0</text>
+          <text x="140" y="122" text-anchor="middle" fill="#991B1B" font-size="10">lim - α (inválido)</text>
+
+          <circle cx="250" cy="88" r="15" fill="#0066CC"/>
+          <text x="250" y="92" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1</text>
+          <text x="250" y="122" text-anchor="middle" fill="#0066CC" font-size="10" font-weight="700">limite mín.</text>
+
+          <circle cx="330" cy="88" r="13" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="330" y="92" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">2</text>
+          <text x="330" y="122" text-anchor="middle" fill="#6E6E73" font-size="10">lim + α</text>
+
+          <circle cx="490" cy="88" r="13" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="490" y="92" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">5</text>
+          <text x="490" y="122" text-anchor="middle" fill="#6E6E73" font-size="10">lim - α</text>
+
+          <circle cx="570" cy="88" r="15" fill="#0066CC"/>
+          <text x="570" y="92" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">6</text>
+          <text x="570" y="122" text-anchor="middle" fill="#0066CC" font-size="10" font-weight="700">limite máx.</text>
+
+          <circle cx="680" cy="88" r="14" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <text x="680" y="92" text-anchor="middle" fill="#991B1B" font-size="12" font-weight="700">7</text>
+          <text x="680" y="122" text-anchor="middle" fill="#991B1B" font-size="10">lim + α (inválido)</text>
+        </svg>
+        <div class="diagram-caption">Para inteiro em [1..6] (α = 1): testar 0, 1, 2 e 5, 6, 7.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Regras de BVA por Tipo de Dado</span>
+          <div class="term-item">
+            <div class="term-title">Análise de Valores de Fronteira — BVA</div>
+            <div class="term-en">Boundary Value Analysis (BVA) · Partição Limite</div>
+            <p class="term-desc">Verifica os valores exatos da borda (<code>limite</code>), imediatamente dentro (<code>limite - α</code> / <code>+ α</code>) e imediatamente fora. Pouco eficiente isoladamente: usa-se sempre <strong>associada ao EP</strong>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Quando NÃO se aplica BVA?</div>
+            <p class="term-desc">
+              <span class="kw-pill">Ponto (valor único)</span> <strong>Não é objeto de BVA</strong>.<br/>
+              <span class="kw-pill">Botões / Ações UI</span> <strong>Não têm domínio numérico</strong> ou faixa de valores, logo <strong>não</strong> se aplica BVA em botões (<code>VOLTAR</code>, <code>PAGAR</code>).<br/>
+              <span class="kw-pill">Lógico</span> Testar ambos (<code>true</code>/<code>false</code>).<br/>
+              <span class="kw-pill">Conjunto</span> Testar todos quando possível.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-box">
+            <span class="box-label">Resolução Perfeita da P2 Q6.2 (Partição Limite)</span>
+            <p class="term-desc"><strong>Pergunta da prova:</strong> <em>"Em algum destes campos você usaria partição limite? Se sim, qual? Justifique."</em></p>
+<pre>SIM, nos campos com domínio de faixa/tamanho limitado:
+1) NÚMERO DE PARCELAS: o diagrama traz a guarda [parcelas &gt; 6],
+   indicando domínio válido de 1 a 6. Testar limites: 0, 1, 6, 7.
+2) NÚMERO DO CARTÃO e CVV: limites mínimo e máximo de dígitos
+   (ex.: CVV com 2, 3, 4, 5 dígitos; Cartão com 12, 13, 16, 17).
+3) DATA DE VALIDADE: mês/ano atual vs. mês imediatamente anterior.
+
+NUNCA aplicar em botões (PIX, DÉBITO, VOLTAR, PAGAR),
+pois botões são apenas disparadores de evento (sem faixa limite).</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Erro clássico de prova: responder que usaria partição limite nos botões <em>VOLTAR</em> e <em>PAGAR</em> zera a questão, porque <strong>botão não tem partição</strong> (não há faixa de valores). Sempre aponte <strong>NÚMERO DE PARCELAS</strong> ligando com a guarda <code>[parcelas &gt; 6]</code> do diagrama!
+      </div>
+
+      <div class="quiz-box" data-quiz="a2q3">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 3</span></div>
+        <p class="quiz-question">Em uma tela de checkout com campo "Parcelas" (aceita inteiros de 1 a 6), campo "CVV" (3 ou 4 dígitos) e botão "Confirmar Pagamento", onde aplicar BVA (Partição Limite)?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) No botão "Confirmar Pagamento", testando o tamanho mínimo em pixels do botão.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Em "Parcelas" (valores 0, 1, 6, 7) e na quantidade de dígitos do "CVV" (2, 3, 4, 5), pois possuem fronteiras de domínio.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Apenas em valores do tipo Ponto único, pois faixas numéricas não têm fronteiras.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. BVA atua sobre limites de faixas ou tamanhos de domínio (Parcelas e dígitos do CVV), nunca sobre botões ou valores tipo Ponto." data-err="Incorreto. Botões não possuem domínio de valores para BVA, e valores tipo Ponto não são objeto de BVA."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(1)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(3)" type="button">Ir para Slide 4: Tabela de Decisão &amp; Causa-Efeito</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-index="3">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 4 · Tabela de Decisão &amp; Grafo Causa-Efeito</span>
+        <span class="slide-ref">Tabela de Decisão, Causa-Efeito e GUI</span>
+      </div>
+      <h2 class="slide-title">Quando múltiplas entradas e eventos se combinam.</h2>
+      <p class="slide-lead">
+        Se o código tem muitos <code>if-then-else</code> combinando variáveis de entrada e botões da interface, use <strong>Grafo Causa-Efeito (CEG)</strong> e <strong>Tabela de Decisão (DT)</strong>.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 150" role="img" aria-label="Fluxo Grafo Causa-Efeito até Massa de Dados">
+          <rect x="10" y="10" width="800" height="130" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <rect x="24" y="34" width="165" height="82" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="106" y="60" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">1. Especificação</text>
+          <text x="106" y="79" text-anchor="middle" fill="#6E6E73" font-size="10">Condições (Causas)</text>
+          <text x="106" y="95" text-anchor="middle" fill="#6E6E73" font-size="10">Ações (Efeitos)</text>
+
+          <path d="M189 75 L218 75" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="220" y="34" width="185" height="82" rx="10" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="312" y="60" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">2. Grafo Causa-Efeito</text>
+          <text x="312" y="79" text-anchor="middle" fill="#1D1D1F" font-size="10">Portas: Identidade, NOT,</text>
+          <text x="312" y="95" text-anchor="middle" fill="#1D1D1F" font-size="10">OR (∨), AND (∧)</text>
+
+          <path d="M405 75 L434 75" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="436" y="34" width="175" height="82" rx="10" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"/>
+          <text x="523" y="60" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">3. Tabela de Decisão</text>
+          <text x="523" y="79" text-anchor="middle" fill="#6E6E73" font-size="10">Regras lógicas (T/F/-)</text>
+          <text x="523" y="95" text-anchor="middle" fill="#6E6E73" font-size="10">Mapeia Causas → Ações</text>
+
+          <path d="M611 75 L640 75" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="642" y="34" width="152" height="82" rx="10" fill="#141416"/>
+          <text x="718" y="60" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4. Casos &amp; Massa</text>
+          <text x="718" y="79" text-anchor="middle" fill="#93C5FD" font-size="10">Dados + Eventos</text>
+          <text x="718" y="95" text-anchor="middle" fill="#D1D5DB" font-size="10">+ Saída Esperada</text>
+        </svg>
+        <div class="diagram-caption">Grafo Causa-Efeito funciona como ponte entre especificação, Tabela de Decisão e massa de testes.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Conceitos e Diferenciação</span>
+          <div class="term-item">
+            <div class="term-title">Tabela de Decisão — DT</div>
+            <div class="term-en">Decision Table (DT)</div>
+            <p class="term-desc">Representa relações lógicas com muitas combinações de partições de diferentes entradas. <strong>Não é restrita a entradas booleanas</strong> (pode conter partições <code>V1</code>, <code>I1</code> e <code>-o-</code> indiferente).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Grafo Causa-Efeito — CEG</div>
+            <div class="term-en">Cause-Effect Graph (CEG)</div>
+            <p class="term-desc">Conecta <strong>Causas</strong> (dados + eventos como <code>Click CONVERTER</code>) via nós intermediários lógicos até <strong>Efeitos</strong> (saída calculada, mensagem de erro, limpar campos).</p>
+          </div>
+        </div>
+
+        <div class="example-box" style="margin-bottom:0;">
+          <span class="box-label">Exemplos dos Slides (Triângulos &amp; Conversor GUI)</span>
+          <p class="term-desc">
+            No <strong>Conversor de Moedas</strong>, combinamos entradas de dados (<code>Moeda Base</code>, <code>Moeda Conversão</code>, <code>Valor &gt; 0</code>) com eventos de GUI (<code>Click CONVERTER</code>, <code>Click LIMPAR</code>, <code>Click X</code>) na Tabela de Decisão para instanciar linhas concretas como:
+          </p>
+<pre>Dólar → Real | Valor: 100 | Click Converter | Taxa: 2,04 → 204,00
+Real  → Real | Valor: 1   | Click Converter | -          → Erro: mesmas moedas
+Real  → Euro | Valor: -150| Click Converter | -          → Erro: valor inválido</pre>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Atenção para duas pegadinhas sobre Tabela de Decisão: elas <strong>não</strong> se restringem a variáveis booleanas (aceitam partições V/I) e o Grafo Causa-Efeito serve como passo intermediário entre a especificação/GUI e a Tabela de Decisão.
+      </div>
+
+      <div class="quiz-box" data-quiz="a2q4">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 4</span></div>
+        <p class="quiz-question">Qual técnica é mais indicada quando o código possui muitos desvios condicionais (if-then-else) e precisamos combinar várias partições de entrada e eventos de GUI para derivar casos de teste?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Apenas Análise de Valores de Fronteira isolada em cada campo.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Grafos Causa-Efeito combinados com Tabelas de Decisão.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Apenas revisão gramatical sem execução do sistema.</button>
+        </div>
+        <div class="feedback" data-ok="Correto.: úteis quando há muitas combinações de entradas, GUI e muitos if-then-else." data-err="Incorreto. BVA isolado não resolve combinações lógicas complexas entre múltiplas entradas e eventos."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(2)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(4)" type="button">Ir para Slide 5: Thread Testing &amp; ASF</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-index="4">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 5 · Thread Testing e Conceitos Primitivos</span>
+        <span class="slide-ref">Base teórica da P2 Q4 e Q5</span>
+      </div>
+      <h2 class="slide-title">Modelando comportamento por eventos, ASFs e Threads.</h2>
+      <p class="slide-lead">
+        Em sistemas dirigidos por eventos (como aplicativos e sistemas web), cada tela em espera marca o limite entre uma <strong>Função Atômica do Sistema (ASF)</strong> e a próxima.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 150" role="img" aria-label="Relacionamento N:N entre Dispositivo, Evento, Dado, Ação, Sinal e Thread">
+          <rect x="10" y="10" width="800" height="130" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <rect x="26" y="42" width="130" height="64" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="91" y="68" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Dispositivo</text>
+          <text x="91" y="86" text-anchor="middle" fill="#6E6E73" font-size="10">Fonte / Destino</text>
+
+          <path d="M156 74 L196 74" stroke="#0066CC" stroke-width="2"/>
+          <text x="176" y="66" text-anchor="middle" fill="#0066CC" font-size="9" font-weight="700">ocorre</text>
+
+          <rect x="198" y="42" width="135" height="64" rx="10" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="265" y="68" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">Evento</text>
+          <text x="265" y="86" text-anchor="middle" fill="#1D1D1F" font-size="10">Entrada (dispara)</text>
+
+          <path d="M333 74 L373 74" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="375" y="42" width="145" height="64" rx="10" fill="#141416"/>
+          <text x="447" y="68" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Ação / ASF</text>
+          <text x="447" y="86" text-anchor="middle" fill="#93C5FD" font-size="10">Processa Dados</text>
+
+          <path d="M520 74 L560 74" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="562" y="42" width="118" height="64" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="621" y="68" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Sinal</text>
+          <text x="621" y="86" text-anchor="middle" fill="#6E6E73" font-size="10">Evento de saída</text>
+
+          <rect x="702" y="34" width="94" height="80" rx="10" fill="#FFFFFF" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="749" y="65" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">Thread</text>
+          <text x="749" y="83" text-anchor="middle" fill="#6E6E73" font-size="10">Sequência</text>
+          <text x="749" y="97" text-anchor="middle" fill="#6E6E73" font-size="10">E2E (Ações)</text>
+        </svg>
+        <div class="diagram-caption">Todas as associações entre Dado, Dispositivo, Evento, Ação, Sinal e Thread são N:N.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Conceitos Primitivos</span>
+          <div class="term-item">
+            <div class="term-title">ASF · Atomic System Function (Função Atômica do Sistema)</div>
+            <p class="term-desc">Ação observável que acaba de ser executada até o sistema entrar em <strong>ponto de ociosidade</strong> (aguardando novo evento). Nos grafos da prova, cada <strong>nó numerado</strong> é uma ASF/estado.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Thread (Fio / Cenário)</div>
+            <p class="term-desc">Cenário de uso <em>end-to-end</em> ou <strong>sequência de transições</strong> em uma Máquina de Estados Finitos (FSM), do nó fonte até o nó sumidouro.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Evento × Ação × Sinal × Dispositivo</span>
+          <div class="term-item">
+            <div class="term-title">Dispositivo (Device) &amp; Evento (Event)</div>
+            <p class="term-desc"><strong>Dispositivo:</strong> ponte físico-lógica (tela, teclado, leitor). <strong>Evento:</strong> entrada reconhecida pelo sistema que conduz dados, controle ou tempo (ex.: <code>CLICK PAGAR</code>, <code>Time OUT</code>).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Ação (Action) &amp; Sinal (Signal)</div>
+            <p class="term-desc"><strong>Ação:</strong> disparada por entrada, produz saída. <strong>Sinal:</strong> evento particular <strong>só de saída</strong> para o ambiente/dispositivo (ex.: ejetar cartão, enviar bilhete).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a2q5">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 5</span></div>
+        <p class="quiz-question">Em Thread Testing para sistemas dirigidos por eventos, o que separa duas ASFs (Funções Atômicas do Sistema) consecutivas?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) A compilação do código-fonte em um servidor de produção.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Um ponto de ociosidade em que o sistema concluiu uma ação atômica e aguarda um novo evento disparador.</button>
+          <button class="option-btn" data-correct="false" type="button">c) A remoção de todas as entradas inválidas da Tabela de Decisão.</button>
+        </div>
+        <div class="feedback" data-ok="Correto.: ASFs são separadas por pontos de ociosidade, nos quais o sistema aguarda um novo evento (trigger)." data-err="Incorreto. Pontos de ociosidade (espera por evento) separam uma ASF da próxima."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(3)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(5)" type="button">Ir para Slide 6: FSM &amp; Caso da P2</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-index="5">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 6 · Máquina de Estados (FSM) da P2</span>
+        <span class="slide-ref">Sistema de compra de passagens · Questões 4, 5.1 e 5.2 da P2</span>
+      </div>
+      <h2 class="slide-title">Leia o grafo sem pular estados intermediários.</h2>
+      <p class="slide-lead">
+        Toda transição no diagrama da P2 segue a sintaxe UML <code>Evento [Guarda] / Ação</code>. Para acertar a <em>thread</em> 100%, siga exatamente as setas entre os nós.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 250" role="img" aria-label="Mapa dos 7 estados e transições do sistema de compra de tickets da P2">
+          <rect x="10" y="10" width="800" height="230" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <!-- Start -->
+          <circle cx="34" cy="95" r="9" fill="#141416"/>
+          <path d="M43 95 L72 95" stroke="#141416" stroke-width="2"/>
+
+          <!-- Nó 1 -->
+          <rect x="74" y="64" width="120" height="62" rx="10" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"/>
+          <text x="134" y="88" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">1. Tela Consulta</text>
+          <text x="134" y="106" text-anchor="middle" fill="#6E6E73" font-size="9">Apenas IDA · Buscar</text>
+          <!-- Auto loop 1 -->
+          <path d="M112 64 C112 36, 156 36, 156 64" fill="none" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="134" y="34" text-anchor="middle" fill="#0066CC" font-size="9" font-weight="600">Marcar IDA / Pax&gt;10</text>
+
+          <!-- Nó 2 -->
+          <rect x="74" y="168" width="120" height="48" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="134" y="190" text-anchor="middle" fill="#1D1D1F" font-size="11" font-weight="700">2. Grupos 10+</text>
+          <text x="134" y="206" text-anchor="middle" fill="#6E6E73" font-size="9">Volta ao nó 1</text>
+          <path d="M134 126 L134 168" stroke="#6E6E73" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+          <!-- 1 -> 3 -->
+          <path d="M194 95 L254 95" stroke="#0066CC" stroke-width="2"/>
+          <text x="224" y="87" text-anchor="middle" fill="#0066CC" font-size="9" font-weight="700">Buscar</text>
+
+          <!-- Nó 3 -->
+          <rect x="256" y="64" width="126" height="62" rx="10" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"/>
+          <text x="319" y="88" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">3. Sel. Horários</text>
+          <text x="319" y="106" text-anchor="middle" fill="#6E6E73" font-size="9">IDA · VOLTA · Detalhes</text>
+          <path d="M295 64 C295 34, 343 34, 343 64" fill="none" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="319" y="31" text-anchor="middle" fill="#0066CC" font-size="9" font-weight="600">3 auto-eventos</text>
+
+          <!-- 3 -> 4 -->
+          <path d="M382 95 L438 95" stroke="#0066CC" stroke-width="2"/>
+          <text x="410" y="87" text-anchor="middle" fill="#0066CC" font-size="9" font-weight="700">PAGAR</text>
+
+          <!-- Nó 4 -->
+          <rect x="440" y="64" width="132" height="62" rx="10" fill="#F0F4F8" stroke="#0066CC" stroke-width="2"/>
+          <text x="506" y="88" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">4. Pagto Crédito</text>
+          <text x="506" y="106" text-anchor="middle" fill="#1D1D1F" font-size="9">[parcelas &gt; 6] · Campos</text>
+
+          <!-- 4 -> 5 (Débito) -->
+          <path d="M506 64 L560 40" stroke="#6E6E73" stroke-width="1.5"/>
+          <rect x="562" y="22" width="112" height="38" rx="8" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="618" y="45" text-anchor="middle" fill="#1D1D1F" font-size="11" font-weight="700">5. Pagto Débito</text>
+
+          <!-- 4 -> 6 (PIX) -->
+          <path d="M506 126 L506 164" stroke="#0066CC" stroke-width="2"/>
+          <text x="478" y="150" fill="#0066CC" font-size="9" font-weight="700">Op. PIX</text>
+          <rect x="440" y="166" width="132" height="54" rx="10" fill="#FFFFFF" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="506" y="188" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="700">6. Pagto PIX</text>
+          <text x="506" y="205" text-anchor="middle" fill="#6E6E73" font-size="9">Timeout [vez&lt;=2] / [==3]</text>
+
+          <!-- 4/5/6 -> 7 -->
+          <path d="M572 95 L646 95" stroke="#141416" stroke-width="1.5"/>
+          <path d="M674 41 L700 66" stroke="#6E6E73" stroke-width="1.5"/>
+          <path d="M572 190 L690 126" stroke="#0066CC" stroke-width="2"/>
+
+          <!-- Nó 7 -->
+          <rect x="648" y="64" width="112" height="62" rx="10" fill="#141416"/>
+          <text x="704" y="88" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">7. Resultado</text>
+          <text x="704" y="106" text-anchor="middle" fill="#93C5FD" font-size="9">Botão OK / Bilhete</text>
+
+          <!-- End -->
+          <circle cx="786" cy="95" r="10" fill="#FFFFFF" stroke="#141416" stroke-width="2"/>
+          <circle cx="786" cy="95" r="5" fill="#141416"/>
+          <path d="M760 95 L776 95" stroke="#141416" stroke-width="2"/>
+          <path d="M572 204 L786 204 L786 105" fill="none" stroke="#991B1B" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="680" y="218" text-anchor="middle" fill="#991B1B" font-size="9">Timeout [vez == 3] aborta</text>
+        </svg>
+        <div class="diagram-caption">Não existe transição direta de 3 para 5 ou 6: é obrigatório passar pelo nó 4 (CLICK PAGAR).</div>
+      </div>
+
+      <div class="box" style="margin-bottom:22px;">
+        <span class="box-label">Máquina de estados completa do sistema de compra de passagens (todas as transições)</span>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Entrada da tela 1: trajeto (origem e destino), data da viagem, caixa <em>Apenas IDA</em> e número inteiro de passageiros. No nó 3 há três seleções (card de ida, card de volta e link <em>Detalhes</em>). Notação de cada seta: <code>Evento [Guarda] / Ação</code>.
+        </p>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead><tr><th>De</th><th>Evento [Guarda]</th><th>Ação</th><th>Para</th></tr></thead>
+            <tbody>
+              <tr><td>● Início</td><td>Abrir app</td><td>Carregar tela de consulta</td><td>1</td></tr>
+              <tr><td>1 Preenchimento da consulta</td><td>Marcar/desmarcar <em>Apenas IDA</em></td><td>Omitir ou reabilitar data de retorno</td><td>1</td></tr>
+              <tr><td>1</td><td>CLICK Buscar [passageiros &gt; 10]</td><td>Mensagem de alerta "Máx. 10 pax"</td><td>1</td></tr>
+              <tr><td>1</td><td>CLICK em Grupos 10+</td><td>Carregar tela de reserva de grupos</td><td>2</td></tr>
+              <tr><td>2 Dados de reserva de grupos</td><td>Dados do grupo preenchidos</td><td>Restaurar estado da tela de consulta</td><td>1</td></tr>
+              <tr><td>1</td><td>CLICK Buscar [1 &le; passageiros &le; 10]</td><td>Consultar horários e preços; carregar seleção de horários</td><td>3</td></tr>
+              <tr><td>3 Selecionando horários</td><td>Selecionar CARD IDA</td><td>Colorir card selecionado</td><td>3</td></tr>
+              <tr><td>3</td><td>Selecionar CARD VOLTA [card de ida selecionado]</td><td>Colorir card selecionado</td><td>3</td></tr>
+              <tr><td>3</td><td>CLICK em DETALHES de um card</td><td>Carregar detalhes e paradas intermediárias</td><td>3</td></tr>
+              <tr><td>3</td><td>CLICK PAGAR</td><td>Carregar tela de pagamento</td><td>4</td></tr>
+              <tr><td>4 Ag. dados pagto. cartão de crédito</td><td>Dados de crédito preenchidos [parcelas &gt; 6]</td><td>Exibir "Nº de parcelas inválido"</td><td>4</td></tr>
+              <tr><td>4</td><td>Algum campo de crédito não preenchido ou inválido</td><td>Exibir mensagem de alerta do campo</td><td>4</td></tr>
+              <tr><td>4</td><td>Dados de crédito válidos preenchidos</td><td>Acionar gateway para processar pagamento</td><td>7</td></tr>
+              <tr><td>4</td><td>CLICK opção DÉBITO</td><td>Carregar tela de pagamento em débito</td><td>5</td></tr>
+              <tr><td>4</td><td>CLICK opção PIX</td><td>Carregar tela de pagamento e gerar QR Code PIX</td><td>6</td></tr>
+              <tr><td>5 Ag. dados pagto. débito</td><td>Algum campo de débito não preenchido ou inválido</td><td>Exibir mensagem de alerta do campo</td><td>5</td></tr>
+              <tr><td>5</td><td>Dados de débito preenchidos</td><td>Acionar gateway para processar pagamento</td><td>7</td></tr>
+              <tr><td>6 Ag. dados pagto. PIX</td><td>Time-out do QR Code [vez &le; 2]</td><td>Gerar novo QR Code PIX</td><td>6</td></tr>
+              <tr><td>6</td><td>Time-out do QR Code atingido [vez = 3]</td><td>Abortar compra</td><td>◉ Fim</td></tr>
+              <tr><td>6</td><td>Dados de PIX preenchidos (pagamento feito)</td><td>Acionar gateway para processar pagamento</td><td>7</td></tr>
+              <tr><td>7 Exibindo resultado do pagamento</td><td>Botão OK</td><td>Enviar bilhete e notificação do resultado</td><td>◉ Fim</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="term-desc" style="margin-top:12px;">
+          <strong>Como ler:</strong> não existe seta direta de 3 para 5 ou 6. Para chegar a Débito ou PIX é obrigatório passar pelo nó 4 (CLICK PAGAR). Uma <em>thread</em> é a lista de nós percorridos do início ao fim, contando cada auto-transição como uma nova ocorrência do nó.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="example-box" style="margin-bottom:0;">
+          <span class="box-label">Resolução P2 Q4 · Thread 1-1-3-3-3-4 (sem repetir evento)</span>
+          <p class="term-desc">
+            • <code>1 → 1</code>: Marca <em>Apenas IDA</em> (ou busca com <code>pax &gt; 10</code> gerando alerta).<br/>
+            • <code>1 → 3</code>: Informa <code>1 &lt;= pax &lt;= 10</code> e clica em <strong>Buscar</strong>.<br/>
+            • <code>3 → 3 → 3</code>: Seleciona <strong>CARD IDA</strong> e depois seleciona <strong>CARD VOLTA</strong> (ou clica em <strong>DETALHES</strong>).<br/>
+            • <code>3 → 4</code>: Clica em <strong>PAGAR</strong>, carregando a tela de Crédito.
+          </p>
+        </div>
+
+        <div class="example-box" style="margin-bottom:0;">
+          <span class="box-label">Resolução P2 Q5.2 · PIX com sucesso na 3ª tentativa</span>
+          <p class="term-desc">
+            Cenário: apenas IDA, 2 pax + detalhes + ambas as pernas + PIX na 3ª tentativa:<br/>
+            <code>1 - 1 - 3 - 3 - 3 - 3 - 4 - 6 - 6 - 6 - 7</code><br/>
+            • <code>3-3-3-3</code>: chega em 3, abre <em>Detalhes</em>, seleciona <em>IDA</em>, seleciona <em>VOLTA</em>.<br/>
+            • <code>4</code>: obrigatório via <em>CLICK PAGAR</em> antes de ir para <code>6</code> (<em>CLICK Opção PIX</em>).<br/>
+            • <code>6-6-6-7</code>: 1ª vez timeout <code>[vez=1]</code> → 2ª vez timeout <code>[vez=2]</code> → 3ª vez paga com sucesso → nó <code>7</code>! (Só aborta se der timeout na 3ª vez <code>[vez == 3]</code>).
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Dois erros clássicos zeram ou derrubam a nota na P2: (1) esquecer o nó intermediário obrigatório (ex.: pular o <code>4</code> ao ir de <code>3</code> para <code>6</code>); (2) contar um laço a menos nos auto-eventos (se o nó 3 recebe uma chegada e executa 3 eventos internos antes de sair, o nó <code>3</code> aparece <strong>4 vezes</strong>: <code>3-3-3-3</code>).
+      </div>
+
+      <div class="quiz-box" data-quiz="a2q6">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 6</span></div>
+        <p class="quiz-question">No diagrama da P2, qual sequência representa corretamente sair da seleção de horários (nó 3), escolher pagamento por Débito (nó 5) após clicar na opção correta no nó 4, e concluir o pagamento (nó 7)?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) 3 - 5 - 7</button>
+          <button class="option-btn" data-correct="true" type="button">b) 3 - 4 - 5 - 7</button>
+          <button class="option-btn" data-correct="false" type="button">c) 3 - 6 - 5 - 7</button>
+        </div>
+        <div class="feedback" data-ok="Correto. De 3 você precisa passar por 4 (CLICK PAGAR) para então transicionar para 5 (Débito) e daí acionar o gateway indo para 7." data-err="Incorreto. Não há arco direto de 3 para 5 nem de 6 para 5 no diagrama."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(4)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(6)" type="button">Ir para Slide 7: Simulado Final (5 Questões)</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-index="6">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 7 · Simulado Final da Aula 2</span>
+        <span class="slide-ref">5 Questões estilo P2 (Caixa-Preta + Thread Testing)</span>
+      </div>
+      <h2 class="slide-title">Domine a P2 antes de avançar para a Aula 3.</h2>
+      <p class="slide-lead">
+        Responda às 5 questões abaixo e clique em <strong>Corrigir Simulado</strong>. Na questão 5, cada erro desconta um acerto (deixe os extras em branco).
+      </p>
+
+      <div class="sim-q" data-sim="a2s1" data-ans="c" data-exp="Gabarito (c): EP divide o domínio em partições válidas e inválidas para gerar diversidade de massa sem repetir dados de comportamento equivalente.">
+        <div class="sim-q-title">1. (2,0 pts · Particionamento de Equivalência) Sobre os objetivos e etapas do Particionamento de Equivalência (EP), assinale a correta:</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Aplica-se somente a valores inválidos, ignorando os requisitos do domínio válido.</button>
+          <button class="option-btn" data-val="b" type="button">b) Exige testar absolutamente todos os números inteiros de um intervalo para evitar defeitos.</button>
+          <button class="option-btn" data-val="c" type="button">c) Divide entradas e saídas em classes válidas e inválidas, selecionando representantes para gerar massa diversa sem redundância.</button>
+          <button class="option-btn" data-val="d" type="button">d) É uma técnica exclusiva de testes de integração entre bancos de dados.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a2s2" data-ans="b" data-exp="Gabarito (b): [1..12] tem limites em 1 e 12; logo os valores de fronteira (limite - α, limite, limite + α) incluem 0, 1, 2 e 11, 12, 13. Botões não possuem BVA.">
+        <div class="sim-q-title">2. (2,0 pts · Valor Limite / BVA) Um campo inteiro "Meses de Garantia" aceita valores de 1 a 12, acompanhado de um botão "Salvar". Quais dados aplicam corretamente BVA?</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Testar apenas o botão "Salvar" com clique simples e clique duplo.</button>
+          <button class="option-btn" data-val="b" type="button">b) Testar no campo "Meses de Garantia" os valores 0, 1, 2, 11, 12 e 13 (não aplicando BVA ao botão).</button>
+          <button class="option-btn" data-val="c" type="button">c) Testar apenas o valor central 6, pois BVA ignora as bordas do intervalo.</button>
+          <button class="option-btn" data-val="d" type="button">d) Não aplicar BVA, pois faixas inteiras não possuem fronteiras.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a2s3" data-ans="a" data-exp="Gabarito (a): — Tabelas de Decisão não são restritas a entradas booleanas e mapeiam combinações de partições + eventos.">
+        <div class="sim-q-title">3. (2,0 pts · Tabela de Decisão &amp; Grafo Causa-Efeito) Avalie as afirmações sobre DT e CEG:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> Grafos Causa-Efeito podem servir como passo intermediário entre a especificação/GUI e a Tabela de Decisão.<br/>
+          <strong>II.</strong> Tabelas de Decisão aceitam apenas variáveis booleanas (True/False), nunca partições de equivalência de faixas ou conjuntos.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Apenas I é verdadeira.</button>
+          <button class="option-btn" data-val="b" type="button">b) Apenas II é verdadeira.</button>
+          <button class="option-btn" data-val="c" type="button">c) I e II são verdadeiras.</button>
+          <button class="option-btn" data-val="d" type="button">d) I e II são falsas.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a2s4" data-ans="d" data-exp="Gabarito (d): chega em 1, marca Apenas IDA (1→1), busca e vai para 3, seleciona CARD IDA (3→3), clica PAGAR (3→4), escolhe PIX (4→6), sofre 1 timeout (6→6) e paga na 2ª tentativa (6→7).">
+        <div class="sim-q-title">4. (2,0 pts · Thread Testing / FSM da P2) Qual sequência executa: marcar "Apenas IDA", buscar viagem (1 pax), selecionar apenas o CARD IDA, ir para pagamento em PIX e concluir com sucesso na 2ª tentativa após 1 timeout?</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) 1 - 3 - 6 - 7</button>
+          <button class="option-btn" data-val="b" type="button">b) 1 - 1 - 3 - 6 - 6 - 7</button>
+          <button class="option-btn" data-val="c" type="button">c) 1 - 1 - 3 - 3 - 4 - 6 - 7</button>
+          <button class="option-btn" data-val="d" type="button">d) 1 - 1 - 3 - 3 - 4 - 6 - 6 - 7</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-assoc="true" data-exp="Sequência correta: Em branco (EP) · 1 (BVA) · Em branco (Sinal) · 2 (ASF) · Em branco (Tabela de Decisão).">
+        <div class="sim-q-title">5. (2,0 pts · Estilo P2 Associação — cada erro desconta 1 acerto, mínimo 0)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Associe <strong>1. Análise de Valores de Fronteira (BVA)</strong> e <strong>2. ASF (Função Atômica do Sistema)</strong>. Deixe as extras em branco.
+        </p>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. BVA</option>
+            <option value="2">2. ASF</option>
+          </select>
+          <span>Divisão do domínio de entrada em classes válidas e inválidas para evitar dados redundantes.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="1">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. BVA</option>
+            <option value="2">2. ASF</option>
+          </select>
+          <span>Técnica que verifica os limites das bordas do domínio (limite, limite - α e limite + α).</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. BVA</option>
+            <option value="2">2. ASF</option>
+          </select>
+          <span>Evento particular somente de saída enviado ao ambiente ou dispositivo após uma ação.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="2">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. BVA</option>
+            <option value="2">2. ASF</option>
+          </select>
+          <span>Ação observável em sistema dirigido por eventos, separada da próxima por um ponto de ociosidade.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. BVA</option>
+            <option value="2">2. ASF</option>
+          </select>
+          <span>Ferramenta tabular que combina condições de entrada para mapear as ações esperadas.</span>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn btn-primary" id="btnGradeSim" type="button">Corrigir Simulado da Aula 2</button>
+        <button class="btn" id="btnResetSim" type="button">Refazer Simulado</button>
+      </div>
+
+      <div class="score-banner" id="scoreBanner"></div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(5)" type="button">Anterior</button>
+        <a class="btn btn-primary" href="aula-03.html">Ir para Aula 3: Teste OO, Estáticas &amp; Métricas</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="slides.js"></script>
+</body>
+</html>

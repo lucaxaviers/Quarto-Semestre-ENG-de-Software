@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="420" viewBox="0 0 1330 420" style="background:#FFFFFF;font-family:Arial,Helvetica,sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#333333" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 7 L 1 13 z" fill="#FFFFFF" stroke="#333333" stroke-width="1.4"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#333333" stroke="#333333" stroke-width="1"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#FFFFFF" stroke="#333333" stroke-width="1.3"/>
+    </marker>
+  </defs>
+<text x="650" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Diagrama de Implantação (Deployment Diagram)</text>
+    <polygon points="25,55 39,41 229,41 215,55" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="215,55 229,41 229,131 215,145" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="25" y="55" width="190" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="120.0" y="75" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Hardware Cliente / Tablet</text>
+    <rect x="47" y="89" width="146" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="37" y="101" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="37" y="117" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="126.0" y="111" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">App Restaurante</text>
+    <polygon points="25,175 39,161 229,161 215,175" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="215,175 229,161 229,251 215,265" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="25" y="175" width="190" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="120.0" y="195" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Terminal Garçom</text>
+    <rect x="47" y="209" width="146" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="37" y="221" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="37" y="237" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="126.0" y="231" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">App Garçom</text>
+    <polygon points="25,295 39,281 229,281 215,295" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="215,295 229,281 229,371 215,385" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="25" y="295" width="190" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="120.0" y="315" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Terminal Cozinha (KDS)</text>
+    <rect x="47" y="329" width="146" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="37" y="341" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="37" y="357" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="126.0" y="351" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Tela Cozinha (KDS)</text>
+    <polygon points="280,175 294,161 429,161 415,175" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="415,175 429,161 429,251 415,265" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="280" y="175" width="135" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="347.5" y="195" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Firewall Borda</text>
+    <rect x="302" y="209" width="91" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="292" y="221" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="292" y="237" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="353.5" y="231" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Firewall Borda</text>
+    <polygon points="470,175 484,161 619,161 605,175" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="605,175 619,161 619,251 605,265" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="470" y="175" width="135" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="537.5" y="195" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Servidor WEB</text>
+    
+    <polygon points="660,65 674,51 924,51 910,65" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="910,65 924,51 924,336 910,350" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="660" y="65" width="250" height="285" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="785.0" y="85" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Galileu: Servidor Aplicação</text>
+    <rect x="682" y="99" width="206" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="672" y="111" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="672" y="127" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="791.0" y="121" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Ger. Cardápio e Estoque</text><rect x="682" y="147" width="206" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="672" y="159" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="672" y="175" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="791.0" y="169" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Ger. Pedidos e KDS</text><rect x="682" y="195" width="206" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="672" y="207" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="672" y="223" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="791.0" y="217" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Ger. Mesas e Reservas</text><rect x="682" y="243" width="206" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="672" y="255" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="672" y="271" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="791.0" y="265" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Ger. Financeiro e Fiscal</text><rect x="682" y="291" width="206" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="672" y="303" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="672" y="319" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="791.0" y="313" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Ger. Equipe e Turno</text>
+    <polygon points="965,65 979,51 1124,51 1110,65" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="1110,65 1124,51 1124,141 1110,155" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="965" y="65" width="145" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="1037.5" y="85" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Firewall Interno</text>
+    <rect x="987" y="99" width="101" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="977" y="111" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="977" y="127" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="1043.5" y="121" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Firewall Interno</text>
+    <polygon points="1155,65 1169,51 1314,51 1300,65" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="1300,65 1314,51 1314,141 1300,155" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="1155" y="65" width="145" height="90" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="1227.5" y="85" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Zeus: Servidor SGBD</text>
+    <rect x="1177" y="99" width="101" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="1167" y="111" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="1167" y="127" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="1233.5" y="121" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">SGBD</text>
+    <polygon points="965,195 979,181 1154,181 1140,195" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="1140,195 1154,181 1154,266 1140,280" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="965" y="195" width="175" height="85" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="1052.5" y="215" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Nuvem: Gateway Pag.</text>
+    <rect x="987" y="229" width="131" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="977" y="241" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="977" y="257" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="1058.5" y="251" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">Gateway Pagamento</text>
+    <polygon points="965,310 979,296 1154,296 1140,310" fill="#E6EEF8" stroke="#333" stroke-width="1.3"/>
+    <polygon points="1140,310 1154,296 1154,381 1140,395" fill="#D0DDF0" stroke="#333" stroke-width="1.3"/>
+    <rect x="965" y="310" width="175" height="85" fill="#F4F8FF" stroke="#333" stroke-width="1.3"/>
+    <text x="1052.5" y="330" text-anchor="middle" font-size="11.5" font-weight="bold" text-decoration="underline" fill="#111">Nuvem: SEFAZ</text>
+    <rect x="987" y="344" width="131" height="40" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/><rect x="977" y="356" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><rect x="977" y="372" width="20" height="10" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/><text x="1058.5" y="366" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111">SEFAZ (NF-e)</text><line x1="215" y1="100" x2="280" y2="200" stroke="#333" stroke-width="1.4"/><rect x="227.54" y="135.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="247.5" y="145.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="215" y1="220" x2="280" y2="220" stroke="#333" stroke-width="1.4"/><rect x="227.54" y="205.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="247.5" y="215.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="215" y1="340" x2="280" y2="240" stroke="#333" stroke-width="1.4"/><rect x="227.54" y="275.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="247.5" y="285.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="415" y1="220" x2="470" y2="220" stroke="#333" stroke-width="1.4"/><rect x="422.54" y="205.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="442.5" y="215.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="605" y1="220" x2="660" y2="220" stroke="#333" stroke-width="1.4"/><rect x="612.54" y="205.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="632.5" y="215.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="910" y1="110" x2="965" y2="110" stroke="#333" stroke-width="1.4"/><rect x="917.54" y="95.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="937.5" y="105.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="1110" y1="110" x2="1155" y2="110" stroke="#333" stroke-width="1.4"/><rect x="1112.54" y="95.5" width="39.92" height="14.5" fill="#FFFFFF" rx="2"/><text x="1132.5" y="105.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">TCP/IP</text><line x1="910" y1="235" x2="965" y2="235" stroke="#333" stroke-width="1.4"/><rect x="920.2" y="220.5" width="34.6" height="14.5" fill="#FFFFFF" rx="2"/><text x="937.5" y="230.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">HTTPS</text><line x1="910" y1="325" x2="965" y2="345" stroke="#333" stroke-width="1.4"/><rect x="920.2" y="320.5" width="34.6" height="14.5" fill="#FFFFFF" rx="2"/><text x="937.5" y="330.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#111">HTTPS</text></svg>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Simulados P2 — Verificação e Validação de Software</title>
+<style>
+  :root {
+    --bg: #F5F5F7;
+    --card: #FFFFFF;
+    --text: #1D1D1F;
+    --muted: #6E6E73;
+    --primary: #0071E3;
+    --primary-bg: #E8F2FF;
+    --ok: #15803D;
+    --ok-bg: #ECFDF5;
+    --err: #B91C1C;
+    --err-bg: #FEF2F2;
+    --border: #E5E5EA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.5;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 1.32rem; margin: 0 0 4px 0; }
+  .subtitle { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab {
+    border: 1px solid var(--border);
+    background: #F9FAFB;
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .btn-sm {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .q-meta {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  .q-text { font-size: 0.94rem; margin: 0 0 12px 0; white-space: pre-line; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    text-align: left;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.89rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-bg); }
+  .opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .feedback {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    display: none;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+  }
+  .feedback.show { display: block; }
+  .fb-head { font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+  .fb-head.ok { color: var(--ok); }
+  .fb-head.err { color: var(--err); }
+  .fb-list { margin: 6px 0 0 0; padding-left: 16px; }
+  .fb-list li { margin-bottom: 4px; }
+  .svg-wrap {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    text-align: center;
+  }
+  textarea {
+    width: 100%;
+    min-height: 95px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    margin-top: 8px;
+    resize: vertical;
+  }
+  .gab-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--ok-bg);
+    border: 1px solid #A7F3D0;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    color: #065F46;
+  }
+  .gab-box.show { display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Simulados P2 — Verificação e Validação de Software</h1>
+    <p class="subtitle">3 simulados completos (10,0 pontos cada) baseados nas Aulas 10 a 15 + Cap. 14. Clique nas alternativas para ver a justificativa de todas as opções e treine os gráficos ao final.</p>
+    <div class="tabs">
+      <button class="tab active" onclick="setSim('1', this)">Simulado 1</button>
+      <button class="tab" onclick="setSim('2', this)">Simulado 2</button>
+      <button class="tab" onclick="setSim('3', this)">Simulado 3</button>
+    </div>
+    <div class="score-bar">
+      <span id="scoreText">Acertos: 0 / 0 objetivas</span>
+      <button class="btn-sm" onclick="resetSim()">Reiniciar Simulado</button>
+    </div>
+  </header>
+
+  <div id="quiz"></div>
+</div>
+
+<script>
+const sims = {
+  '1': {
+    mcqs: [
+      {
+        num: 'Q1 • Técnicas Estáticas e Revisões (1,0 pt)',
+        text: 'Leia as asserções a seguir e assinale a alternativa correta:\n\nI - Na Revisão Técnica Formal (RTF), a sessão de inspeção deve durar entre 90 e 120 minutos e tem como objetivo principal encontrar defeitos, e não corrigi-los durante a reunião.\nII - O Peer Review (revisão pelos pares) é mais burocrático que a RTF e só pode ser aplicado a código-fonte executável.\nIII - No Pair Programming, os dois desenvolvedores (controlador e observador/navegador) devem manter papéis fixos ao longo de todo o projeto para aumentar a especialização.',
+        opts: [
+          'a) Todas as afirmações são falsas',
+          'b) As afirmações I e II são verdadeiras',
+          'c) As afirmações II e III são verdadeiras',
+          'd) As afirmações I e III são verdadeiras',
+          'e) Somente uma afirmação é verdadeira'
+        ],
+        ans: 4,
+        reasons: [
+          'a) Errada: a afirmação I é verdadeira.',
+          'b) Errada: II é falsa — o Peer Review é MENOS burocrático que a RTF e pode ser aplicado a qualquer artefato (especificação, design, documentação, treinamento e testes).',
+          'c) Errada: II e III são ambas falsas.',
+          'd) Errada: III é falsa — no Pair Programming (XP), os pares trocam de papel frequentemente e não podem ser fixos.',
+          'e) Certa: somente a afirmação I é verdadeira (Aula 13, slide 15).'
+        ]
+      },
+      {
+        num: 'Q2 • Asserção PORQUE — Teste Orientado a Objetos (1,0 pt)',
+        text: 'Considerando os conceitos de engenharia de software aplicados aos testes orientados a objetos, analise as asserções a seguir e assinale a alternativa correta:\n\nI. Na abordagem de particionamento por estados da classe Conta, métodos getters (como getSaldo() e getEstado()) não provocam transições de estado, mas são essenciais nas assertivas (Assert) dos casos de teste.\n\nPORQUE\n\nII. O encapsulamento limita a visibilidade direta dos atributos internos das instâncias, exigindo que os resultados e estados sejam observados por meio dos métodos públicos da classe.',
+        opts: [
+          'a) As duas asserções são verdadeiras e a segunda justifica a primeira',
+          'b) As duas asserções são verdadeiras e a segunda não justifica a primeira',
+          'c) As duas asserções são falsas',
+          'd) Apenas a primeira asserção é verdadeira',
+          'e) Apenas a segunda asserção é verdadeira'
+        ],
+        ans: 0,
+        reasons: [
+          'a) Certa: ambas são verdadeiras (Aula 10, slides 4 e 18) e II explica exatamente por que getters são essenciais no Assert.',
+          'b) Errada: II justifica diretamente I.',
+          'c) Errada: ambas são verdadeiras.',
+          'd) Errada: II também é verdadeira.',
+          'e) Errada: I também é verdadeira.'
+        ]
+      },
+      {
+        num: 'Q3 • Interpretação de Métricas — Efetividade vs. Eficácia (1,0 pt)',
+        text: 'TCTRF indica o total de casos de teste que revelaram falhas, TF é o total de falhas expostas e TCTE é o total de casos de teste executados.\n\nSobre Efetividade = TCTRF / TCTE e Eficácia = TF / TCTE, leia as afirmações abaixo:\n\nI. A Efetividade nunca pode ser maior que 1 (ou 100%), pois o número de casos que revelaram falhas não supera o total de casos executados.\nII. A Eficácia pode ser maior que 1 quando casos de teste individuais revelam mais de uma falha.\nIII. Se TCTE = 50, TCTRF = 10 e TF = 15, então a Efetividade é 20% e a Eficácia é 0,30.',
+        opts: [
+          'a) Todas as afirmações estão corretas',
+          'b) As afirmações I e II estão corretas',
+          'c) As afirmações I e III estão corretas',
+          'd) As afirmações II e III estão corretas',
+          'e) Todas as afirmações estão erradas'
+        ],
+        ans: 0,
+        reasons: [
+          'a) Certa: I, II e III estão corretas conforme a Aula 15 (slide 8).',
+          'b) Errada: III também está correta (10/50 = 20% e 15/50 = 0,30).',
+          'c) Errada: II também está correta.',
+          'd) Errada: I também está correta.',
+          'e) Errada: todas estão corretas.'
+        ]
+      },
+      {
+        num: 'Q4 • Cenário de 2 Propriedades Violadas (1,0 pt)',
+        text: 'Em um projeto, uma especificação de requisitos deixou de descrever uma regra de exceção obrigatória para cancelamento de pedidos. Além disso, o mesmo documento definiu, dentro de um requisito funcional, que o sistema deveria obrigatoriamente utilizar o banco de dados MongoDB.\n\nVocê pode afirmar que esse documento, respectivamente, não atende a quais propriedades desejáveis:',
+        opts: [
+          'a) Consistência e Correção',
+          'b) Completude e Ausência de informações estranhas',
+          'c) Completude e Não redundância',
+          'd) Não ambiguidade e Ausência de informações estranhas',
+          'e) Correção e Adequação a padrões'
+        ],
+        ans: 1,
+        reasons: [
+          'a) Errada: omissão de regra é Completude (não Consistência) e tecnologia no RF é Informação estranha.',
+          'b) Certa: falta de regra de exceção viola Completude (Aula 12, slide 4); requisito funcional impondo tecnologia viola Ausência de informações estranhas (slide 9).',
+          'c) Errada: impor MongoDB no RF não é redundância (cópia).',
+          'd) Errada: omissão de regra não é ambiguidade.',
+          'e) Errada: nenhuma das duas situações viola padrão de notação/codificação.'
+        ]
+      },
+      {
+        num: 'Q9 • Texto Contextualizado + Diagrama do Modelo V (1,0 pt)',
+        text: 'A empresa NovaTech desenvolve sistemas críticos e adotou o Modelo V (conforme os slides da disciplina) para integrar atividades estáticas no braço esquerdo e atividades dinâmicas no braço direito. No braço esquerdo, descendo até o vértice, estão os artefatos produzidos desde a definição lógica até a codificação; no braço direito, subindo a partir da implementação, estão os níveis de teste correspondentes. No diagrama abaixo, o bloco marcado com X liga-se horizontalmente a Requisitos Não Funcionais e Restrições. O que representa X?',
+        svg: `<svg width="100%" viewBox="0 0 330 108" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+          <text x="82" y="12" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1E3A8A">Atividades Estáticas (Esquerda)</text>
+          <text x="248" y="12" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#15803D">Atividades Dinâmicas (Direita)</text>
+          <rect x="12" y="20" width="128" height="16" rx="3" fill="#EFF6FF" stroke="#2563EB"/><text x="76" y="31" text-anchor="middle" font-size="7">Req. Não Funcionais e Restrições</text>
+          <line x1="140" y1="28" x2="190" y2="28" stroke="#64748B" stroke-dasharray="3,2"/>
+          <rect x="190" y="20" width="128" height="16" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/><text x="254" y="31" text-anchor="middle" font-size="9" font-weight="bold" fill="#B45309">X</text>
+          <rect x="26" y="42" width="114" height="16" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="83" y="53" text-anchor="middle" font-size="7">Requisitos Funcionais</text>
+          <line x1="140" y1="50" x2="190" y2="50" stroke="#64748B" stroke-dasharray="3,2"/>
+          <rect x="190" y="42" width="114" height="16" rx="3" fill="#ECFDF5" stroke="#16A34A"/><text x="247" y="53" text-anchor="middle" font-size="7">Teste de Aceitação</text>
+          <rect x="40" y="64" width="100" height="16" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="90" y="75" text-anchor="middle" font-size="7">Arquitetura da Aplicação</text>
+          <line x1="140" y1="72" x2="190" y2="72" stroke="#64748B" stroke-dasharray="3,2"/>
+          <rect x="190" y="64" width="100" height="16" rx="3" fill="#ECFDF5" stroke="#16A34A"/><text x="240" y="75" text-anchor="middle" font-size="7">Teste de Integração</text>
+          <rect x="54" y="86" width="86" height="16" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="97" y="97" text-anchor="middle" font-size="7">Implementação: Código</text>
+          <line x1="140" y1="94" x2="190" y2="94" stroke="#64748B" stroke-dasharray="3,2"/>
+          <rect x="190" y="86" width="86" height="16" rx="3" fill="#ECFDF5" stroke="#16A34A"/><text x="233" y="97" text-anchor="middle" font-size="7">Teste de Unidade</text>
+        </svg>`,
+        opts: [
+          'a) Teste de Unidade',
+          'b) Teste de Integração',
+          'c) Teste de Aceitação (homologação funcional)',
+          'd) Teste de Sistema (homologação da aplicação / produto)',
+          'e) Revisão Técnica Formal'
+        ],
+        ans: 3,
+        reasons: [
+          'a) Errada: Teste de Unidade liga-se a Implementação: Código.',
+          'b) Errada: Teste de Integração liga-se à Arquitetura da Aplicação.',
+          'c) Errada: Teste de Aceitação liga-se aos Requisitos Funcionais.',
+          'd) Certa: no Modelo V dos slides (Aula 11, slide 6), Requisitos Não Funcionais e Restrições correspondem ao Teste de Sistema.',
+          'e) Errada: RTF é uma atividade estática (braço esquerdo).'
+        ]
+      },
+      {
+        num: 'Q10 • Associação 2 × 5 com 3 Distratores (2,0 pts)',
+        text: 'Associe a cada conceito à esquerda (1. Garantia da Qualidade - SQA | 2. Walkthrough) o seu ÚNICO significado correto à direita (1,0 por acerto; cada erro desconta um acerto — 3 parênteses ficam em branco):\n\n(1º) Reunião altamente estruturada com 3 a 5 pessoas, checklist e preparação prévia obrigatória.\n(2º) Conjunto de atividades que definem e avaliam a adequação dos processos de software para prover evidências que estabeleçam confiança.\n(3º) Conjunto de atividades que examinam artefatos específicos do projeto para determinar conformidade com padrões.\n(4º) Técnica baseada em simulação passo a passo com entradas fictícias, na qual a preleção do apresentador substitui a preparação prévia.\n(5º) Técnica baseada em matemática formal aplicada no desenvolvimento Cleanroom.',
+        opts: [
+          'a) 2º = 1 (SQA)  e  4º = 2 (Walkthrough) — demais em branco',
+          'b) 3º = 1 (SQA)  e  1º = 2 (Walkthrough) — demais em branco',
+          'c) 2º = 1 (SQA)  e  1º = 2 (Walkthrough) — demais em branco',
+          'd) 3º = 1 (SQA)  e  4º = 2 (Walkthrough) — demais em branco'
+        ],
+        ans: 0,
+        reasons: [
+          'a) Certa: 2º define SQA (foco no processo, Aula 11) e 4º define Walkthrough (preleção substitui preparo, Aula 13). Os distratores são RTF (1º), SQC (3º) e Provas de Correção (5º).',
+          'b) Errada: 3º é SQC (foco em artefatos) e 1º é RTF.',
+          'c) Errada: 1º é RTF, não Walkthrough.',
+          'd) Errada: 3º é SQC, não SQA.'
+        ]
+      }
+    ],
+    graph: {
+      title: 'Q5–Q8 • Análise de Gráficos de Defeitos (3,0 pts)',
+      desc: 'Analise os gráficos por sprint (Sprints 1 a 6) de Bugs Interruptores e Bugs Não Críticos:\n5) Onde começa o Gap por sprint em cada gráfico?\n6) Qual gráfico está NORMAL e qual está ANORMAL? Justifique pelo formato das curvas.\n7) Qual é a diferença entre os dois gráficos quanto à relação entre defeitos reportados e correções?\n8) No gráfico normal (Interruptores), em qual sprint o Gap zera e quais são as 2 interpretações possíveis para a queda a zero (burnout)?',
+      svg: `<svg width="100%" viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+        <text x="80" y="12" text-anchor="middle" font-size="8" font-weight="bold" fill="#1E3A8A">Gráfico A (Interruptores)</text>
+        <line x1="20" y1="88" x2="145" y2="88" stroke="#64748B" stroke-width="1"/>
+        <line x1="20" y1="20" x2="20" y2="88" stroke="#64748B" stroke-width="1"/>
+        <polyline fill="none" stroke="#2563EB" stroke-width="2" points="30,56 52,38 74,64 96,80 118,88 140,88"/>
+        <polyline fill="none" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3,2" points="30,72 52,46 74,50 96,74 118,88 140,88"/>
+        <text x="82" y="102" text-anchor="middle" font-size="6.8" fill="#475569">Novos(4,6,3,1,0,0) Corrig(2,5,5,2,0,0)</text>
+        <text x="240" y="12" text-anchor="middle" font-size="8" font-weight="bold" fill="#991B1B">Gráfico B (Não Críticos)</text>
+        <line x1="175" y1="88" x2="305" y2="88" stroke="#64748B" stroke-width="1"/>
+        <line x1="175" y1="20" x2="175" y2="88" stroke="#64748B" stroke-width="1"/>
+        <polyline fill="none" stroke="#DC2626" stroke-width="2" points="185,74 207,66 229,58 251,50 273,34 295,26"/>
+        <polyline fill="none" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3,2" points="185,80 207,80 229,74 251,74 273,74 295,68"/>
+        <text x="240" y="102" text-anchor="middle" font-size="6.8" fill="#475569">Novos(2,3,4,5,7,8) Corrig(1,1,2,2,2,3)</text>
+      </svg>`,
+      gab: '5) O Gap começa no Sprint 1 em ambos (Interruptores: 4−2=2; Não Críticos: 2−1=1).<br>6) Gráfico A é NORMAL (curva por sprint em parábola 4→6→3→1→0→0 e cumulativa estabiliza em 14). Gráfico B é ANORMAL (novos bugs crescem continuamente até 8 e cumulativa não estabiliza).<br>7) Em A, as correções acompanham a entrada de defeitos até zerar; em B, as correções ficam abaixo dos novos defeitos, gerando Gap crescente (Sprint 4 = 8; Sprint 6 = 18) e alta latência.<br>8) Zera no Sprint 4 (14−14=0). Burnout admite 2 interpretações: (1) equipe errando menos / processo melhor OU (2) testes e revisões perdendo eficácia para achar defeitos latentes.'
+    }
+  },
+
+  '2': {
+    mcqs: [
+      {
+        num: 'Q1 • Valor das Revisões e Estática vs. Dinâmica (1,0 pt)',
+        text: 'Leia as asserções a seguir e assinale a alternativa correta:\n\nI - Segundo o estudo de Capers Jones, equipes que aplicam apenas pontos de garantia da qualidade e testes com equipe própria (sem inspeções de design e código) atingem média de remoção de defeitos de 65%.\nII - As revisões informais, como o Pair Programming, exigem avaliação por escrito dos objetos e emissão de relatório formal de responsabilidades.\nIII - A maioria dos defeitos de software (~60% a 64%) é introduzida nas atividades de análise e design, e não na codificação.',
+        opts: [
+          'a) Todas as afirmações são falsas',
+          'b) As afirmações I e II são verdadeiras',
+          'c) As afirmações II e III são verdadeiras',
+          'd) As afirmações I e III são verdadeiras',
+          'e) Somente uma afirmação é verdadeira'
+        ],
+        ans: 3,
+        reasons: [
+          'a) Errada: I e III são verdadeiras.',
+          'b) Errada: II é falsa — revisões informais ocorrem SEM produção de comentários ou relatórios escritos (Aula 12, slide 15).',
+          'c) Errada: II é falsa.',
+          'd) Certa: I (Aula 12, slide 22) e III (Aula 11, slide 10) são verdadeiras.',
+          'e) Errada: há duas afirmações verdadeiras.'
+        ]
+      },
+      {
+        num: 'Q2 • Asserção PORQUE — Integração OO (1,0 pt)',
+        text: 'Considerando os conceitos aplicados aos testes orientados a objetos, analise as asserções:\n\nI. Na estratégia incremental (2 a 2) de teste de integração Inter-Classes do caixa eletrônico (InterfaceATM -> ATM -> Banco -> Conta), deve-se testar primeiro o par InterfaceATM -> ATM e por último o par Banco -> Conta.\n\nPORQUE\n\nII. A estratégia incremental recomenda partir das classes que só colaboram para as classes que só solicitam colaboração.',
+        opts: [
+          'a) As duas asserções são verdadeiras e a segunda justifica a primeira',
+          'b) As duas asserções são verdadeiras e a segunda não justifica a primeira',
+          'c) As duas asserções são falsas',
+          'd) Apenas a primeira asserção é verdadeira',
+          'e) Apenas a segunda asserção é verdadeira'
+        ],
+        ans: 4,
+        reasons: [
+          'a) Errada: I é falsa (inverteu a ordem da integração).',
+          'b) Errada: I é falsa.',
+          'c) Errada: II é verdadeira.',
+          'd) Errada: I é falsa.',
+          'e) Certa: II é verdadeira (Aula 10, slide 30), e justamente por isso testa-se primeiro Banco -> Conta (quem só colabora) e por último InterfaceATM -> ATM (quem só solicita).'
+        ]
+      },
+      {
+        num: 'Q3 • Interpretação de Métrica — Yield (1,0 pt)',
+        text: 'Considere a métrica Yield = a / (a + b) (Capers Jones), onde a é o nº de defeitos localizados antes da implantação e b é o nº de defeitos localizados após a implantação.\n\nLeia as afirmações abaixo e assinale a alternativa correta:\n\nI. Se a = 90 e b = 10, o Yield resultante é 0,90 (90%).\nII. Quanto menor o valor de b em relação a a, mais próximo de 1 (100%) fica o Yield.\nIII. Um Yield superior a 0,99 é obtido facilmente usando apenas testes dinâmicos de sistema, sem necessidade de inspeções ou revisões.',
+        opts: [
+          'a) Todas as afirmações estão corretas',
+          'b) As afirmações I e II estão corretas',
+          'c) As afirmações I e III estão corretas',
+          'd) As afirmações II e III estão corretas',
+          'e) Todas as afirmações estão erradas'
+        ],
+        ans: 1,
+        reasons: [
+          'a) Errada: III é falsa.',
+          'b) Certa: I e II estão corretas; III é falsa porque o slide 21 da Aula 12 afirma que Yield > 0,99 só foi obtido em empresas com forte aplicação das técnicas estáticas (inspeção e revisão).',
+          'c) Errada: III é falsa.',
+          'd) Errada: III é falsa.',
+          'e) Errada: I e II estão corretas.'
+        ]
+      },
+      {
+        num: 'Q4 • Cenário de 2 Propriedades Violadas (1,0 pt)',
+        text: 'Ao revisar artefatos de um sistema, o analista encontrou dois problemas: (1) a mesma regra de cálculo de frete estava copiada literalmente em 4 documentos diferentes em vez de ser referenciada; (2) um requisito foi redigido com termos vagos que dão margem a duas interpretações opostas.\n\nEsses artefatos, respectivamente, não atendem a quais propriedades desejáveis:',
+        opts: [
+          'a) Não redundância e Não ambiguidade',
+          'b) Consistência e Completude',
+          'c) Não redundância e Adequação estética',
+          'd) Correção e Não ambiguidade',
+          'e) Ausência de informações estranhas e Consistência'
+        ],
+        ans: 0,
+        reasons: [
+          'a) Certa: copiar informação em vez de referenciar viola Não redundância (Aula 12, slide 8); dar margem a interpretações distintas viola Não ambiguidade (slide 7).',
+          'b) Errada: não se trata de conflito entre requisitos nem de omissão.',
+          'c) Errada: o item (2) é ambiguidade, não estética.',
+          'd) Errada: o item (1) é redundância.',
+          'e) Errada: nenhuma das duas propriedades se aplica.'
+        ]
+      },
+      {
+        num: 'Q9 • Texto Contextualizado + Diagrama do Ciclo de Vida UML (1,0 pt)',
+        text: 'A empresa AlphaSoft utiliza uma ferramenta de bug tracking baseada no diagrama UML do Ciclo de Vida de um Defeito (Aula 14). Um defeito corrigido pelo desenvolvedor foi aprovado no reteste e movido para o estado externo Corrigido. Na sprint seguinte, o bug voltou a acontecer em produção e seguiu a seta de retorno voltando ao estado composto Aberto, entrando especificamente no subestado marcado com X. Qual subestado X representa?',
+        svg: `<svg width="100%" viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+          <defs><marker id="ar2" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#1E293B"/></marker></defs>
+          <rect x="18" y="14" width="84" height="72" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+          <text x="60" y="27" text-anchor="middle" font-size="8" font-weight="bold" fill="#1E3A8A">Aberto</text>
+          <rect x="28" y="33" width="64" height="18" rx="4" fill="#FFFFFF" stroke="#60A5FA"/><text x="60" y="45" text-anchor="middle" font-size="7.5">Novo</text>
+          <rect x="28" y="57" width="64" height="22" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/><text x="60" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#B45309">X</text>
+          <line x1="102" y1="45" x2="122" y2="45" stroke="#1E293B" stroke-width="1.4" marker-end="url(#ar2)"/>
+          <rect x="124" y="18" width="104" height="58" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+          <text x="176" y="33" text-anchor="middle" font-size="8" font-weight="bold">Em Correção</text>
+          <text x="176" y="47" text-anchor="middle" font-size="6.8" fill="#475569">Pendente → Corrigido →</text>
+          <text x="176" y="58" text-anchor="middle" font-size="6.8" fill="#475569">Revisado / Retestado</text>
+          <line x1="228" y1="47" x2="248" y2="47" stroke="#1E293B" stroke-width="1.4" marker-end="url(#ar2)"/>
+          <rect x="250" y="34" width="64" height="26" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/><text x="282" y="50" text-anchor="middle" font-size="8" font-weight="bold" fill="#065F46">Corrigido</text>
+          <path d="M 282 60 L 282 98 L 60 98 L 60 80" fill="none" stroke="#DC2626" stroke-width="1.3" marker-end="url(#ar2)"/>
+          <text x="171" y="108" text-anchor="middle" font-size="7" fill="#B91C1C">Retorno por reincidência</text>
+        </svg>`,
+        opts: ['a) Novo', 'b) Pendente', 'c) Recorrente', 'd) Revisado/Retestado', 'e) Encerrado'],
+        ans: 2,
+        reasons: [
+          'a) Errada: Novo é somente quando o defeito é aberto pela primeira vez.',
+          'b) Errada: Pendente fica dentro de Em Correção (quando o reteste falha).',
+          'c) Certa: no diagrama UML do Slide 6 da Aula 14, a reabertura após Corrigido retorna ao subestado Recorrente dentro de Aberto.',
+          'd) Errada: Revisado/Retestado é o último subestado dentro de Em Correção.',
+          'e) Errada: Encerrado corresponde ao estado final (saída após Corrigido).'
+        ]
+      },
+      {
+        num: 'Q10 • Associação 2 × 5 com 3 Distratores (2,0 pts)',
+        text: 'Associe a cada conceito à esquerda (1. Meetingless Inspection | 2. Gilb Inspection) o seu ÚNICO significado correto à direita (1,0 por acerto; cada erro desconta um acerto — 3 parênteses ficam em branco):\n\n(1º) Técnica em que o autor apresenta o código passo a passo para um grupo grande (>7 pessoas).\n(2º) Variação que elimina a reunião de inspeção para cortar custos, mas sofre com aumento significativo na taxa de falsos alarmes.\n(3º) Técnica de leitura de código baseada em decomposição top-down e abstração bottom-up.\n(4º) Variação que adiciona a etapa de process brainstorming em paralelo ao retrabalho para análise de causa-raiz e melhoria do processo.\n(5º) Prática ágil em que controlador e navegador programam juntos na mesma estação.',
+        opts: [
+          'a) 2º = 1 (Meetingless)  e  4º = 2 (Gilb) — demais em branco',
+          'b) 1º = 1 (Meetingless)  e  4º = 2 (Gilb) — demais em branco',
+          'c) 2º = 1 (Meetingless)  e  3º = 2 (Gilb) — demais em branco',
+          'd) 4º = 1 (Meetingless)  e  2º = 2 (Gilb) — demais em branco'
+        ],
+        ans: 0,
+        reasons: [
+          'a) Certa: 2º define Meetingless/Nominal Inspection e 4º define Gilb Inspection (Cap. 14 de Jeff Tian). Os distratores são Walkthrough (1º), Stepwise Abstraction (3º) e Pair Programming (5º).',
+          'b) Errada: 1º é Walkthrough.',
+          'c) Errada: 3º é Stepwise Abstraction.',
+          'd) Errada: inverteu 1 e 2.'
+        ]
+      }
+    ],
+    graph: {
+      title: 'Q5–Q8 • Análise de Gráficos de Defeitos (3,0 pts)',
+      desc: 'Analise os dados de Sprints 1 a 5 para Não Críticos e Interruptores:\n5) Onde começa e onde zera o Gap nos dois gráficos?\n6) Os dois gráficos estão normais ou algum está anormal? Justifique.\n7) Qual a diferença entre eles no ritmo de correção vs. severidade?\n8) O que significa alta latência de defeitos e por que ela não precisa ser igual para Interruptores e Estéticos?',
+      svg: `<svg width="100%" viewBox="0 0 320 105" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+        <text x="160" y="12" text-anchor="middle" font-size="8" font-weight="bold" fill="#0F172A">Não Críticos (Azul) vs. Interruptores (Vermelho) — Sprints 1 a 5</text>
+        <line x1="25" y1="82" x2="295" y2="82" stroke="#64748B" stroke-width="1"/>
+        <line x1="25" y1="20" x2="25" y2="82" stroke="#64748B" stroke-width="1"/>
+        <polyline fill="none" stroke="#2563EB" stroke-width="2" points="45,56 100,28 155,46 210,66 265,82"/>
+        <polyline fill="none" stroke="#DC2626" stroke-width="2" points="45,72 100,64 155,72 210,82 265,82"/>
+        <text x="160" y="96" text-anchor="middle" font-size="6.8" fill="#475569">Não Crít: Novos(3,6,4,2,0) Corrig(1,2,4,4,4) | Interr: Novos(1,2,1,0,0) Corrig(1,1,2,0,0)</text>
+      </svg>`,
+      gab: '5) Não Críticos: Gap começa no Sprint 1 (3−1=2) e zera no Sprint 5 (15−15=0). Interruptores: começa no Sprint 2 (3−2=1, pois no 1 abriu 1 e corrigiu 1) e zera no Sprint 3 (4−4=0).<br>6) Ambos estão NORMAIS (curvas por sprint em parábola descendo a zero e cumulativas estabilizando).<br>7) Interruptores são corrigidos rapidamente e normalizam já no Sprint 3–4; Não Críticos levam até o Sprint 5 para zerar o saldo pendente.<br>8) Alta latência = dificuldade de correção ou falta de tempo/recursos. NÃO precisa ser igual: Interruptores têm prioridade alta (latência mínima), enquanto Estéticos toleram latência maior.'
+    }
+  },
+
+  '3': {
+    mcqs: [
+      {
+        num: 'Q1 • Pecados em Revisões, IA e Overlook (1,0 pt)',
+        text: 'Leia as asserções a seguir e assinale a alternativa correta:\n\nI - Um dos 7 Pecados Capitais em Revisões é desviar a reunião de revisão para tentar resolver o problema.\nII - No fluxo ágil moderno, a Inteligência Artificial (IA) atua como primeira linha de defesa em Pull Requests, dispensando totalmente a revisão humana em módulos sensíveis.\nIII - O overlook ocorre porque o autor conhece tão bem o próprio material que tende a olhar por cima as revisões, sem adotar o nível de isenção exigido.',
+        opts: [
+          'a) Todas as afirmações são falsas',
+          'b) As afirmações I e II são verdadeiras',
+          'c) As afirmações II e III são verdadeiras',
+          'd) As afirmações I e III são verdadeiras',
+          'e) Somente uma afirmação é verdadeira'
+        ],
+        ans: 3,
+        reasons: [
+          'a) Errada: I e III são verdadeiras.',
+          'b) Errada: II é falsa — o slide 10 da Aula 13 ressalta que itens e materiais sensíveis NUNCA podem prescindir da revisão por olhos humanos.',
+          'c) Errada: II é falsa.',
+          'd) Certa: I (Aula 13, slide 29) e III (Aula 11, slide 11) são verdadeiras.',
+          'e) Errada: há duas afirmações verdadeiras.'
+        ]
+      },
+      {
+        num: 'Q2 • Asserção PORQUE — Classes e Retenção de Estado (1,0 pt)',
+        text: 'Considerando os conceitos aplicados aos testes orientados a objetos, analise as asserções:\n\nI. Uma classe utilitária, como a classe Math do Java, exige obrigatoriamente a aplicação de particionamento baseado em estados (DTE) para ser testada.\n\nPORQUE\n\nII. O particionamento por estados só é aplicável a classes cujas instâncias possuem retenção de estado significativo ao longo do ciclo de vida.',
+        opts: [
+          'a) As duas asserções são verdadeiras e a segunda justifica a primeira',
+          'b) As duas asserções são verdadeiras e a segunda não justifica a primeira',
+          'c) As duas asserções são falsas',
+          'd) Apenas a primeira asserção é verdadeira',
+          'e) Apenas a segunda asserção é verdadeira'
+        ],
+        ans: 4,
+        reasons: [
+          'a) Errada: I é falsa.',
+          'b) Errada: I é falsa.',
+          'c) Errada: II é verdadeira.',
+          'd) Errada: I é falsa (Math agrupa funções auxiliares que não dependem de estado de instância — Aula 10, slide 8).',
+          'e) Certa: II é verdadeira (slide 16: "aplicável desde que haja estado"), invalidando a obrigatoriedade afirmada em I.'
+        ]
+      },
+      {
+        num: 'Q3 • Interpretação de Métricas — Densidade e MTTR (1,0 pt)',
+        text: 'Considere as métricas Densidade de Defeitos (DD = Defeitos / KLOC) e Tempo Médio de Reparo (MTTR = ∑TCB / TBC). Leia as afirmações abaixo:\n\nI. Segundo os slides, a densidade de defeitos tipicamente não deveria ser superior a 10 defeitos/KLOC.\nII. No gráfico de Densidade por Complexidade Ciclomática V(G), módulos muito simples (V(G) = 1) também apresentam densidade alta, assim como módulos muito complexos.\nIII. O MTTR deve ser calculado apenas de forma geral para o projeto todo, sendo incorreto segmentá-lo por tipo de bug.',
+        opts: [
+          'a) Todas as afirmações estão corretas',
+          'b) As afirmações I e II estão corretas',
+          'c) As afirmações I e III estão corretas',
+          'd) As afirmações II e III estão corretas',
+          'e) Todas as afirmações estão erradas'
+        ],
+        ans: 1,
+        reasons: [
+          'a) Errada: III é falsa.',
+          'b) Certa: I (Aula 15, slide 4) e II (curva em U, Aula 14A, slide 12) são verdadeiras; III é falsa porque o slide 8 da Aula 15 destaca "MTTR GERAL e por TIPO DE BUG".',
+          'c) Errada: III é falsa.',
+          'd) Errada: III é falsa.',
+          'e) Errada: I e II estão corretas.'
+        ]
+      },
+      {
+        num: 'Q4 • Cenário de 2 Propriedades Violadas (1,0 pt)',
+        text: 'Durante uma revisão de código e diagramas, verificou-se que: (1) todas as classes Java de um módulo foram nomeadas começando com letra minúscula; (2) um diagrama de arquitetura estava tão desorganizado visualmente que se tornou ilegível para a equipe.\n\nEssas falhas violam, respectivamente, quais propriedades (ambas casos particulares de incorreção):',
+        opts: [
+          'a) Completude e Consistência',
+          'b) Adequação a padrões/convenções e Adequação estética',
+          'c) Não redundância e Não ambiguidade',
+          'd) Adequação estética e Ausência de informações estranhas',
+          'e) Correção semântica e Completude'
+        ],
+        ans: 1,
+        reasons: [
+          'a) Errada: não são omissão nem conflito.',
+          'b) Certa: classes Java em minúscula violam Adequação a padrões/convenções (Aula 12, slide 10); diagrama ilegível viola Adequação estética (slide 11).',
+          'c) Errada: não são cópia nem dupla interpretação.',
+          'd) Errada: a ordem está trocada e o item (1) não é informação estranha.',
+          'e) Errada: não envolve completude.'
+        ]
+      },
+      {
+        num: 'Q9 • Texto Contextualizado + Gráfico de Capers Jones (1,0 pt)',
+        text: 'A empresa BetaTech analisa o estudo de Capers Jones (1997) apresentado na Aula 12 (slide 19) comparando projetos sem revisões formais versus com revisões formais. No diagrama superior (sem revisões), os defeitos injetados em Requisitos, Design, Codificação e Documentação atravessam o ciclo e concentram sua descoberta nas duas últimas fases, marcadas pelo retângulo X. Como os slides denominam a região X?',
+        svg: `<svg width="100%" viewBox="0 0 330 98" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+          <defs><marker id="ar3" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#DC2626"/></marker></defs>
+          <text x="165" y="11" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#0F172A">Sem Revisões Formais (Jones, 1997)</text>
+          <rect x="10" y="18" width="52" height="16" fill="#F1F5F9" stroke="#64748B"/><text x="36" y="29" text-anchor="middle" font-size="6.8">Requisitos</text>
+          <rect x="62" y="18" width="52" height="16" fill="#F1F5F9" stroke="#64748B"/><text x="88" y="29" text-anchor="middle" font-size="6.8">Design</text>
+          <rect x="114" y="18" width="52" height="16" fill="#F1F5F9" stroke="#64748B"/><text x="140" y="29" text-anchor="middle" font-size="6.8">Codific.</text>
+          <rect x="166" y="18" width="52" height="16" fill="#F1F5F9" stroke="#64748B"/><text x="192" y="29" text-anchor="middle" font-size="6.8">Docum.</text>
+          <rect x="218" y="18" width="50" height="16" fill="#F1F5F9" stroke="#64748B"/><text x="243" y="29" text-anchor="middle" font-size="6.8">Testes</text>
+          <rect x="268" y="18" width="52" height="16" fill="#F1F5F9" stroke="#64748B"/><text x="294" y="29" text-anchor="middle" font-size="6.8">Manut.</text>
+          <line x1="36" y1="34" x2="243" y2="56" stroke="#DC2626" stroke-width="1.2" marker-end="url(#ar3)"/>
+          <line x1="88" y1="34" x2="255" y2="56" stroke="#DC2626" stroke-width="1.2" marker-end="url(#ar3)"/>
+          <line x1="140" y1="34" x2="288" y2="56" stroke="#DC2626" stroke-width="1.2" marker-end="url(#ar3)"/>
+          <rect x="218" y="58" width="102" height="28" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="269" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#B91C1C">X</text>
+        </svg>`,
+        opts: ['a) Zona de Latência', 'b) Zona do Caos', 'c) Zona de Amplificação', 'd) Zona de Burnout', 'e) Zona de Retrabalho'],
+        ans: 1,
+        reasons: [
+          'a) Errada: latência é o tempo escondido entre causa e manifestação.',
+          'b) Certa: no diagrama de Capers Jones (Aula 12, slide 19), o acúmulo tardio de defeitos em Testes e Manutenção recebe o nome de "Zona do Caos".',
+          'c) Errada: amplificação de defeitos é o modelo de Pressman (Aula 11).',
+          'd) Errada: burnout descreve a tendência de queda por sprint.',
+          'e) Errada: retrabalho é a razão entre defeitos reabertos e total.'
+        ]
+      },
+      {
+        num: 'Q10 • Associação 2 × 5 com 3 Distratores (2,0 pts)',
+        text: 'Associe a cada conceito à esquerda (1. Severidade de um Defeito | 2. Retrabalho - Rt) o seu ÚNICO significado correto à direita (1,0 por acerto; cada erro desconta um acerto — 3 parênteses ficam em branco):\n\n(1º) Ordem de urgência para corrigir o defeito (Alta, Média ou Baixa).\n(2º) Classificação do impacto do defeito no projeto ou software em produção (Interruptor, Crítico, Não Crítico, Estético).\n(3º) Diferença entre o número de defeitos abertos e o número de defeitos corrigidos.\n(4º) Proporção de defeitos reabertos em relação ao total de defeitos registrados.\n(5º) Tempo médio necessário para reparar um defeito corrigido (∑TCB / TBC).',
+        opts: [
+          'a) 2º = 1 (Severidade)  e  4º = 2 (Retrabalho) — demais em branco',
+          'b) 1º = 1 (Severidade)  e  4º = 2 (Retrabalho) — demais em branco',
+          'c) 2º = 1 (Severidade)  e  3º = 2 (Retrabalho) — demais em branco',
+          'd) 2º = 1 (Severidade)  e  5º = 2 (Retrabalho) — demais em branco'
+        ],
+        ans: 0,
+        reasons: [
+          'a) Certa: 2º define Severidade (Aula 14, slide 7) e 4º define Retrabalho Rt (Aula 15, slide 9). Os distratores são Prioridade (1º), Gap de defeitos (3º) e MTTR (5º).',
+          'b) Errada: 1º define Prioridade.',
+          'c) Errada: 3º define Gap de defeitos.',
+          'd) Errada: 5º define MTTR.'
+        ]
+      }
+    ],
+    graph: {
+      title: 'Q5–Q8 • Análise de Gráficos de Defeitos (3,0 pts)',
+      desc: 'Analise os gráficos do Módulo 1 (Interruptores) e Módulo 2 (Não Críticos) nas Sprints 1 a 6:\n5) Onde começa e onde zera o Gap no Módulo 1?\n6) Qual módulo está NORMAL e qual está ANORMAL? Justifique.\n7) Calcule o Gap do Módulo 2 no Sprint 3 e no Sprint 6 e explique a diferença de comportamento em relação ao Módulo 1.\n8) Se um gráfico de rastreamento não indicar o recorte dos dados na legenda, o que se infere segundo os slides da Aula 15?',
+      svg: `<svg width="100%" viewBox="0 0 320 105" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+        <text x="160" y="12" text-anchor="middle" font-size="8" font-weight="bold" fill="#0F172A">Mód 1: Interruptores (Verde) vs. Mód 2: Não Críticos (Vermelho)</text>
+        <line x1="25" y1="82" x2="295" y2="82" stroke="#64748B" stroke-width="1"/>
+        <line x1="25" y1="20" x2="25" y2="82" stroke="#64748B" stroke-width="1"/>
+        <polyline fill="none" stroke="#16A34A" stroke-width="2" points="40,36 90,54 140,72 190,82 240,82 290,82"/>
+        <polyline fill="none" stroke="#DC2626" stroke-width="2" points="40,54 90,28 140,36 190,36 240,36 290,36"/>
+        <text x="160" y="96" text-anchor="middle" font-size="6.8" fill="#475569">Mód1: Novos(5,3,1,0,0,0) Corrig(4,3,2,0,0,0) | Mód2: Novos(3,6,5,5,5,5) Corrig(1,3,4,4,5,5)</text>
+      </svg>`,
+      gab: '5) No Módulo 1, o Gap começa no Sprint 1 (5−4=1) e zera no Sprint 3 (9−9=0).<br>6) Módulo 1 é NORMAL (cai até zero e estabiliza). Módulo 2 é ANORMAL (fica travado em platô de 5 novos defeitos por sprint sem cair e a cumulativa cresce linearmente).<br>7) Módulo 2: Sprint 3 = 14−8 = Gap 6; Sprint 6 = 29−22 = Gap 7. Diferente do Módulo 1 (onde correções zeram o backlog), o Módulo 2 mantém defeitos residuais constantes e não reduz a injeção de novos erros.<br>8) Infere-se que o recorte dos dados é pelo TOTAL DE DEFEITOS (nota em vermelho do Slide 14 da Aula 15).'
+    }
+  }
+};
+
+let currentSim = '1';
+const answers = { '1': {}, '2': {}, '3': {} };
+
+function setSim(s, btn) {
+  currentSim = s;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function resetSim() {
+  answers[currentSim] = {};
+  render();
+}
+function choose(qIdx, optIdx) {
+  if (answers[currentSim][qIdx] !== undefined) return;
+  answers[currentSim][qIdx] = optIdx;
+  render();
+}
+function toggleGab() {
+  document.getElementById('gabBox').classList.toggle('show');
+}
+
+function render() {
+  const sim = sims[currentSim];
+  const ansMap = answers[currentSim];
+  const quizEl = document.getElementById('quiz');
+
+  let html = sim.mcqs.map((q, qi) => {
+    const chosen = ansMap[qi];
+    const answered = chosen !== undefined;
+    const isOk = chosen === q.ans;
+    const extraSvg = q.svg ? `<div class="svg-wrap">${q.svg}</div>` : '';
+    return `
+      <div class="q-card">
+        <div class="q-meta">Simulado ${currentSim} • ${q.num}</div>
+        <div class="q-text">${q.text}</div>
+        ${extraSvg}
+        <div class="opts">
+          ${q.opts.map((o, oi) => {
+            let cls = 'opt';
+            if (answered) {
+              if (oi === q.ans) cls += ' correct';
+              else if (oi === chosen) cls += ' wrong';
+            }
+            return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="choose(${qi}, ${oi})">${o}</button>`;
+          }).join('')}
+        </div>
+        <div class="feedback ${answered ? 'show' : ''}">
+          <div class="fb-head ${isOk ? 'ok' : 'err'}">${isOk ? '✓ Acertou!' : '✗ Errou — veja o motivo de cada alternativa:'}</div>
+          <ul class="fb-list">
+            ${q.reasons.map((r, ri) => `<li style="${ri === q.ans ? 'font-weight:700;color:#15803D;' : ''}">${r}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  html += `
+    <div class="q-card">
+      <div class="q-meta">Simulado ${currentSim} • ${sim.graph.title}</div>
+      <div class="q-text">${sim.graph.desc}</div>
+      <div class="svg-wrap">${sim.graph.svg}</div>
+      <textarea placeholder="Escreva aqui sua análise (onde começa o Gap, qual gráfico é normal/anormal e diferença por defeitos/correções)..."></textarea>
+      <div style="margin-top:8px;">
+        <button class="btn-sm" onclick="toggleGab()">Ver / Ocultar Gabarito do Gráfico</button>
+      </div>
+      <div id="gabBox" class="gab-box">${sim.graph.gab}</div>
+    </div>
+  `;
+
+  quizEl.innerHTML = html;
+
+  const answeredCount = Object.keys(ansMap).length;
+  const hits = Object.keys(ansMap).filter(k => ansMap[k] === sim.mcqs[k].ans).length;
+  document.getElementById('scoreText').textContent = `Acertos: ${hits} / ${answeredCount} objetivas`;
+}
+
+render();
+</script>
+</body>
+</html>

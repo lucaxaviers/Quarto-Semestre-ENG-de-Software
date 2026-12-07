@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício Resolvido Aula 08 — Catálogo de Filmes com Tabela e Fetch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Catálogo de Filmes (Exercício 100% Resolvido)</h2>
+    <p>Exemplo de renderização dinâmica de tabela, filtro no front e consumo via fetch.</p>
+
+    <div class="linha-flex">
+      <label for="filtroGenero">Gênero:</label>
+      <select id="filtroGenero">
+        <option value="">Todos os gêneros</option>
+        <option value="Ficção">Ficção</option>
+        <option value="Ação">Ação</option>
+        <option value="Animação">Animação</option>
+      </select>
+
+      <button type="button" id="btnFiltrarFilmes">Filtrar</button>
+      <button type="button" id="btnLimparFiltro">Ver Todos</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Diretor</th>
+          <th>Gênero</th>
+          <th>Ano</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaFilmes"></tbody>
+    </table>
+
+    <div style="margin-top: 24px;">
+      <h3>Simulação de Chamada Fetch à API:</h3>
+      <button type="button" id="btnSimularFetch">Executar fetch('/filmes')</button>
+      <pre id="saidaFetch">// O resultado aparecerá aqui...</pre>
+    </div>
+  </div>
+
+</body>
+
+</html>

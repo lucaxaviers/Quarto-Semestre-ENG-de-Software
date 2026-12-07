@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Endereço - ViaCEP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <form id="form-endereco">
+            <h1 class="linha-completa">Cadastro de Endereço</h1>
+
+            <div class="linha linha-completa grupo-cep">
+                <div class="campo-cep">
+                    <label for="cep">CEP:</label>
+                    <input type="text" id="cep" name="cep" placeholder="Ex: 01001-000" maxlength="9">
+                </div>
+                <button type="button" id="btn-buscar">Buscar CEP</button>
+            </div>
+
+            <div id="mensagem" class="linha-completa mensagem" aria-live="polite"></div>
+
+            <div class="linha linha-completa">
+                <label for="logradouro">Logradouro (Rua):</label>
+                <input type="text" id="logradouro" name="logradouro" readonly>
+            </div>
+
+            <div class="linha">
+                <label for="bairro">Bairro:</label>
+                <input type="text" id="bairro" name="bairro" readonly>
+            </div>
+
+            <div class="linha">
+                <label for="cidade">Cidade:</label>
+                <input type="text" id="cidade" name="cidade" readonly>
+            </div>
+
+            <div class="linha">
+                <label for="uf">Estado (UF):</label>
+                <input type="text" id="uf" name="uf" readonly>
+            </div>
+
+            <div class="linha">
+                <label for="numero">Número:</label>
+                <input type="text" id="numero" name="numero" placeholder="Ex: 123">
+            </div>
+
+            <div class="linha linha-completa">
+                <label for="complemento">Complemento:</label>
+                <input type="text" id="complemento" name="complemento" placeholder="Ex: Apto 45, Bloco B">
+            </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

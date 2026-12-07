@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 03 — Teste OO, Técnicas Estáticas e Métricas | Prof. Ivan Granja</title>
+  <link rel="stylesheet" href="slides.css" />
+</head>
+<body data-module="vv3" data-next-msg="Excelente domínio da Aula 3. Você completou todos os 3 módulos (P1 + P2).">
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <nav class="module-switcher" aria-label="Módulos do curso">
+          <a class="mod-link" href="index.html">Aula 1</a>
+          <a class="mod-link" href="aula-02.html">Aula 2</a>
+          <a class="mod-link active" href="aula-03.html">Aula 3</a>
+          <a class="mod-link" href="aula-04.html">Aula 4</a>
+          <a class="mod-link" href="simulado-rec.html">Simulado REC</a>
+        </nav>
+        <span class="topbar-title">Teste OO, Estáticas e Métricas (Prof. Ivan Granja)</span>
+      </div>
+      <div class="nav-controls">
+        <span class="quiz-progress" id="quizProgress" title="Exercícios respondidos nos slides 1 a 7">Exercícios 0/7</span>
+        <button class="btn btn-ghost" id="btnResetAll" type="button" title="Apagar respostas salvas">Zerar</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 8</span>
+        <button class="btn" id="btnPrev" type="button" aria-label="Slide anterior">Anterior</button>
+        <button class="btn btn-primary" id="btnNext" type="button" aria-label="Próximo slide">Próximo</button>
+      </div>
+    </div>
+    <nav class="slide-pills" id="slidePills" aria-label="Índice dos slides">
+      <button class="pill-btn active" data-slide="0" type="button">1. Mapa &amp; Siglas</button>
+      <button class="pill-btn" data-slide="1" type="button">2. Pilares Teste OO</button>
+      <button class="pill-btn" data-slide="2" type="button">3. Estados &amp; Inter-Classes</button>
+      <button class="pill-btn" data-slide="3" type="button">4. Técnicas Estáticas</button>
+      <button class="pill-btn" data-slide="4" type="button">5. Amplificação Defeitos</button>
+      <button class="pill-btn" data-slide="5" type="button">6. Métricas &amp; Yield</button>
+      <button class="pill-btn" data-slide="6" type="button">7. Curvas &amp; Gap</button>
+      <button class="pill-btn" data-slide="7" type="button">8. Simulado (5 Questões)</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-index="0">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 1 · Visão Geral do Módulo 3</span>
+        <span class="slide-ref">P1 Modelos C e D + Gráficos</span>
+      </div>
+      <h1 class="slide-title">Teste OO, Revisões Estáticas, Yield e Curvas de Defeitos.</h1>
+      <p class="slide-lead">
+        Este módulo fecha todo o conteúdo cobrado nos modelos mais avançados de P1 (Teste Orientado a Objetos, Walkthrough vs. RTF, Amplificação de Defeitos, Yield) e nos gráficos de monitoramento de defeitos.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">O que mais reprova neste bloco</span>
+          <div class="term-item">
+            <div class="term-title">1. Mitos de Teste OO (Binder)</div>
+            <p class="term-desc">Achar que método herdado sem sobrescrita dispensa reteste, ou achar que testar só transições válidas de estado basta.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">2. Confundir Walkthrough com RTF / Inspeção</div>
+            <p class="term-desc"><strong>Walkthrough</strong> = fórum informal com o autor ("programação sem ego"). <strong>RTF / Inspeção</strong> = formal, checklist, moderador, papéis rígidos.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">3. Yield &gt; 1 e Queda na Curva de Defeitos</div>
+            <p class="term-desc"><code>Yield = a / (a + b)</code> nunca passa de <code>1</code>. Queda de bugs novos tem <strong>duas interpretações</strong> (time melhorou OU testes perderam eficácia).</p>
+          </div>
+        </div>
+
+        <div class="box-subtle">
+          <span class="box-label">Glossário do Módulo 3 (PT / EN + Siglas)</span>
+          <table>
+            <thead>
+              <tr><th>Sigla</th><th>Inglês (Original)</th><th>Português</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>OO</code></td><td>Object-Oriented Testing</td><td>Teste Orientado a Objetos</td></tr>
+              <tr><td><code>DTE</code></td><td>State Transition Diagram (STD)</td><td>Diagrama de Transição de Estados</td></tr>
+              <tr><td><code>AAA</code></td><td>Arrange, Act, Assert</td><td>Preparar, Agir, Verificar</td></tr>
+              <tr><td><code>RTF</code></td><td>Formal Technical Review (FTR)</td><td>Revisão Técnica Formal</td></tr>
+              <tr><td><code>TCTE</code></td><td>Executed Test Cases</td><td>Total de Casos de Teste Executados</td></tr>
+              <tr><td><code>TCTRF</code></td><td>Failed Test Cases</td><td>Total de Casos que Revelaram Falhas</td></tr>
+              <tr><td><code>TF</code></td><td>Total Failures</td><td>Total de Falhas Expostas</td></tr>
+              <tr><td><code>MTTR</code></td><td>Mean Time to Repair</td><td>Tempo Médio para Reparo</td></tr>
+              <tr><td><code>DD</code></td><td>Defect Density (Defects / KLOC)</td><td>Densidade de Defeitos por mil linhas</td></tr>
+              <tr><td><code>Y</code></td><td>Defect Removal Yield</td><td>Eficácia na Remoção antes da Entrega</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q1">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 1</span></div>
+        <p class="quiz-question">Qual sigla e definição estão corretamente pareadas segundo a nomenclatura das aulas 10 a 15?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) RTF — execução automatizada do sistema em ambiente de produção.</button>
+          <button class="option-btn" data-correct="true" type="button">b) MTTR (Mean Time to Repair) — tempo médio gasto para corrigir defeitos.</button>
+          <button class="option-btn" data-correct="false" type="button">c) DD (Defect Density) — total de casos de teste não executados no sprint.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. MTTR mede o tempo médio de reparo (∑ TCB / TBC). RTF é análise estática (sem execução) e DD é Defeitos / KLOC." data-err="Incorreto. RTF nunca executa código em produção e DD mede defeitos por mil linhas de código (KLOC)."></div>
+      </div>
+
+      <div class="footer-nav">
+        <a class="btn" href="aula-02.html">Voltar à Aula 2</a>
+        <button class="btn btn-primary" onclick="goToSlide(1)" type="button">Ir para Slide 2: Pilares do Teste OO</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-index="1">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 2 · Desafios do Teste Orientado a Objetos</span>
+        <span class="slide-ref">Cai em P1 Modelo C (Q1) e D (Q2)</span>
+      </div>
+      <h2 class="slide-title">Reuso exige reteste; estados inválidos testam encapsulamento.</h2>
+      <p class="slide-lead">
+        Mito clássico: <em>"reusar código OO elimina a necessidade de testar"</em>. Realidade (Binder): <strong>cada reuso cria um novo contexto, logo o reteste é obrigatório</strong>.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 205" role="img" aria-label="Pirâmide do Teste na Visão Orientada a Objetos">
+          <rect x="10" y="10" width="800" height="185" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <polygon points="240,26 175,78 305,78" fill="#141416"/>
+          <text x="240" y="64" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Inter-Classes E2E</text>
+
+          <polygon points="170,83 310,83 352,128 128,128" fill="#0066CC"/>
+          <text x="240" y="110" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Inter-Classes (Integração)</text>
+
+          <polygon points="122,133 358,133 405,180 75,180" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"/>
+          <text x="240" y="155" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">Intra-Classe (Base superior) &amp; Intra-Método (Base)</text>
+          <text x="240" y="171" text-anchor="middle" fill="#6E6E73" font-size="9">Unidade = Método isolado → Unidade = Classe completa</text>
+
+          <!-- Explicação lateral -->
+          <rect x="435" y="28" width="356" height="150" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="453" y="54" fill="#0066CC" font-size="11" font-weight="700">TIPOS DE CLASSES</text>
+          <text x="453" y="78" fill="#141416" font-size="12" font-weight="700">• Utilitária:</text>
+          <text x="530" y="78" fill="#6E6E73" font-size="11">sem estado de instância (ex.: Math)</text>
+          <text x="453" y="104" fill="#141416" font-size="12" font-weight="700">• Entidade (Entity):</text>
+          <text x="572" y="104" fill="#6E6E73" font-size="11">dados + estado (Conta, Turma)</text>
+          <text x="453" y="130" fill="#141416" font-size="12" font-weight="700">• Controladora (Controller):</text>
+          <text x="615" y="130" fill="#6E6E73" font-size="11">orquestra eventos/APIs</text>
+          <text x="453" y="160" fill="#0066CC" font-size="11" font-weight="600">Classes com estado exigem testes de transição!</text>
+        </svg>
+        <div class="diagram-caption">Visão OO da Pirâmide: Intra-Método → Intra-Classe → Inter-Classes.</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <span class="box-label">Pilar 1 · Encapsulamento</span>
+          <div class="term-title">Encapsulation</div>
+          <p class="term-desc">Limita visibilidade de atributos/estados internos. Restringir testes apenas às transições <strong>válidas</strong> do diagrama <strong>não é suficiente</strong>: transições <strong>não previstas/inválidas</strong> revelam falhas de encapsulamento.</p>
+        </div>
+        <div class="box">
+          <span class="box-label">Pilar 2 · Herança</span>
+          <div class="term-title">Inheritance</div>
+          <p class="term-desc">Mesmo que um método herdado da superclasse <strong>não sofra sobrescrita</strong> (<em>overriding</em>), ele <strong>precisa ser retestado</strong> na subclasse, pois novos atributos/métodos podem alterar seu comportamento.</p>
+        </div>
+        <div class="box">
+          <span class="box-label">Pilar 3 · Polimorfismo</span>
+          <div class="term-title">Polymorphism</div>
+          <p class="term-desc">Cada implementação concreta de uma interface ou classe abstrata exige reteste em seu contexto específico para garantir o contrato esperado.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Duas questões exatas de P1 saem daqui:
+        <br/>• <strong>Modelo C Q1:</strong> <em>"restringir os testes apenas às sequências válidas já é suficiente"</em> → <strong>FALSA</strong>; <em>"transições não previstas revelam falhas de encapsulamento"</em> → <strong>VERDADEIRA</strong>.
+        <br/>• <strong>Modelo D Q2:</strong> <em>"Métodos herdados sem sobrecarga não dispensam novos testes na subclasse"</em> → <strong>VERDADEIRA</strong>; <em>"não são afetados por novos atributos da subclasse"</em> → <strong>FALSA</strong>.
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q2">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 2</span></div>
+        <p class="quiz-question">Uma subclasse <code>ContaPremium</code> herda integralmente o método <code>calcularTaxa()</code> de <code>Conta</code> sem sobrescrevê-lo. Segundo os princípios de Teste OO, devemos retestar <code>calcularTaxa()</code> em <code>ContaPremium</code>?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Não, pois herança estrita sem overriding garante que o comportamento nunca é afetado.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Sim, pois a subclasse cria um novo contexto e o método herdado pode ser afetado por novos atributos ou métodos chamados nela.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Apenas se a classe for do tipo Utilitária (como <code>Math</code>).</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Esse é o gabarito exato da Q2 da P1 Modelo D." data-err="Incorreto. Mesmo na herança estrita sem sobrescrita, o reteste no contexto da subclasse é obrigatório."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(0)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(2)" type="button">Ir para Slide 3: Estados &amp; Inter-Classes</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-index="2">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 3 · Retenção de Estado &amp; Particionamento OO</span>
+        <span class="slide-ref">Intra-Classe &amp; Inter-Classes</span>
+      </div>
+      <h2 class="slide-title">Objetos "lembram" do passado: teste o ciclo de vida.</h2>
+      <p class="slide-lead">
+        Diferente de funções isoladas em C, um objeto possui <strong>retenção de estado</strong> ao longo do ciclo <code>Instanciação → N chamadas → Destruição</code>.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 155" role="img" aria-label="Diagrama de Transição de Estados da Classe Conta">
+          <rect x="10" y="10" width="800" height="135" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <rect x="30" y="45" width="210" height="66" rx="12" fill="#FFFFFF" stroke="#0066CC" stroke-width="2"/>
+          <text x="135" y="74" text-anchor="middle" fill="#0066CC" font-size="13" font-weight="700">CREDORA</text>
+          <text x="135" y="94" text-anchor="middle" fill="#6E6E73" font-size="11">saldo &gt;= 0</text>
+
+          <rect x="315" y="45" width="210" height="66" rx="12" fill="#141416"/>
+          <text x="420" y="74" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">DEVEDORA</text>
+          <text x="420" y="94" text-anchor="middle" fill="#93C5FD" font-size="11">saldo &lt; 0</text>
+
+          <!-- Setas entre estados -->
+          <path d="M240 62 L315 62" stroke="#0066CC" stroke-width="2"/>
+          <text x="277" y="54" text-anchor="middle" fill="#0066CC" font-size="10" font-weight="700">sacar()</text>
+          <path d="M315 96 L240 96" stroke="#141416" stroke-width="2"/>
+          <text x="277" y="114" text-anchor="middle" fill="#141416" font-size="10" font-weight="700">depositar()</text>
+
+          <!-- Estratégias -->
+          <rect x="555" y="26" width="236" height="104" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="572" y="48" fill="#0066CC" font-size="11" font-weight="700">INTER-CLASSES (INTEGRAÇÃO)</text>
+          <text x="572" y="68" fill="#1D1D1F" font-size="11">1. Incremental (pares: A → B)</text>
+          <text x="572" y="88" fill="#1D1D1F" font-size="11">2. End-to-End (cenário completo)</text>
+          <text x="572" y="108" fill="#1D1D1F" font-size="11">3. Threads (entrada/evento)</text>
+        </svg>
+        <div class="diagram-caption">DTE da Classe Conta e estratégias de integração entre classes.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">3 Formas de Particionar uma Classe (Intra-Classe)</span>
+          <div class="term-item">
+            <div class="term-title">1. Por Estados (State-based)</div>
+            <p class="term-desc">Levantar estados e transições (ex.: <code>Credora → Devedora</code>) e executar sequências no padrão <strong>AAA (Arrange, Act, Assert)</strong> verificando a mudança de estado.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">2. Por Atributos (Attribute-based)</div>
+            <p class="term-desc">Separar métodos que <strong>usam</strong>, que <strong>modificam</strong> e que <strong>não afetam</strong> um atributo-chave (ex.: <code>saldo</code>, <code>limiteCredito</code>), aplicando EP e BVA na massa.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">3. Por Categorias de Métodos</div>
+            <p class="term-desc">Inicialização (Construtor), Computação (<code>sacar/depositar</code>), Setup (<em>setters</em>), Consultas (<em>getters</em> — não mudam estado) e Predicativas (<code>boolean</code>, ex.: <code>isCredora()</code>).</p>
+          </div>
+        </div>
+
+        <div class="example-box" style="margin-bottom:0;">
+          <span class="box-label">Exemplo prático em Java/TS (Padrão AAA com transição)</span>
+          <p class="term-desc">Testando a transição <code>Credora → Devedora</code> e retorno <code>Devedora → Credora</code>:</p>
+<pre>// Arrange: instancia com saldo 0 (Credora) e limite 500
+Conta c = new Conta("123", 0.0, 500.0);
+c.depositar(1000.0);               // permanece Credora (1000)
+
+// Act &amp; Assert 1: saque força transição para Devedora (-1)
+assertTrue(c.sacar(1001.0));
+assertEquals("DEVEDORA", c.getEstado());
+
+// Act &amp; Assert 2: depósito volta para Credora (+99)
+c.depositar(100.0);
+assertEquals("CREDORA", c.getEstado());</pre>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q3" style="margin-top:18px;">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 3</span></div>
+        <p class="quiz-question">Qual propriedade diferencia o teste de métodos de uma classe OO em relação a funções isoladas da programação procedimental?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Classes não aceitam uso de Particionamento de Equivalência nem BVA.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Objetos possuem retenção de estado ao longo de seu ciclo de vida, influenciando chamadas futuras de métodos.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Métodos getters sempre alteram o estado interno da instância.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Objetos retêm estado entre chamadas (Instanciação → N chamadas → Destruição), ao contrário de funções sem estado." data-err="Incorreto. EP e BVA continuam válidos para massas de dados em OO, e getters apenas consultam sem alterar estado."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(1)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(3)" type="button">Ir para Slide 4: Técnicas Estáticas</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-index="3">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 4 · Principais Técnicas Estáticas</span>
+        <span class="slide-ref">Cai em P1 Modelo C (Q2) e D (Q1)</span>
+      </div>
+      <h2 class="slide-title">Walkthrough é fórum sem ego; RTF é inspeção rígida.</h2>
+      <p class="slide-lead">
+        Nenhuma técnica estática executa o programa. O professor Ivan cobra diretamente as diferenças entre <strong>Walkthrough</strong>, <strong>RTF (Inspeção)</strong>, <strong>Peer Review</strong>, <strong>Deskchecking</strong> e <strong>Pair Programming</strong>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Técnica (PT / EN)</th><th>Formalidade</th><th>Quem participa</th><th>Palavras-chave da Prova (Lewis)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Walkthrough</strong></td>
+              <td>Baixa / Média</td>
+              <td>Apresentador (<strong>autor</strong>) + grupo + relator</td>
+              <td><strong>"Programação sem ego"</strong>; <strong>fórum</strong> onde o dev não fica protetor; simulação passo a passo; preleção substitui preparo prévio.</td>
+            </tr>
+            <tr>
+              <td><strong>RTF / Inspeção</strong><br/><em>Formal Technical Review (FTR)</em></td>
+              <td><strong>Alta (rígida)</strong></td>
+              <td><strong>3 a 5 pessoas</strong> (Moderador, Autor, Projetista, Testador)</td>
+              <td>Papéis definidos, <strong>checklist</strong>, preparo prévio obrigatório, 90–120 min (~120 LOC/h), foco em achar defeitos (sem corrigir na reunião), relatório formal.</td>
+            </tr>
+            <tr>
+              <td><strong>Revisão por Pares</strong><br/><em>Peer Review</em></td>
+              <td>Baixa</td>
+              <td>Um colega (<em>peer</em>) revisa</td>
+              <td>Menos burocrática que RTF; aplicada em especificações, código, testes e documentação (PRs do dia a dia).</td>
+            </tr>
+            <tr>
+              <td><strong>Teste de Mesa</strong><br/><em>Deskchecking</em></td>
+              <td>Individual / Baixa</td>
+              <td>Leitura manual (deve ser compartilhada)</td>
+              <td>Revisão de mesa de código ou especificação; risco do autor não ser "destrutivo" contra o próprio trabalho (<em>overlook</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Programação em Par</strong><br/><em>Pair Programming</em></td>
+              <td>Contínua (XP)</td>
+              <td>Controlador + Observador (Navegador)</td>
+              <td>Revisão em tempo real durante a escrita do código; reduz a quase zero o tempo entre erro e remoção.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">Dia a dia (IA + Revisão Humana —)</span>
+        <p class="term-desc">
+          No fluxo ágil moderno, ferramentas automatizadas atuam como <strong>primeira linha de defesa</strong> ao abrir o <em>Pull Request</em> (pegando estilo e bugs óbvios), liberando os revisores humanos para focar em arquitetura e regras de negócio. <strong>Lembrete:</strong> itens sensíveis nunca prescindem de revisão humana; e jamais caia nos <strong>7 Pecados Capitais</strong> (criticar o autor em vez do produto, tentar corrigir na reunião de inspeção, ou focar no estilo em vez da essência).
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong>
+        <br/>• <strong>P1 Modelo C Q2 (Lewis):</strong> <em>"processo que promove programação sem ego... é um fórum..."</em> = <strong>Walkthrough</strong> (não confunda com Deskchecking!).
+        <br/>• <strong>P1 Modelo D Q1:</strong> Ele trocou Walkthrough pela descrição de Inspeção (<em>"processo formal com moderador externo sem autor"</em> → <strong>FALSA</strong>) e disse que RTF <em>"exige execução em produção"</em> (→ <strong>FALSA</strong>, pois RTF é estática!).
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q4">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 4</span></div>
+        <p class="quiz-question">Qual afirmação está correta sobre as técnicas de Análise Estática?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) RTF (Revisão Técnica Formal) exige a execução do código-fonte em ambiente de homologação.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Walkthrough promove a "programação sem ego" como um fórum colaborativo onde o autor apresenta o artefato passo a passo.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Na seção de inspeção da RTF, os participantes devem corrigir todo o código-fonte durante a própria reunião.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Walkthrough é esse fórum sem ego conduzido pelo apresentador. RTF não executa código e apenas aponta defeitos (não corrige na reunião)." data-err="Incorreto. Revisões técnicas nunca executam o software em homologação/produção, e na seção de inspeção o objetivo é encontrar defeitos, não corrigi-los na hora."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(2)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(4)" type="button">Ir para Slide 5: Amplificação de Defeitos</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-index="4">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 5 · Modelo de Amplificação de Defeitos</span>
+        <span class="slide-ref">P1 Modelo C e Variação (Q9 da Empresa Express)</span>
+      </div>
+      <h2 class="slide-title">Um erro inicial não filtrado se multiplica nas fases seguintes.</h2>
+      <p class="slide-lead">
+        O modelo da <strong>Empresa Express</strong> na prova mostra como defeitos de etapas anteriores se amplificam se a eficiência de detecção (<code>X</code>) ao final de cada fase for baixa.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 175" role="img" aria-label="Diagrama do Modelo de Amplificação de Defeitos (Empresa Express)">
+          <rect x="10" y="10" width="800" height="155" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <text x="82" y="76" text-anchor="middle" fill="#1D1D1F" font-size="11" font-weight="700">Erros do</text>
+          <text x="82" y="92" text-anchor="middle" fill="#1D1D1F" font-size="11" font-weight="700">passo anterior</text>
+          <path d="M135 82 L185 82" stroke="#141416" stroke-width="2"/>
+
+          <!-- Bloco interno da etapa -->
+          <rect x="188" y="28" width="265" height="118" rx="10" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"/>
+          <text x="320" y="55" text-anchor="middle" fill="#1D1D1F" font-size="12">Erros que atravessam</text>
+          <line x1="205" y1="68" x2="436" y2="68" stroke="#EAECEF"/>
+          <text x="320" y="90" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">Erros amplificados (multiplicam)</text>
+          <line x1="205" y1="103" x2="436" y2="103" stroke="#EAECEF"/>
+          <text x="320" y="126" text-anchor="middle" fill="#1D1D1F" font-size="12">Erros recém-gerados</text>
+
+          <!-- Caixa X -->
+          <rect x="453" y="28" width="110" height="118" rx="10" fill="#F0F4F8" stroke="#0066CC" stroke-width="2"/>
+          <text x="508" y="92" text-anchor="middle" fill="#0066CC" font-size="38" font-weight="700">X</text>
+          <text x="508" y="132" text-anchor="middle" fill="#1D1D1F" font-size="10" font-weight="600">% Eficiência Detecção</text>
+
+          <!-- Saída -->
+          <path d="M563 82 L615 82" stroke="#141416" stroke-width="2"/>
+          <rect x="618" y="48" width="174" height="68" rx="10" fill="#141416"/>
+          <text x="705" y="77" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Erros transmitidos</text>
+          <text x="705" y="95" text-anchor="middle" fill="#93C5FD" font-size="11">ao próximo passo</text>
+        </svg>
+        <div class="diagram-caption">Diagrama idêntico ao da Q9 da P1: X = porcentagem de eficiência na detecção de erros ao final da etapa.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">O que este modelo prova</span>
+          <div class="term-item">
+            <div class="term-title">Amplificação de Defeitos · Defect Amplification</div>
+            <p class="term-desc">Um único erro na fase de Requisitos ou Projeto (ex.: cardinalidade errada no MER) gera múltiplos defeitos no código de vários desenvolvedores.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Estimativa de Erros Latentes</div>
+            <p class="term-desc">Permite estimar quantos erros latentes atravessam e seguem para a etapa seguinte após aplicar o filtro <code>X</code>.</p>
+          </div>
+        </div>
+
+        <div class="tip-box" style="margin-bottom:0;">
+          <strong>Pegadinha Real da P1 Modelo C (Q9):</strong>
+          <br/>Na questão da Empresa Express, as afirmações eram:
+          <br/>• <strong>I.</strong> Permite estimar o número de erros latentes ao final de cada etapa. (<strong>Verdadeira</strong>)
+          <br/>• <strong>II.</strong> Evidencia o fenômeno da amplificação de defeitos. (<strong>Verdadeira</strong>)
+          <br/>• <strong>III.</strong> A eficiência de <code>X</code> aumenta em <em>todas as etapas</em> se implantados <em>testes</em> para controle de qualidade. (<strong>FALSA!</strong> Nas etapas iniciais — requisitos e projeto — não existem programas executáveis, logo <strong>testes dinâmicos não se aplicam</strong>; o que aumenta <code>X</code> nessas etapas são <strong>revisões e inspeções estáticas</strong>!).
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q5" style="margin-top:18px;">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 5</span></div>
+        <p class="quiz-question">No Modelo de Amplificação de Defeitos, por que implantar apenas "testes automatizados" não aumenta a eficiência de detecção X em todas as etapas do ciclo de vida?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Porque testes automatizados só funcionam na fase de requisitos.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Porque nas etapas iniciais (requisitos e design) não há código executável; nessas fases, X depende de atividades estáticas (revisões e inspeções).</button>
+          <button class="option-btn" data-correct="false" type="button">c) Porque X representa a complexidade ciclomática, que é constante.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. X é a % de eficiência na detecção de erros da etapa. Em requisitos e projeto, apenas técnicas estáticas (revisões/inspeções) aumentam X." data-err="Incorreto. Testes dinâmicos exigem código executável; etapas iniciais dependem de análise estática."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(3)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(5)" type="button">Ir para Slide 6: Métricas &amp; Yield</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-index="5">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 6 · Métricas, Medidas e Yield</span>
+        <span class="slide-ref">Cai em P1 Modelos C e D (Q2 e Q3)</span>
+      </div>
+      <h2 class="slide-title">Medida é o número bruto; Métrica é a função que compara.</h2>
+      <p class="slide-lead">
+        <em>"Você não controla aquilo que não pode medir"</em> (Tom DeMarco). Domine a diferença conceitual e as fórmulas de <strong>Yield</strong>, <strong>Efetividade</strong>, <strong>Eficácia</strong> e <strong>MTTR</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Medição × Medida × Métrica</span>
+          <div class="term-item">
+            <div class="term-title">Medir (Medição) · Measurement</div>
+            <p class="term-desc">É o <strong>ato/processo</strong> de avaliar uma grandeza comparando-a a um padrão ou unidade referencial.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Medida · Measure</div>
+            <p class="term-desc">É o <strong>resultado numérico bruto</strong> obtido (ex.: <code>TCTE = 40</code>, <code>TF = 12</code>).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Métrica · Metric (Lewis / BPM CBOK)</div>
+            <p class="term-desc">É uma <strong>função matemática</strong> ou <strong>indicação de algum aspecto quantitativo</strong> que relaciona medidas para gerar conclusão (ex.: <code>Defeitos / KLOC</code>).</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr><th>Métrica</th><th>Fórmula</th><th>O que indica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Yield (Y)</strong></td>
+                <td><code>Y = a / (a + b)</code></td>
+                <td><code>a</code> = defeitos antes da entrega; <code>b</code> = após entrega. Varia de <strong>0 a 1</strong> (nunca &gt; 1!). <code>Y = 1</code> indica zero retrabalho pós-entrega.</td>
+              </tr>
+              <tr>
+                <td><strong>Efetividade dos TCs</strong></td>
+                <td><code>TCTRF / TCTE</code></td>
+                <td>Proporção de casos de teste executados que realmente revelaram falhas.</td>
+              </tr>
+              <tr>
+                <td><strong>Eficácia dos Testes</strong></td>
+                <td><code>TF / TCTE</code></td>
+                <td>Média de falhas expostas por caso de teste executado (pode ser <code>&gt; 1</code> se um TC expuser várias falhas).</td>
+              </tr>
+              <tr>
+                <td><strong>MTTR</strong></td>
+                <td><code>∑ TCB / TBC</code></td>
+                <td>Tempo Médio para Reparo (geral ou por tipo/severidade de bug).</td>
+              </tr>
+              <tr>
+                <td><strong>Densidade (DD)</strong></td>
+                <td><code>Defeitos / KLOC</code></td>
+                <td>Qualidade do código por mil linhas (tipicamente &le; 10). Maior densidade ocorre em módulos <strong>muito simples</strong> e <strong>muito complexos</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Pegadinha Real da P1 Modelo C (Q3 — Yield):</strong>
+        <br/>• <strong>I.</strong> Se <code>Y = 1</code>, passou sem necessidade de correção após entrega (<code>b = 0</code>) → <strong>VERDADEIRA</strong>.
+        <br/>• <strong>II.</strong> <em>"Se resultar mais de 1..."</em> → <strong>IMPOSSÍVEL / FALSA</strong> (como <code>a, b &ge; 0</code>, <code>a / (a + b) &le; 1</code> sempre!).
+        <br/>• <strong>III.</strong> <em>"É um indicador de propensão a defeitos"</em> → <strong>FALSA</strong> (Yield mede eficiência na detecção/remoção antes da entrega, não propensão a defeitos!).
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q6">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 6</span></div>
+        <p class="quiz-question">Em uma release, 18 defeitos foram encontrados antes da implantação (<code>a = 18</code>) e 2 após a entrega ao cliente (<code>b = 2</code>). Qual o valor de Yield (Y) e o que ele indica?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Y = 9,0, indicando que o software tem alta propensão a defeitos.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Y = 0,90 (90%), indicando que 90% dos defeitos conhecidos foram detectados antes da entrega.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Y = 1,11, indicando cobertura total acima de 100%.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Y = 18 / (18 + 2) = 18 / 20 = 0,90. Yield sempre varia entre 0 e 1." data-err="Incorreto. A fórmula é a / (a + b) = 18 / (18 + 2) = 0,90. Yield nunca é maior que 1."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(4)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(6)" type="button">Ir para Slide 7: Curvas de Defeitos &amp; Gap</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-index="6">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 7 · Monitoramento, Severidade, Curvas &amp; Gap</span>
+        <span class="slide-ref">Cai nas questões de Gráficos!</span>
+      </div>
+      <h2 class="slide-title">Como interpretar curvas de defeitos e Gap por Sprint.</h2>
+      <p class="slide-lead">
+        Nos gráficos da prova, o professor compara <strong>Defeitos Novos × Corrigidos</strong> (por iteração e acumulados) e cobra o comportamento normal esperado.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 190" role="img" aria-label="Comportamento normal das curvas de defeitos: Por Sprint (parábola) vs Acumulado (estabiliza)">
+          <rect x="10" y="10" width="800" height="170" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+
+          <!-- Gráfico 1: Por Iteração (Parábola) -->
+          <rect x="26" y="24" width="372" height="142" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="212" y="44" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">Por Iteração/Sprint (Normal = Parábola)</text>
+          <line x1="54" y1="140" x2="376" y2="140" stroke="#6E6E73" stroke-width="1.2"/>
+          <line x1="54" y1="58" x2="54" y2="140" stroke="#6E6E73" stroke-width="1.2"/>
+          <path d="M68 134 Q 190 48, 360 132" fill="none" stroke="#0066CC" stroke-width="2.5"/>
+          <path d="M80 136 Q 210 64, 364 134" fill="none" stroke="#141416" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="275" y="70" fill="#0066CC" font-size="10" font-weight="700">— Novos (sobe e cai)</text>
+          <text x="275" y="84" fill="#141416" font-size="10">-- Corrigidos</text>
+
+          <!-- Gráfico 2: Acumulado (Curva em S / Estabiliza) -->
+          <rect x="422" y="24" width="372" height="142" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="608" y="44" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">Acumulados (Normal = Cresce rápido e estabiliza)</text>
+          <line x1="450" y1="140" x2="772" y2="140" stroke="#6E6E73" stroke-width="1.2"/>
+          <line x1="450" y1="58" x2="450" y2="140" stroke="#6E6E73" stroke-width="1.2"/>
+          <path d="M462 134 C 520 75, 610 66, 756 64" fill="none" stroke="#0066CC" stroke-width="2.5"/>
+          <path d="M472 136 C 540 96, 630 74, 756 66" fill="none" stroke="#141416" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="600" y1="68" x2="600" y2="90" stroke="#991B1B" stroke-width="2"/>
+          <text x="656" y="96" fill="#991B1B" font-size="10" font-weight="700">Gap = Abertos - Corrigidos</text>
+          <text x="656" y="110" fill="#6E6E73" font-size="9">Gap caindo → latência menor</text>
+        </svg>
+        <div class="diagram-caption">Comportamento normal: curva por sprint em parábola; cumulativa estabiliza em platô.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Severidade × Ação Desejável (Cai na tabela da prova!)</span>
+          <div class="term-item">
+            <div class="term-title">Interruptor (Blocker) → Correção imediata</div>
+            <p class="term-desc">O <strong>Gap</strong> (abertos - corrigidos) deve ser <strong>zero dentro da própria iteração</strong>, pois bloqueia o uso/testes.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Crítico → Correção na mesma iteração</div>
+            <p class="term-desc">Alta prioridade; deve zerar antes de fechar o sprint.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Não-Crítico / Estético → Mais rápida possível / Baixa</div>
+            <p class="term-desc">Pode acumular um Gap temporário enquanto o time prioriza interruptores/críticos.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Análise de Cenários nos Gráficos</span>
+          <div class="term-item">
+            <div class="term-title">Por que novos defeitos caem e a cumulativa estabiliza?</div>
+            <p class="term-desc">Existem <strong>duas conclusões possíveis</strong> que você deve citar na discursiva:<br/>
+            1. <strong>Positiva:</strong> a equipe está errando menos e aplicando melhor processos/métodos.<br/>
+            2. <strong>Alerta:</strong> os testes e revisões atuais <strong>perderam eficácia</strong> para descobrir os novos defeitos ou os latentes que restaram.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Gap em crescimento &amp; Alta Latência</div>
+            <p class="term-desc">Indica falta de capacidade/tempo/prioridade da equipe de dev para corrigir bugs na velocidade em que são descobertos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a3q7">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 7</span></div>
+        <p class="quiz-question">Em um projeto ágil, a curva de defeitos reportados por sprint entra em tendência de queda e a curva acumulada estabiliza em um platô. Segundo o conteúdo da disciplina, qual análise está correta?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) É certeza absoluta de que o software possui zero defeitos residuais.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Pode significar que a equipe está errando menos OU que as estratégias de testes/revisões não estão mais eficazes para encontrar os defeitos restantes.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Indica obrigatoriamente que o Gap de defeitos interruptores está aumentando.</button>
+        </div>
+        <div class="feedback" data-ok="Correto.: queda de novos bugs pode indicar melhora real do time ou perda de eficácia da estratégia de controle de qualidade." data-err="Incorreto. Nunca garante zero defeitos; há sempre a dupla hipótese (melhora da equipe ou perda de eficácia do QA/QC)."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(5)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(7)" type="button">Ir para Slide 8: Simulado Final (5 Questões)</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 ==================== -->
+    <section class="slide" data-index="7">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 8 · Simulado Final da Aula 3</span>
+        <span class="slide-ref">5 Questões estilo P1 (Modelos C e D + Gráficos)</span>
+      </div>
+      <h2 class="slide-title">Valide seu domínio completo para a SUB / REC.</h2>
+      <p class="slide-lead">
+        Responda às 5 questões abaixo e clique em <strong>Corrigir Simulado</strong>. Lembre-se da regra do desconto na associação (questão 5).
+      </p>
+
+      <div class="sim-q" data-sim="a3s1" data-ans="e" data-exp="Gabarito (e): I é falsa porque restringir a transições válidas não basta; II é verdadeira pois transições inesperadas revelam falhas de encapsulamento.">
+        <div class="sim-q-title">1. (2,0 pts · Teste OO e Estados) Avalie as asserções:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> No teste baseado em estados para uma classe OO, basta testar apenas as transições válidas previstas na especificação.<br/>
+          <strong>PORQUE</strong><br/>
+          <strong>II.</strong> Transições não previstas na especificação frequentemente revelam falhas de encapsulamento no gerenciamento do estado interno do objeto.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) I e II são verdadeiras, e II justifica I</button>
+          <button class="option-btn" data-val="b" type="button">b) I e II são verdadeiras, mas II não justifica I</button>
+          <button class="option-btn" data-val="c" type="button">c) I e II são falsas</button>
+          <button class="option-btn" data-val="d" type="button">d) Apenas I é verdadeira</button>
+          <button class="option-btn" data-val="e" type="button">e) Apenas II é verdadeira</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a3s2" data-ans="b" data-exp="Gabarito (b): Walkthrough é o fórum de programação sem ego (Lewis); métrica é a indicação quantitativa de um sistema ou processo.">
+        <div class="sim-q-title">2. (2,0 pts · Técnicas Estáticas &amp; Métricas — Lewis) Preencha as lacunas:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          "____________ é um processo que promove o conceito de programação sem ego, funcionando como um fórum onde o desenvolvedor não se torna emocionalmente protetor do trabalho produzido. Já ____________ é uma indicação de algum aspecto quantitativo de um sistema ou processo."
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Deskchecking – medição</button>
+          <button class="option-btn" data-val="b" type="button">b) Walkthrough – métrica</button>
+          <button class="option-btn" data-val="c" type="button">c) RTF – medição</button>
+          <button class="option-btn" data-val="d" type="button">d) Pair Programming – erro computacional</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a3s3" data-ans="a" data-exp="Gabarito (a): Y = 1 significa b = 0 (nenhum defeito após entrega). II é falsa pois Y <= 1 sempre; III é falsa pois mede eficiência de detecção, não propensão a defeitos.">
+        <div class="sim-q-title">3. (2,0 pts · Métrica Yield) Dado <code>Y = a / (a + b)</code>, onde <code>a</code> = defeitos localizados antes da entrega e <code>b</code> = após a entrega:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> Se resultar <code>1</code>, o item foi avaliado e não exigiu correção após a entrega.<br/>
+          <strong>II.</strong> Se resultar mais que <code>1</code>, comprova máxima eficiência dos testes.<br/>
+          <strong>III.</strong> É um indicador direto de propensão a defeitos.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Apenas uma afirmação está correta</button>
+          <button class="option-btn" data-val="b" type="button">b) Apenas I e II estão corretas</button>
+          <button class="option-btn" data-val="c" type="button">c) Apenas I e III estão corretas</button>
+          <button class="option-btn" data-val="d" type="button">d) Todas estão corretas</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a3s4" data-ans="c" data-exp="Gabarito (c): O retângulo X indica a % de eficiência na detecção de erros da etapa. Em requisitos/projeto, atividades estáticas (não testes) aumentam X.">
+        <div class="sim-q-title">4. (2,0 pts · Amplificação de Defeitos &amp; Gráficos) Sobre o modelo de Amplificação de Defeitos e monitoramento de bugs:</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) O retângulo X no diagrama representa a complexidade ciclomática da etapa.</button>
+          <button class="option-btn" data-val="b" type="button">b) Defeitos interruptores podem acumular Gap alto por vários sprints sem impacto.</button>
+          <button class="option-btn" data-val="c" type="button">c) O retângulo X representa a porcentagem de eficiência na detecção de erros ao final da etapa, e a curva normal por sprint tem formato de parábola.</button>
+          <button class="option-btn" data-val="d" type="button">d) Implantar testes dinâmicos aumenta X inclusive na fase inicial de levantamento de requisitos.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-assoc="true" data-exp="Sequência correta: Em branco (RTF/Inspeção) · 1 (Walkthrough) · Em branco (Pair Programming) · 2 (Densidade de Defeitos) · Em branco (Yield).">
+        <div class="sim-q-title">5. (2,0 pts · Estilo P1/P2 Associação — cada erro desconta 1 acerto, mínimo 0)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Associe <strong>1. Walkthrough</strong> e <strong>2. Densidade de Defeitos (DD)</strong>. Deixe as extras em branco.
+        </p>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. Walkthrough</option>
+            <option value="2">2. Densidade de Defeitos</option>
+          </select>
+          <span>Reunião altamente estruturada de 3 a 5 pessoas com moderador, preparo prévio e checklist rígido.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="1">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. Walkthrough</option>
+            <option value="2">2. Densidade de Defeitos</option>
+          </select>
+          <span>Simulação passo a passo apresentada pelo autor, onde a preleção substitui o preparo prévio dos participantes.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. Walkthrough</option>
+            <option value="2">2. Densidade de Defeitos</option>
+          </select>
+          <span>Dois desenvolvedores (controlador e navegador) produzem e revisam o código simultaneamente.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="2">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. Walkthrough</option>
+            <option value="2">2. Densidade de Defeitos</option>
+          </select>
+          <span>Métrica obtida pela relação entre quantidade de defeitos e mil linhas de código (Defeitos / KLOC).</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. Walkthrough</option>
+            <option value="2">2. Densidade de Defeitos</option>
+          </select>
+          <span>Razão entre defeitos detectados antes da entrega e o total de defeitos antes e depois da entrega.</span>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn btn-primary" id="btnGradeSim" type="button">Corrigir Simulado da Aula 3</button>
+        <button class="btn" id="btnResetSim" type="button">Refazer Simulado</button>
+      </div>
+
+      <div class="score-banner" id="scoreBanner"></div>
+
+      <div class="footer-nav">
+        <a class="btn" href="aula-02.html">Revisar Aula 2</a>
+        <a class="btn btn-primary" href="aula-04.html">Ir para Aula 4: Caixa-Branca, Automação &amp; E2E</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="slides.js"></script>
+</body>
+</html>

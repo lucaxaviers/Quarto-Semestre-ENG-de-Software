@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado Geral SUB / REC — 10 Questões Padrão Prova | Prof. Ivan Granja</title>
+  <link rel="stylesheet" href="slides.css" />
+  <style>
+    .exam-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .exam-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .exam-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-black);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-q[data-ans] .option-btn.selected {
+      border-color: var(--action);
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+    .sticky-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="simProgressFill" style="transform: scaleX(0);"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <nav class="module-switcher" aria-label="Módulos do curso">
+          <a class="mod-link" href="index.html">Aula 1</a>
+          <a class="mod-link" href="aula-02.html">Aula 2</a>
+          <a class="mod-link" href="aula-03.html">Aula 3</a>
+          <a class="mod-link" href="aula-04.html">Aula 4</a>
+          <a class="mod-link active" href="simulado-rec.html">Simulado REC</a>
+        </nav>
+        <span class="topbar-title">Simulado Geral SUB / REC (P1 + P2 Completo)</span>
+      </div>
+      <div class="nav-controls">
+        <span class="quiz-progress" id="answeredCount">Respondidas 0/10</span>
+        <button class="btn btn-ghost" id="btnTopReset" type="button">Limpar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="slide active" style="opacity:1; transform:none;">
+      <div class="exam-header">
+        <div class="slide-meta">
+          <span class="slide-tag">Simulado Geral · Padrão Prof. Ivan Granja</span>
+          <span class="slide-ref">10 Questões · 1,0 ponto cada (Escala 0,0 a 10,0)</span>
+        </div>
+        <h1 class="slide-title">Prova Simulada SUB / REC — Verificação e Validação.</h1>
+        <p class="slide-lead" style="margin-bottom:0;">
+          Reproduz exatamente os formatos cobrados nas provas P1 e P2 (Lacunas, I/II/III, POR ISSO, PORQUE, Cálculo de Yield e V(G), Caixa-Preta na UI, Thread Testing e Associação com desconto por erro).
+        </p>
+        <div class="exam-meta">
+          <span class="exam-pill">P1: Q1 a Q7</span>
+          <span class="exam-pill">P2: Q8 e Q9</span>
+          <span class="exam-pill">P1/P2: Q10 (Associação c/ desconto)</span>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="sim-q" data-sim="r1" data-ans="d" data-exp="Gabarito (d): Níveis = Quando testar; Técnicas = Como testar; Requisitos/Elementos = O quê testar; Oráculo = define a saída esperada adiantadamente.">
+        <div class="sim-q-title">1. (1,0 · Lacunas — Eixos e Oráculo)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          "Em um esforço de teste sensível ao contexto, os níveis de teste relacionam-se a ____________, as técnicas denotam ____________, e os requisitos/elementos de teste são correlatos a ____________, tendo suas saídas esperadas definidas adiantadamente pelo ____________."
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) O que testar – quando testar – como testar – testador</button>
+          <button class="option-btn" data-val="b" type="button">b) Como testar – quando testar – o que testar – oráculo</button>
+          <button class="option-btn" data-val="c" type="button">c) Quando testar – como testar – o que testar – desenvolvedor</button>
+          <button class="option-btn" data-val="d" type="button">d) Quando testar – como testar – o que testar – oráculo</button>
+          <button class="option-btn" data-val="e" type="button">e) O que testar – como testar – quando testar – oráculo</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="sim-q" data-sim="r2" data-ans="a" data-exp="Gabarito (a): Apenas a II é verdadeira. I é falsa (unitários ficam na BASE, não na ponta) e III é falsa (progressão testa sprint atual; regressão testa sprints anteriores).">
+        <div class="sim-q-title">2. (1,0 · Asserções I, II, III — Pirâmide &amp; Ágil)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> Na Pirâmide do Teste, os testes unitários situam-se na ponta da figura, apresentando automação trabalhosa.<br/>
+          <strong>II.</strong> Os testes End-to-End ocorrem em menor quantidade, simulam a interface (UI) na mesma sequência de ativações dos serviços de backend e exigem verificação meticulosa.<br/>
+          <strong>III.</strong> Em métodos ágeis, o teste de progressão valida features de sprints anteriores, enquanto o de regressão foca exclusivamente nas features do sprint em andamento.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Apenas uma afirmação é verdadeira</button>
+          <button class="option-btn" data-val="b" type="button">b) As afirmações I e II são verdadeiras</button>
+          <button class="option-btn" data-val="c" type="button">c) As afirmações II e III são verdadeiras</button>
+          <button class="option-btn" data-val="d" type="button">d) As afirmações I e III são verdadeiras</button>
+          <button class="option-btn" data-val="e" type="button">e) Todas as afirmações são verdadeiras</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="sim-q" data-sim="r3" data-ans="c" data-exp="Gabarito (c): A asserção I é verdadeira (Curva de Boehm). A asserção II é falsa porque o custo mais alto ocorre em PRODUÇÃO/operação, não na pré-produção.">
+        <div class="sim-q-title">3. (1,0 · POR ISSO — Custo de Correção)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>Asserção I:</strong> Quanto mais cedo um erro cometido pelo engenheiro de software for descoberto, menor será o custo de corrigi-lo.<br/>
+          <strong>POR ISSO</strong><br/>
+          <strong>Asserção II:</strong> O custo de correção de um bug aumenta exponencialmente a cada etapa do ciclo de vida, atingindo seu valor máximo na pré-produção.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) As asserções I e II são proposições verdadeiras, e a II justifica a I.</button>
+          <button class="option-btn" data-val="b" type="button">b) As asserções I e II são proposições verdadeiras, mas a II não justifica a I.</button>
+          <button class="option-btn" data-val="c" type="button">c) A asserção I é verdadeira, e a II é falsa.</button>
+          <button class="option-btn" data-val="d" type="button">d) A asserção I é falsa, e a II é verdadeira.</button>
+          <button class="option-btn" data-val="e" type="button">e) As asserções I e II são falsas.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="sim-q" data-sim="r4" data-ans="d" data-exp="Gabarito (d): I é verdadeira (herança cria novo contexto e exige reteste mesmo sem overriding). II é falsa porque novos atributos/métodos na subclasse podem afetar o método herdado.">
+        <div class="sim-q-title">4. (1,0 · PORQUE — Teste Orientado a Objetos)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>Asserção I:</strong> Métodos herdados de uma superclasse, mesmo que não tenham sofrido sobrecarga/sobrescrita na subclasse, não dispensam a realização de novos testes no contexto dessa subclasse.<br/>
+          <strong>PORQUE</strong><br/>
+          <strong>Asserção II:</strong> O comportamento e a integridade de um método herdado jamais são afetados por novos atributos ou métodos adicionados na subclasse.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) As duas asserções são verdadeiras e a segunda justifica a primeira</button>
+          <button class="option-btn" data-val="b" type="button">b) As duas asserções são verdadeiras e a segunda não justifica a primeira</button>
+          <button class="option-btn" data-val="c" type="button">c) As duas asserções são falsas</button>
+          <button class="option-btn" data-val="d" type="button">d) Apenas a primeira asserção é verdadeira</button>
+          <button class="option-btn" data-val="e" type="button">e) Apenas a segunda asserção é verdadeira</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="sim-q" data-sim="r5" data-ans="b" data-exp="Gabarito (b): Walkthrough é o fórum de programação sem ego com autor; RTF não executa o sistema (análise estática); documento omisso viola Completude e códigos divergentes violam Consistência.">
+        <div class="sim-q-title">5. (1,0 · Técnicas Estáticas &amp; Propriedades de Verificação)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Um documento de requisitos omitiu regras de validação de cartão, levando dois desenvolvedores a implementar comportamentos distintos no backend. Sobre esse cenário e as revisões estáticas, assinale a correta:
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) O documento de requisitos violou Consistência e o RTF exige execução em produção para detectar o erro.</button>
+          <button class="option-btn" data-val="b" type="button">b) O documento violou Completude e os códigos violaram Consistência; em revisões, o Walkthrough atua como fórum sem ego com o autor.</button>
+          <button class="option-btn" data-val="c" type="button">c) Deskchecking é a reunião formal de 3 a 5 pessoas com moderador e checklist sem participação do autor.</button>
+          <button class="option-btn" data-val="d" type="button">d) As revisões estáticas substituem 100% os testes automatizados dinâmicos.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="sim-q" data-sim="r6" data-ans="e" data-exp="Gabarito (e): Apenas I é verdadeira. Yield = a/(a+b) nunca pode ser > 1 (II falsa); mede eficácia de remoção antes da entrega, não propensão (III falsa); testes dinâmicos não se aplicam a requisitos/design para subir X (IV falsa).">
+        <div class="sim-q-title">6. (1,0 · Yield e Amplificação de Defeitos)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> Se <code>Yield = a / (a + b)</code> resultar em <code>1</code>, nenhum defeito foi localizado após a entrega do item.<br/>
+          <strong>II.</strong> Um valor de <code>Yield</code> igual a <code>1,25</code> indica eficiência máxima acima do esperado.<br/>
+          <strong>III.</strong> No modelo de Amplificação de Defeitos, implantar testes dinâmicos aumenta a eficiência <code>X</code> em todas as etapas, inclusive levantamento de requisitos.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Todas estão corretas</button>
+          <button class="option-btn" data-val="b" type="button">b) I e II estão corretas</button>
+          <button class="option-btn" data-val="c" type="button">c) I e III estão corretas</button>
+          <button class="option-btn" data-val="d" type="button">d) II e III estão corretas</button>
+          <button class="option-btn" data-val="e" type="button">e) Apenas uma afirmação está correta</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="sim-q" data-sim="r7" data-ans="c" data-exp="Gabarito (c): V(G) = A - N + 2 = 11 - 8 + 2 = 5 (e P + 1 = 4 + 1 = 5). Todos-Arcos é mais forte que Todos-Nós.">
+        <div class="sim-q-title">7. (1,0 · Caixa-Branca: Complexidade Ciclomática &amp; Critérios)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Um módulo de cálculo possui um Grafo de Fluxo de Controle (GFC) com <strong>8 nós</strong>, <strong>11 arcos</strong> e <strong>4 nós predicativos</strong>. Qual é a Complexidade Ciclomática <code>V(G)</code> e a relação correta entre critérios?
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) V(G) = 4, e Todos-Nós é mais forte que Todos-Arcos.</button>
+          <button class="option-btn" data-val="b" type="button">b) V(G) = 5, e cobrir 100% dos nós garante 100% dos arcos.</button>
+          <button class="option-btn" data-val="c" type="button">c) V(G) = 5, e o critério Todos-Arcos é mais forte e inclui o critério Todos-Nós.</button>
+          <button class="option-btn" data-val="d" type="button">d) V(G) = 6, indicando necessidade imediata de refatoração por passar de 10.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="sim-q" data-sim="r8" data-ans="b" data-exp="Gabarito (b): Botões não têm domínio numérico para Partição Limite (BVA). BVA aplica-se aos campos com faixa/tamanho: Parcelas [1..6] (0, 1, 6, 7), CVV (3 ou 4 dígitos) e Número do Cartão.">
+        <div class="sim-q-title">8. (1,0 · Estilo P2: Caixa-Preta na UI — BVA e Equivalência)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Na tela de pagamento por Crédito (nó 4), o usuário tem: <strong>Número do Cartão</strong>, <strong>CVV</strong>, <strong>Data de Validade</strong>, <strong>Número de Parcelas</strong> (regra do diagrama: <code>[parcelas &gt; 6]</code> inválido), <strong>Nome</strong> e os botões <strong>PIX</strong>, <strong>DÉBITO</strong>, <strong>VOLTAR</strong> e <strong>PAGAR</strong>. Onde aplicar <strong>Partição Limite (BVA)</strong>?
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Nos botões VOLTAR e PAGAR, testando tamanho mínimo para permanecerem visíveis.</button>
+          <button class="option-btn" data-val="b" type="button">b) No campo Número de Parcelas (ex.: 0, 1, 6, 7) e limites de dígitos de CVV/Cartão/Validade, nunca em botões.</button>
+          <button class="option-btn" data-val="c" type="button">c) Apenas no botão PIX, pois troca o estado do diagrama.</button>
+          <button class="option-btn" data-val="d" type="button">d) Em nenhum campo, pois BVA só se aplica a funções matemáticas sem UI.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="sim-q" data-sim="r9" data-ans="d" data-exp="Gabarito (d): 1→1 (Apenas IDA), 1→3 (Buscar), 3→3→3→3 (Detalhes + Card IDA + Card Volta), 3→4 (PAGAR obrigatório!), 4→6 (Opção PIX), 6→6→6 (2 timeouts [vez<=2]), 6→7 (sucesso na 3ª tentativa).">
+        <div class="sim-q-title">9. (1,0 · Estilo P2: Thread Testing no Diagrama de Tickets)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          No diagrama de máquina de estados de compra de tickets (estados 1 a 7), qual Thread executa: marcar Apenas IDA (nó 1), buscar 2 passageiros, visualizar Detalhes + selecionar Card IDA + selecionar Card Volta (nó 3), pagar via PIX (nó 6) com sucesso na 3ª tentativa após 2 timeouts?
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) 1 - 1 - 3 - 3 - 6 - 6 - 6 - 7</button>
+          <button class="option-btn" data-val="b" type="button">b) 1 - 1 - 3 - 3 - 3 - 4 - 6 - 7</button>
+          <button class="option-btn" data-val="c" type="button">c) 1 - 2 - 3 - 3 - 3 - 3 - 4 - 6 - 6 - 7</button>
+          <button class="option-btn" data-val="d" type="button">d) 1 - 1 - 3 - 3 - 3 - 3 - 4 - 6 - 6 - 6 - 7</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="sim-q" data-assoc="true" data-exp="Sequência correta: Em branco (Depuração) · 1 (SQA) · Em branco (SQC) · 2 (Erro Computacional) · Em branco (Falha).">
+        <div class="sim-q-title">10. (1,0 · Associação com Desconto — +0,5 por acerto, -0,5 por erro, mínimo 0)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Associe <strong>1. Garantia de Qualidade de Software (SQA)</strong> e <strong>2. Erro Computacional</strong>. <strong>Deixe os extras em branco!</strong>
+        </p>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Erro Computacional</option>
+          </select>
+          <span>Processo de localizar, analisar a causa raiz e corrigir comportamentos inesperados no código-fonte.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="1">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Erro Computacional</option>
+          </select>
+          <span>Conjunto de atividades para prover confiança de que um processo esteja estabelecido e possa ser continuamente melhorado.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Erro Computacional</option>
+          </select>
+          <span>Exame de artefatos específicos do projeto por meio de testes, revisões e inspeções para checar conformidade com especificações.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="2">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Erro Computacional</option>
+          </select>
+          <span>Diferença entre o valor obtido (computado, medido, observado) e o valor esperado (correto).</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Erro Computacional</option>
+          </select>
+          <span>Resultado produzido fora dos limites aceitáveis, perceptível pelo usuário, obtido da execução do sistema.</span>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sticky-actions">
+        <button class="btn btn-primary" id="btnGradeExam" type="button">Finalizar e Corrigir Prova (0 a 10)</button>
+        <button class="btn" id="btnResetExam" type="button">Refazer Simulado Geral</button>
+      </div>
+
+      <div class="score-banner" id="examScore"></div>
+
+      <div class="footer-nav">
+        <a class="btn" href="aula-04.html">Voltar para Aula 4</a>
+        <a class="btn btn-primary" href="index.html">Revisar desde a Aula 1</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const answers = {};
+      const mcQuestions = Array.from(document.querySelectorAll('.sim-q[data-ans]'));
+      const assocQ = document.querySelector('.sim-q[data-assoc="true"]');
+      const answeredEl = document.getElementById('answeredCount');
+      const progressFill = document.getElementById('simProgressFill');
+
+      function updateProgress() {
+        const mcDone = Object.keys(answers).length;
+        const assocDone = Array.from(assocQ.querySelectorAll('.assoc-select')).some((s) => s.value !== 'blank') ? 1 : 0;
+        const totalDone = mcDone + assocDone;
+        answeredEl.textContent = 'Respondidas ' + totalDone + '/10';
+        progressFill.style.transform = 'scaleX(' + (totalDone / 10).toFixed(2) + ')';
+      }
+
+      mcQuestions.forEach((qEl) => {
+        const key = qEl.dataset.sim;
+        const buttons = Array.from(qEl.querySelectorAll('.option-btn'));
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+            btn.classList.add('selected');
+            answers[key] = btn.dataset.val;
+            updateProgress();
+          });
+        });
+      });
+
+      Array.from(assocQ.querySelectorAll('.assoc-select')).forEach((sel) => {
+        sel.addEventListener('change', updateProgress);
+      });
+
+      document.getElementById('btnGradeExam').addEventListener('click', () => {
+        let total = 0;
+
+        mcQuestions.forEach((qEl) => {
+          const key = qEl.dataset.sim;
+          const expected = qEl.dataset.ans;
+          const chosen = answers[key];
+          const fb = qEl.querySelector('.feedback');
+          const buttons = Array.from(qEl.querySelectorAll('.option-btn'));
+          buttons.forEach((b) => {
+            b.classList.remove('selected', 'correct', 'wrong');
+            if (b.dataset.val === expected) b.classList.add('correct');
+            else if (b.dataset.val === chosen && chosen !== expected) b.classList.add('wrong');
+          });
+          const ok = chosen === expected;
+          if (ok) total += 1;
+          fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+          fb.textContent = (ok ? 'Correto (+1,0). ' : 'Incorreto (0,0). ') + qEl.dataset.exp;
+        });
+
+        let acertos = 0;
+        let erros = 0;
+        Array.from(assocQ.querySelectorAll('.assoc-select')).forEach((sel) => {
+          const exp = sel.dataset.expected;
+          const val = sel.value;
+          if (exp !== 'blank') {
+            if (val === exp) acertos++;
+            else if (val !== 'blank') erros++;
+          } else if (val !== 'blank') {
+            erros++;
+          }
+        });
+        const q10Score = Math.max(0, (acertos - erros) * 0.5);
+        total += q10Score;
+
+        const q10Fb = assocQ.querySelector('.feedback');
+        q10Fb.className = 'feedback show ' + (q10Score === 1 ? 'ok' : 'err');
+        q10Fb.textContent = 'Pontuação na Q10: ' + q10Score.toFixed(1) + ' / 1,0 (Acertos: ' + acertos + ', Erros descontados: ' + erros + '). ' + assocQ.dataset.exp;
+
+        const banner = document.getElementById('examScore');
+        banner.className = 'score-banner show';
+        banner.innerHTML = '<strong>Nota Final no Simulado SUB/REC: ' + total.toFixed(1) + ' / 10,0</strong> — ' +
+          (total >= 8 ? 'Nível de aprovação com folga! Revise apenas eventuais detalhes.' : 'Revise nas Aulas 1 a 4 os tópicos das questões que errou e refaça este simulado.');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      function resetExam() {
+        Object.keys(answers).forEach((k) => delete answers[k]);
+        document.querySelectorAll('.sim-q .option-btn').forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+        document.querySelectorAll('.sim-q .feedback').forEach((f) => { f.className = 'feedback'; f.textContent = ''; });
+        document.querySelectorAll('.assoc-select').forEach((s) => { s.value = 'blank'; });
+        const banner = document.getElementById('examScore');
+        banner.className = 'score-banner';
+        banner.textContent = '';
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('btnResetExam').addEventListener('click', resetExam);
+      document.getElementById('btnTopReset').addEventListener('click', resetExam);
+
+      function syncHeaderHeight() {
+        const topbar = document.querySelector('.topbar');
+        if (topbar) document.documentElement.style.setProperty('--hdr', topbar.offsetHeight + 'px');
+      }
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight);
+    })();
+  </script>
+</body>
+</html>

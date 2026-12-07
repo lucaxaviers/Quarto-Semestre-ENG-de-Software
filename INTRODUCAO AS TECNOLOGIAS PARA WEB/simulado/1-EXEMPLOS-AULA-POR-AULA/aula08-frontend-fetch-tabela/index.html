@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 08 — Frontend Consumindo API REST com Fetch</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Separação de responsabilidades (Slide 05 e 06): api.js cuida do fetch, tabela cuida da interface -->
+  <script src="api-service.js" defer></script>
+  <script src="tabela-dinamica.js" defer></script>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Catálogo de Músicas — Consumo de API (Aula 08)</h2>
+    <p>Os dados desta tabela vêm diretamente da API REST (Express na porta 3000) via <code>fetch()</code>.</p>
+    
+    <div class="linha-flex">
+      <!-- Select para filtrar por situação (Slide 10) -->
+      <select id="filtroSituacao">
+        <option value="">Todas as situações</option>
+        <option value="Ativa">Ativa</option>
+        <option value="Inativa">Inativa</option>
+      </select>
+      <button type="button" id="btnFiltrar">Aplicar Filtro</button>
+      <button type="button" id="btnCarregarTodas">Carregar Todas</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Artista</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <!-- tbody que começa vazio e é preenchido dinamicamente pelo JS (Slide 09) -->
+      <tbody id="tabelaMusicas"></tbody>
+    </table>
+
+    <div style="margin-top: 16px;">
+      <div id="statusConexao" style="font-size: 13px; color: #64748b;">Aguardando requisição...</div>
+    </div>
+  </div>
+
+</body>
+</html>

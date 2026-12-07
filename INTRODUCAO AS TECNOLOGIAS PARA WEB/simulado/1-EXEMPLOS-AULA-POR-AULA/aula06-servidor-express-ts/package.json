@@ -1,0 +1,20 @@
+{
+  "name": "aula06-primeiro-servidor",
+  "version": "1.0.0",
+  "description": "Primeiro servidor Express com TypeScript (Aula 06 - Prof. José Guilherme Picolo)",
+  "main": "lib/server-aula06.js",
+  "scripts": {
+    "start": "npx tsc-watch --onSuccess \"node ./lib/server-aula06.js\"",
+    "dev": "npx ts-node server-aula06.ts",
+    "build": "npx tsc"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "tsc-watch": "^6.2.0",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 04 — Caixa-Branca, Automação e E2E | Prof. Ivan Granja</title>
+  <link rel="stylesheet" href="slides.css" />
+</head>
+<body data-module="vv4" data-next-msg="Excelente domínio da Aula 4! Você fechou 100% da ementa. Vá para o Simulado Geral SUB/REC.">
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <nav class="module-switcher" aria-label="Módulos do curso">
+          <a class="mod-link" href="index.html">Aula 1</a>
+          <a class="mod-link" href="aula-02.html">Aula 2</a>
+          <a class="mod-link" href="aula-03.html">Aula 3</a>
+          <a class="mod-link active" href="aula-04.html">Aula 4</a>
+          <a class="mod-link" href="simulado-rec.html">Simulado REC</a>
+        </nav>
+        <span class="topbar-title">Caixa-Branca, Automação &amp; E2E (Prof. Ivan Granja)</span>
+      </div>
+      <div class="nav-controls">
+        <span class="quiz-progress" id="quizProgress" title="Exercícios respondidos nos slides 1 a 6">Exercícios 0/6</span>
+        <button class="btn btn-ghost" id="btnResetAll" type="button" title="Apagar respostas salvas">Zerar</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 7</span>
+        <button class="btn" id="btnPrev" type="button" aria-label="Slide anterior">Anterior</button>
+        <button class="btn btn-primary" id="btnNext" type="button" aria-label="Próximo slide">Próximo</button>
+      </div>
+    </div>
+    <nav class="slide-pills" id="slidePills" aria-label="Índice dos slides">
+      <button class="pill-btn active" data-slide="0" type="button">1. Mapa &amp; Siglas</button>
+      <button class="pill-btn" data-slide="1" type="button">2. Caixa-Branca &amp; GFC</button>
+      <button class="pill-btn" data-slide="2" type="button">3. Complexidade V(G)</button>
+      <button class="pill-btn" data-slide="3" type="button">4. Fluxo de Dados</button>
+      <button class="pill-btn" data-slide="4" type="button">5. Automação &amp; API</button>
+      <button class="pill-btn" data-slide="5" type="button">6. Casos de Uso &amp; BDD</button>
+      <button class="pill-btn" data-slide="6" type="button">7. Simulado (5 Questões)</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-index="0">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 1 · Visão Geral do Módulo 4</span>
+        <span class="slide-ref">Blindagem 100% da Ementa</span>
+      </div>
+      <h1 class="slide-title">Caixa-Branca, Automação e E2E por Casos de Uso / User Stories.</h1>
+      <p class="slide-lead">
+        Este módulo cobre os 3 tópicos complementares da ementa oficial que podem aparecer na SUB/REC: <strong>Teste Estrutural (GFC e Complexidade Ciclomática)</strong>, <strong>Automação de Testes</strong> e <strong>E2E por Casos de Uso &amp; BDD</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Aplicabilidade por Nível</span>
+          <table>
+            <thead>
+              <tr><th>Técnica</th><th>Unidade</th><th>Integração</th><th>Aceitação</th><th>Sistema</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Caixa-Branca (GFC/Fluxo)</strong></td><td>Sim</td><td>Sim (parcial)</td><td>Não</td><td>Não</td></tr>
+              <tr><td><strong>Casos de Uso (Use Cases)</strong></td><td>Não</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+              <tr><td><strong>User Stories (BDD/Gherkin)</strong></td><td>Não</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            </tbody>
+          </table>
+          <p class="term-desc" style="margin-top:10px;">
+            Observe a diferença: <strong>Caixa-Branca</strong> atua na estrutura interna (Unidade); <strong>Casos de Uso e User Stories</strong> guiam Integração, Aceitação e Sistema (E2E).
+          </p>
+        </div>
+
+        <div class="box-subtle">
+          <span class="box-label">Glossário do Módulo 4 (PT / EN + Siglas)</span>
+          <table>
+            <thead>
+              <tr><th>Sigla</th><th>Inglês (Original)</th><th>Português</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GFC / CFG</code></td><td>Control Flow Graph</td><td>Grafo de Fluxo de Controle</td></tr>
+              <tr><td><code>V(G)</code></td><td>Cyclomatic Complexity (McCabe)</td><td>Complexidade Ciclomática</td></tr>
+              <tr><td><code>P-Uso</code></td><td>Predicate Use</td><td>Uso Predicativo (em condições)</td></tr>
+              <tr><td><code>C-Uso</code></td><td>Computational Use</td><td>Uso Computacional (cálculos/saídas)</td></tr>
+              <tr><td><code>AAA</code></td><td>Arrange, Action, Assert</td><td>Preparar, Executar, Verificar</td></tr>
+              <tr><td><code>BDD</code></td><td>Behavior-Driven Development</td><td>Desenvolvimento Guiado por Comportamento</td></tr>
+              <tr><td><code>US</code></td><td>User Story</td><td>História de Usuário</td></tr>
+              <tr><td><code>DoD</code></td><td>Definition of Done</td><td>Definição de "Pronto"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a4q1">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 1</span></div>
+        <p class="quiz-question">Qual técnica abaixo é aplicada em Integração, Aceitação e Sistema (mas NÃO em Unidade)?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Grafo de Fluxo de Controle (Caixa-Branca).</button>
+          <button class="option-btn" data-correct="true" type="button">b) Teste Baseado em Casos de Uso e User Stories.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Particionamento de Equivalência.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Casos de Uso e User Stories modelam comportamento de alto nível (Integração, Aceitação e Sistema), não unidades isoladas." data-err="Incorreto. Caixa-Branca e Particionamento de Equivalência aplicam-se em Unidade; Casos de Uso e User Stories atuam em Integração, Aceitação e Sistema."></div>
+      </div>
+
+      <div class="footer-nav">
+        <a class="btn" href="aula-03.html">Voltar à Aula 3</a>
+        <button class="btn btn-primary" onclick="goToSlide(1)" type="button">Ir para Slide 2: Caixa-Branca &amp; GFC</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-index="1">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 2 · Teste Caixa-Branca &amp; GFC</span>
+        <span class="slide-ref">Grafo de Fluxo de Controle</span>
+      </div>
+      <h2 class="slide-title">Caixa-Branca olha o código: Todos-Arcos supera Todos-Nós.</h2>
+      <p class="slide-lead">
+        Técnica complementar à Caixa-Preta que exige acesso à implementação. Transforma o código em um <strong>Grafo de Fluxo de Controle (GFC)</strong> para medir quais comandos e desvios foram executados.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 210" role="img" aria-label="GFC do algoritmo MDC(a,b)">
+          <rect x="10" y="10" width="800" height="190" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <text x="200" y="34" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">GFC de mdc(a, b) —</text>
+
+          <!-- Nós do GFC -->
+          <circle cx="52" cy="102" r="18" fill="#141416"/>
+          <text x="52" y="106" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1</text>
+          <text x="52" y="136" text-anchor="middle" fill="#6E6E73" font-size="9">if (a &lt; b)</text>
+
+          <!-- 1 -> 2 (V) e 1 -> 3 (F) -->
+          <path d="M70 96 L124 62" stroke="#0066CC" stroke-width="2"/>
+          <text x="95" y="70" fill="#0066CC" font-size="10" font-weight="700">V</text>
+          <path d="M70 108 L192 108" stroke="#141416" stroke-width="2"/>
+          <text x="130" y="122" fill="#141416" font-size="10" font-weight="700">F</text>
+
+          <circle cx="142" cy="54" r="18" fill="#FFFFFF" stroke="#0066CC" stroke-width="2"/>
+          <text x="142" y="58" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">2</text>
+          <text x="142" y="28" text-anchor="middle" fill="#6E6E73" font-size="9">troca a,b</text>
+
+          <path d="M160 62 L196 94" stroke="#0066CC" stroke-width="2"/>
+
+          <circle cx="210" cy="108" r="18" fill="#FFFFFF" stroke="#141416" stroke-width="1.8"/>
+          <text x="210" y="112" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">3</text>
+          <text x="210" y="140" text-anchor="middle" fill="#6E6E73" font-size="9">r = a % b</text>
+
+          <path d="M228 108 L272 108" stroke="#141416" stroke-width="2"/>
+
+          <circle cx="290" cy="108" r="18" fill="#F0F4F8" stroke="#0066CC" stroke-width="2"/>
+          <text x="290" y="112" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">4</text>
+          <text x="290" y="140" text-anchor="middle" fill="#0066CC" font-size="9" font-weight="700">while (r!=0)</text>
+
+          <!-- 4 -> 5 (V) e 5 -> 4 -->
+          <path d="M298 92 Q 332 45, 360 60" fill="none" stroke="#0066CC" stroke-width="2"/>
+          <text x="322" y="54" fill="#0066CC" font-size="10" font-weight="700">V</text>
+          <circle cx="372" cy="70" r="18" fill="#FFFFFF" stroke="#0066CC" stroke-width="1.8"/>
+          <text x="372" y="74" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">5</text>
+          <path d="M366 88 Q 336 118, 308 108" fill="none" stroke="#141416" stroke-width="1.8"/>
+
+          <!-- 4 -> 6 (F) -->
+          <path d="M308 112 L420 112" stroke="#141416" stroke-width="2"/>
+          <text x="364" y="134" fill="#141416" font-size="10" font-weight="700">F (return b)</text>
+          <circle cx="438" cy="112" r="18" fill="#141416"/>
+          <text x="438" y="116" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">6</text>
+
+          <!-- Caixa de Critérios -->
+          <rect x="488" y="26" width="304" height="156" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="504" y="48" fill="#0066CC" font-size="11" font-weight="700">CRITÉRIOS ESTRUTURAIS</text>
+          <text x="504" y="70" fill="#141416" font-size="11" font-weight="700">1. Todos-Nós (Cobertura de Comandos)</text>
+          <text x="504" y="86" fill="#6E6E73" font-size="10">Caso (4,30) → (1,2,3,4,5,4,6) = 100% nós.</text>
+          <text x="504" y="109" fill="#141416" font-size="11" font-weight="700">2. Todos-Arcos (Cobertura de Ramos)</text>
+          <text x="504" y="125" fill="#6E6E73" font-size="10">(4,30) cobre só 85% dos arcos (falta 1→3!).</text>
+          <text x="504" y="140" fill="#6E6E73" font-size="10">(10,3) → (1,3,4,5,4,6) completa 100% arcos.</text>
+          <text x="504" y="164" fill="#0066CC" font-size="10" font-weight="700">Regra: Todos-Arcos INCLUI Todos-Nós!</text>
+        </svg>
+        <div class="diagram-caption">Um único teste (4, 30) cobre 100% dos nós, mas só 85% dos arcos porque não passa pelo arco (1, 3) do ramo falso de if (a &lt; b).</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Conceitos de GFC</span>
+          <div class="term-item">
+            <div class="term-title">Teste Caixa-Branca · White-Box / Structural Testing</div>
+            <p class="term-desc">Útil para achar erros em expressões lógicas, erros tipográficos (<code>&gt;</code> vs <code>&gt;=</code>), caminhos raros e <strong>mascaramento de defeitos</strong>. Exige <strong>instrumentação</strong> do código fonte.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Elementos do GFC (Dígrafo com 1 entrada e 1 saída)</div>
+            <p class="term-desc"><strong>Nós:</strong> blocos de comandos sequenciais. <strong>Arcos:</strong> transferência de fluxo entre blocos. <strong>Regiões:</strong> áreas delimitadas por arcos e nós (incluindo a região externa).</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Hierarquia dos Critérios Estruturais</span>
+          <div class="term-item">
+            <div class="term-title">Todos-Nós &lt; Todos-Arcos &lt; Todos-Caminhos-Independentes &lt; Todos-Caminhos</div>
+            <p class="term-desc">
+              • <strong>Todos-Nós:</strong> todo comando executado ao menos 1x.<br/>
+              • <strong>Todos-Arcos:</strong> todo desvio (ramo V e F) executado ao menos 1x (é <strong>mais forte</strong> que Todos-Nós e o inclui).<br/>
+              • <strong>Todos-Caminhos:</strong> teste exaustivo (inviável quando há laços).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a4q2">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 2</span></div>
+        <p class="quiz-question">Em um GFC de um código com <code>if (x &gt; 0) { y = 1; }</code> (sem <code>else</code>), um único caso de teste com <code>x = 5</code> cobre 100% dos nós. Qual critério ele NÃO satisfaz?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Todos-Nós, pois o bloco interno não foi executado.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Todos-Arcos, pois o desvio Falso (x &lt;= 0) não foi exercitado.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Nenhum, pois cobrir 100% dos nós automaticamente garante 100% dos arcos.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Todos-Arcos inclui Todos-Nós, mas o contrário é falso: falta testar x <= 0 para cobrir o arco do ramo Falso." data-err="Incorreto. Todos-Arcos é mais forte que Todos-Nós exatamente por exigir que todos os desvios (inclusive o ramo falso vazio de um if sem else) sejam percorridos."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(0)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(2)" type="button">Ir para Slide 3: Complexidade Ciclomática V(G)</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-index="2">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 3 · Complexidade Ciclomática V(G)</span>
+        <span class="slide-ref">Cálculo de McCabe</span>
+      </div>
+      <h2 class="slide-title">3 fórmulas para V(G) e os Caminhos Independentes.</h2>
+      <p class="slide-lead">
+        A Complexidade Ciclomática de McCabe, <code>V(G)</code>, quantifica a dificuldade do teste estrutural e determina a cardinalidade máxima do conjunto básico de <strong>caminhos independentes</strong>.
+      </p>
+
+      <div class="grid-3">
+        <div class="box">
+          <span class="box-label">Fórmula 1 · Arcos e Nós</span>
+          <div class="term-title">V(G) = A - N + 2</div>
+          <p class="term-desc">Onde <code>A</code> = número total de arcos (arestas) e <code>N</code> = número total de nós do GFC. (No <code>mdc</code>: <code>7 - 6 + 2 = 3</code>).</p>
+        </div>
+        <div class="box">
+          <span class="box-label">Fórmula 2 · Predicados</span>
+          <div class="term-title">V(G) = P + 1</div>
+          <p class="term-desc">Onde <code>P</code> = número de <strong>nós predicativos</strong> (condições simples: <code>if</code>, <code>while</code>). (No <code>mdc</code>: 2 decisões → <code>2 + 1 = 3</code>).</p>
+        </div>
+        <div class="box">
+          <span class="box-label">Fórmula 3 · Regiões</span>
+          <div class="term-title">V(G) = Regiões</div>
+          <p class="term-desc">Número de regiões fechadas delimitadas por arcos e nós <strong>+ 1 região externa</strong> ao grafo. (No <code>mdc</code>: 2 fechadas + 1 externa = <code>3</code>).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Caminhos Independentes (Conjunto Básico)</span>
+          <div class="term-item">
+            <div class="term-title">Definição · Independent Path</div>
+            <p class="term-desc">Qualquer caminho do início ao fim que introduza <strong>pelo menos um novo arco</strong> (ou nova instrução/condição) não percorrido antes. O conjunto básico <strong>não é único</strong>!</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Limite Recomendado por McCabe</div>
+            <p class="term-desc">Estudos indicam que <strong><code>V(G) &le; 10</code></strong> é o limite saudável para manter o módulo gerenciável e testável. Acima de 10, recomenda-se refatorar/dividir a função.</p>
+          </div>
+        </div>
+
+        <div class="example-box" style="margin-bottom:0;">
+          <span class="box-label">Conjunto Básico do exemplo mdc(a, b) (V(G) = 3)</span>
+          <p class="term-desc">Como <code>V(G) = 3</code>, precisamos de 3 caminhos independentes para cobrir todos os nós e arcos:</p>
+<pre>Caminho 1: 1 → 2 → 3 → 4 → 6         (if V, while F)
+Caminho 2: 1 → 3 → 4 → 6             (if F, introduz arco 1→3)
+Caminho 3: 1 → 2 → 3 → 4 → 5 → 4 → 6 (introduz laço 4→5→4)
+
+Obs.: Um caminho 1-2-3-4-5-4-5-4-6 NÃO é independente,
+pois apenas repete arcos já cobertos pelo Caminho 3.</pre>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Se cair um código ou grafo na prova pedindo <code>V(G)</code>, use as <strong>duas fórmulas em paralelo</strong> para conferir o resultado: conte os nós/arcos (<code>A - N + 2</code>) e confira com os desvios simples (<code>P + 1</code>). Os dois números têm que bater!
+      </div>
+
+      <div class="quiz-box" data-quiz="a4q3">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 3</span></div>
+        <p class="quiz-question">Um GFC possui 9 nós, 12 arcos e 4 nós predicativos (decisões simples). Qual é a Complexidade Ciclomática V(G) e quantos caminhos independentes formam o conjunto básico?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) V(G) = 4, exigindo 4 caminhos independentes.</button>
+          <button class="option-btn" data-correct="true" type="button">b) V(G) = 5, indicando 5 caminhos independentes no conjunto básico.</button>
+          <button class="option-btn" data-correct="false" type="button">c) V(G) = 10, pois soma-se arcos e nós.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Pelas duas fórmulas: A - N + 2 = 12 - 9 + 2 = 5, e P + 1 = 4 + 1 = 5." data-err="Incorreto. Aplique V(G) = A - N + 2 = 12 - 9 + 2 = 5 (que bate com P + 1 = 4 + 1 = 5)."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(1)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(3)" type="button">Ir para Slide 4: Fluxo de Dados</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-index="3">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 4 · Análise de Fluxo de Dados (Def-Uso)</span>
+        <span class="slide-ref">Reduzindo o abismo estrutural</span>
+      </div>
+      <h2 class="slide-title">Onde a variável nasce (Def) e onde ela é lida (C-Uso / P-Uso).</h2>
+      <p class="slide-lead">
+        Critérios puros de caminho não verificam como os dados fluem pelo código. Os critérios de <strong>Fluxo de Dados</strong> rastreiam cada variável desde sua <strong>Definição</strong> até seus <strong>Usos</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Terminologia Exata</span>
+          <div class="term-item">
+            <div class="term-title">Definição (Def) · Variable Definition</div>
+            <p class="term-desc">Ocorre quando um valor é <strong>armazenado na memória</strong> para a variável.<br/>Ex.: <code>a = 1;</code>, <code>b = b + 1;</code>, <code>read(x);</code></p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">C-Uso · Computational Use (Uso Computacional)</div>
+            <p class="term-desc">A variável é lida em <strong>atribuições, expressões aritméticas ou saídas</strong>.<br/>Ex.: <code>a = g;</code> (C-uso de <code>g</code>), <code>write(x);</code> (C-uso de <code>x</code>).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">P-Uso · Predicate Use (Uso Predicativo)</div>
+            <p class="term-desc">A variável é lida dentro de uma <strong>condição booleana</strong> (<code>if</code>, <code>while</code>).<br/>Ex.: <code>if (a &gt; b)</code> (P-uso de <code>a</code> e <code>b</code>).</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="box-subtle" style="margin-bottom:16px;">
+            <span class="box-label">Caminho Def-Uso vs. Associação Def-Uso</span>
+            <p class="term-desc">
+              • <strong>Caminho Def-Uso:</strong> sequência <strong>estrita nó a nó</strong> do nó inicial (definição) ao nó final (uso), sem quebra de sequência.<br/>
+              • <strong>Associação Def-Uso:</strong> <strong>qualquer caminho possível</strong> entre o nó onde a variável foi definida e o nó onde foi usada (ex.: no <code>mdc</code>, associação <code>(1, 4, &lt;r&gt;)</code> admite <code>1-2-3-4</code> e <code>1-3-4</code>).
+            </p>
+          </div>
+
+          <div class="example-box" style="margin-bottom:0;">
+            <span class="box-label">Classificando na prática</span>
+<pre>1: x = lerEntrada();      // Def de x
+2: total = x * 2;         // C-Uso de x, Def de total
+3: if (total &gt; 100) {     // P-Uso de total
+4:   print(total);        // C-Uso de total
+5: }</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a4q4" style="margin-top:18px;">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 4</span></div>
+        <p class="quiz-question">Na instrução <code>while (r != 0) { a = b; }</code>, qual é a classificação correta dos acessos às variáveis?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) <code>r</code> sofre C-Uso e <code>b</code> sofre P-Uso.</button>
+          <button class="option-btn" data-correct="true" type="button">b) <code>r</code> sofre P-Uso (predicativo no laço), <code>b</code> sofre C-Uso (computacional) e <code>a</code> sofre Definição.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Todas sofrem apenas Definição.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. r está na condição do while (P-Uso), b está no lado direito da atribuição (C-Uso) e a recebe um valor na memória (Def)." data-err="Incorreto. Variável em condição de if/while é P-Uso; no cálculo/atribuição à direita é C-Uso; à esquerda da atribuição é Definição."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(2)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(4)" type="button">Ir para Slide 5: Automação &amp; API</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-index="4">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 5 · Automação de Testes</span>
+        <span class="slide-ref">Sommerville + Cohn</span>
+      </div>
+      <h2 class="slide-title">Automatize antes pela API; deixe apenas o essencial para GUI.</h2>
+      <p class="slide-lead">
+        Todo script automatizado herda da estrutura de um framework (<code>TestCase</code> + <code>TestRunner</code> + <code>assert</code>), segue o padrão <strong>AAA</strong> e precisa de técnicas prévias para não tornar o Oráculo caríssimo.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 150" role="img" aria-label="Desacoplamento FrontEnd vs BackEnd (API) na Automação">
+          <rect x="10" y="10" width="800" height="130" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <rect x="26" y="30" width="240" height="90" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="146" y="54" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">1. Preparar (Arrange)</text>
+          <text x="146" y="74" text-anchor="middle" fill="#6E6E73" font-size="10">Instancia objetos e dados (EP/BVA)</text>
+          <text x="146" y="92" text-anchor="middle" fill="#0066CC" font-size="10" font-weight="600">Usa Mocks para dependências externas</text>
+
+          <path d="M266 75 L296 75" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="298" y="30" width="235" height="90" rx="12" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="415" y="54" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">2. Executar (Action)</text>
+          <text x="415" y="74" text-anchor="middle" fill="#1D1D1F" font-size="10">Chama método, API (20% Cohn)</text>
+          <text x="415" y="92" text-anchor="middle" fill="#1D1D1F" font-size="10">ou GUI / Playback (10% Cohn)</text>
+
+          <path d="M533 75 L563 75" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="565" y="30" width="228" height="90" rx="12" fill="#141416"/>
+          <text x="679" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3. Verificar (Assert)</text>
+          <text x="679" y="74" text-anchor="middle" fill="#93C5FD" font-size="10">Saída Real vs. Oráculo</text>
+          <text x="679" y="92" text-anchor="middle" fill="#D1D5DB" font-size="10">Resultado: PASS ou FAIL</text>
+        </svg>
+        <div class="diagram-caption">Estrutura AAA do script automatizado e desacoplamento API vs. GUI.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Conceitos-Chave da Automação</span>
+          <div class="term-item">
+            <div class="term-title">Frameworks &amp; Mocking</div>
+            <p class="term-desc"><strong>Unitário:</strong> JUnit, PyTest, NUnit. <strong>API/BDD:</strong> Postman, Cucumber. <strong>E2E/UI:</strong> Selenium, Cypress, Playwright.<br/><strong>Mocking:</strong> objetos simulados que emulam código ainda não pronto ou dependências lentas durante o <em>Arrange</em>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Por que aplicar técnicas ANTES de automatizar?</div>
+            <p class="term-desc">Automatizar sem EP/BVA gera teste aleatório com combinações excessivas, tornando o custo do <strong>Oráculo caríssimo</strong>.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="box-label">API vs. GUI (Record &amp; Playback)</span>
+          <div class="term-item">
+            <div class="term-title">Desacoplar FrontEnd de BackEnd</div>
+            <p class="term-desc">Testes pela GUI são caros para automatizar e manter. Sempre que possível, emule o fluxo de tela chamando diretamente as <strong>APIs/serviços</strong> (20% API vs 10% UI).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Record &amp; Playback</div>
+            <p class="term-desc">Ferramentas gravam cliques, teclas e menus do usuário para reproduzir depois (útil para múltiplos navegadores/SOs, mas frágil a mudanças na tela).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a4q5">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 5</span></div>
+        <p class="quiz-question">Qual afirmação está correta sobre Automação de Testes e o padrão AAA?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) A automação dispensa a definição prévia de massa de dados e Oráculo, pois o script descobre os valores corretos sozinho.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Na fase Arrange prepara-se o ambiente e objetos simulados (mocks); desacoplar testes de API reduz o alto custo de automação via GUI.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Testes E2E via GUI exigem apenas uma única asserção no início do script.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Mocks entram no Arrange; APIs evitam o custo alto de GUI; e E2E exige múltiplas asserções intermediárias." data-err="Incorreto. Sem técnicas prévias, o Oráculo fica caríssimo; além disso, testes E2E exigem múltiplas verificações (asserts) em cada etapa."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(3)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(5)" type="button">Ir para Slide 6: Casos de Uso &amp; BDD</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-index="5">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 6 · E2E por Casos de Uso &amp; User Stories</span>
+        <span class="slide-ref">High-Order Testing, Gherkin &amp; DoD</span>
+      </div>
+      <h2 class="slide-title">Fluxos não são cenários; Critérios de Aceite são o Oráculo.</h2>
+      <p class="slide-lead">
+        No teste de mais alta ordem (<em>High-Order Testing</em>), derivamos cenários de ponta a ponta combinando fluxos de <strong>Casos de Uso</strong> ou critérios em <strong>Gherkin</strong> das <strong>User Stories</strong>.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 165" role="img" aria-label="Derivação de Cenários a partir de Fluxo Básico, Alternativos e Exceções">
+          <rect x="10" y="10" width="800" height="145" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <circle cx="42" cy="70" r="10" fill="#141416"/>
+          <text x="42" y="96" text-anchor="middle" fill="#6E6E73" font-size="9">Início</text>
+          <line x1="52" y1="70" x2="430" y2="70" stroke="#141416" stroke-width="3"/>
+          <circle cx="440" cy="70" r="10" fill="#FFFFFF" stroke="#141416" stroke-width="2"/>
+          <circle cx="440" cy="70" r="4" fill="#141416"/>
+          <text x="245" y="60" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">Fluxo Básico / Principal (FP)</text>
+
+          <!-- Alternativos -->
+          <path d="M120 70 Q 190 25, 280 70" fill="none" stroke="#0066CC" stroke-width="2"/>
+          <text x="200" y="34" text-anchor="middle" fill="#0066CC" font-size="10" font-weight="700">Fluxo Alternativo (FA1)</text>
+
+          <!-- Exceções -->
+          <path d="M230 70 Q 290 120, 430 120" fill="none" stroke="#991B1B" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="315" y="135" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="700">Fluxo de Exceção (FE1 — encerra com erro)</text>
+
+          <!-- Lista de Cenários -->
+          <rect x="478" y="24" width="314" height="118" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="494" y="46" fill="#0066CC" font-size="11" font-weight="700">CENÁRIOS = COMBINAÇÕES DE FLUXOS</text>
+          <text x="494" y="68" fill="#1D1D1F" font-size="11">• Cenário 1: FP (caminho feliz)</text>
+          <text x="494" y="88" fill="#1D1D1F" font-size="11">• Cenário 2: FP + FA1 + FP</text>
+          <text x="494" y="108" fill="#1D1D1F" font-size="11">• Cenário 3: FP + FA1 + FE1</text>
+          <text x="494" y="128" fill="#6E6E73" font-size="10">Cada cenário gera um Caso de Teste E2E.</text>
+        </svg>
+        <div class="diagram-caption">: "Cenários não são sinônimos de fluxos; são combinações que levam ao encerramento."</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Casos de Uso (Use Cases)</span>
+          <div class="term-item">
+            <div class="term-title">Tabular vs. Fluxo Narrativo</div>
+            <p class="term-desc"><strong>Tabular:</strong> 2 colunas (estímulo do ator × resposta do sistema), mais visual. <strong>Narrativo:</strong> detalhado (nome, pré/pós-condições, fluxos).<br/><strong>Regra de Ouro:</strong> especificações de Casos de Uso devem ser <strong>isentas de tecnologia</strong> (não citar "clicar no botão X").</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="box-label">User Stories, BDD (Gherkin) e DoD</span>
+          <div class="term-item">
+            <div class="term-title">User Story + Critérios de Aceite (Oráculo)</div>
+            <p class="term-desc">Estrutura: <em>"Como um [persona], eu quero [objetivo], para que [benefício]"</em>. O <strong>coração dos testes</strong> são os <strong>Critérios de Aceite</strong> em formato <strong>Gherkin (BDD)</strong>: <code>Dado (Given)</code> / <code>Quando (When)</code> / <code>Então (Then)</code>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">DoD · Definition of Done (Definição de Pronto)</div>
+            <p class="term-desc">Acordo formal: uma US só é <em>Done</em> quando todos os critérios de aceite foram validados, automação passou e <strong>nenhum bug crítico/alta prioridade está aberto</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="a4q6">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 6</span></div>
+        <p class="quiz-question">Sobre Casos de Uso, User Stories e testes End-to-End, assinale a afirmação correta:</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Fluxos e cenários são sinônimos exatos, e a especificação do caso de uso deve detalhar classes Java e botões HTML.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Os Critérios de Aceite (frequentemente escritos em Gherkin: Given/When/Then) são o coração e o oráculo dos testes de uma User Story.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Uma User Story atinge a Definition of Done (DoD) mesmo mantendo bugs críticos abertos.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Critérios de Aceite guiam os testes e o oráculo; especificações de Caso de Uso devem ser isentas de tecnologia; DoD proíbe bugs críticos abertos." data-err="Incorreto. Casos de Uso não devem conter detalhes de tecnologia; fluxos se combinam para formar cenários; e DoD exige critérios validados sem bugs críticos abertos."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(4)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(6)" type="button">Ir para Slide 7: Simulado Final (5 Questões)</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-index="6">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 7 · Simulado Final da Aula 4</span>
+        <span class="slide-ref">5 Questões sobre Caixa-Branca, Automação e E2E</span>
+      </div>
+      <h2 class="slide-title">Teste seu domínio antes do Simulado Geral SUB/REC.</h2>
+      <p class="slide-lead">
+        Responda às 5 questões abaixo e clique em <strong>Corrigir Simulado</strong>. Depois avance para o <strong>Simulado Geral SUB/REC (10 Questões)</strong>.
+      </p>
+
+      <div class="sim-q" data-sim="a4s1" data-ans="b" data-exp="Gabarito (b): O critério Todos-Arcos exige exercitar todos os desvios (V e F), portanto inclui automaticamente o critério Todos-Nós.">
+        <div class="sim-q-title">1. (2,0 pts · Caixa-Branca GFC) Sobre critérios estruturais em um Grafo de Fluxo de Controle (GFC):</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) O critério Todos-Nós é mais forte que o critério Todos-Arcos.</button>
+          <button class="option-btn" data-val="b" type="button">b) O critério Todos-Arcos é mais forte que Todos-Nós e o inclui automaticamente.</button>
+          <button class="option-btn" data-val="c" type="button">c) O critério Todos-Caminhos é o mais barato e deve ser aplicado mesmo em laços infinitos.</button>
+          <button class="option-btn" data-val="d" type="button">d) O GFC é uma técnica de análise estática pura que dispensa instrumentação ou execução.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a4s2" data-ans="c" data-exp="Gabarito (c): V(G) = A - N + 2 = 10 - 7 + 2 = 5 (ou P + 1 = 4 + 1 = 5). McCabe recomenda V(G) <= 10.">
+        <div class="sim-q-title">2. (2,0 pts · Complexidade Ciclomática) Um método tem GFC com 7 nós, 10 arcos e 4 nós predicativos. Qual é o valor de V(G) e a recomendação de McCabe?</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) V(G) = 3, abaixo do limite de 10.</button>
+          <button class="option-btn" data-val="b" type="button">b) V(G) = 4, acima do limite de 3.</button>
+          <button class="option-btn" data-val="c" type="button">c) V(G) = 5, dentro do limite saudável recomendado por McCabe (V(G) &le; 10).</button>
+          <button class="option-btn" data-val="d" type="button">d) V(G) = 15, exigindo refatoração imediata.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a4s3" data-ans="a" data-exp="Gabarito (a): Na condição if (x > 10) ocorre P-Uso de x; em y = x + 1 ocorre C-Uso de x e Definição de y.">
+        <div class="sim-q-title">3. (2,0 pts · Fluxo de Dados) Analise as linhas: <code>1: if (x &gt; 10)</code> e <code>2: y = x + 1;</code>. Como se classificam os acessos à variável <code>x</code> nas linhas 1 e 2, respectivamente?</div>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) P-Uso na linha 1 e C-Uso na linha 2.</button>
+          <button class="option-btn" data-val="b" type="button">b) C-Uso na linha 1 e P-Uso na linha 2.</button>
+          <button class="option-btn" data-val="c" type="button">c) Definição na linha 1 e Definição na linha 2.</button>
+          <button class="option-btn" data-val="d" type="button">d) C-Uso na linha 1 e Definição na linha 2.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-sim="a4s4" data-ans="d" data-exp="Gabarito (d): Especificações de Caso de Uso devem ser isentas de tecnologia (I falsa). II e III estão corretas.">
+        <div class="sim-q-title">4. (2,0 pts · Automação &amp; Casos de Uso / User Stories) Avalie as afirmações:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> A especificação tabular de um Caso de Uso deve sempre detalhar cliques em botões HTML e chamadas SQL.<br/>
+          <strong>II.</strong> O uso de mocks ocorre na etapa de preparação (Arrange) de um teste unitário automatizado.<br/>
+          <strong>III.</strong> Em User Stories, os Critérios de Aceite em formato Gherkin (Given/When/Then) servem de base para os testes e o oráculo.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Apenas I e II são verdadeiras</button>
+          <button class="option-btn" data-val="b" type="button">b) Apenas I é verdadeira</button>
+          <button class="option-btn" data-val="c" type="button">c) Todas são verdadeiras</button>
+          <button class="option-btn" data-val="d" type="button">d) Apenas II e III são verdadeiras</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="sim-q" data-assoc="true" data-exp="Sequência correta: Em branco (GFC) · 1 (V(G)) · Em branco (C-Uso) · 2 (P-Uso) · Em branco (Mocking).">
+        <div class="sim-q-title">5. (2,0 pts · Estilo P1/P2 Associação — cada erro desconta 1 acerto, mínimo 0)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Associe <strong>1. Complexidade Ciclomática V(G)</strong> e <strong>2. P-Uso (Uso Predicativo)</strong>. Deixe as extras em branco.
+        </p>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. V(G)</option>
+            <option value="2">2. P-Uso</option>
+          </select>
+          <span>Grafo dirigido com um único nó de entrada e um de saída que representa blocos e desvios do código.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="1">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. V(G)</option>
+            <option value="2">2. P-Uso</option>
+          </select>
+          <span>Métrica estrutural dada por Arcos - Nós + 2 que indica a maior cardinalidade do conjunto básico de caminhos independentes.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. V(G)</option>
+            <option value="2">2. P-Uso</option>
+          </select>
+          <span>Referência a uma variável em expressões aritméticas, atribuições ou instruções de saída.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="2">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. V(G)</option>
+            <option value="2">2. P-Uso</option>
+          </select>
+          <span>Referência a uma variável utilizada dentro da expressão booleana de uma condição (if, while).</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. V(G)</option>
+            <option value="2">2. P-Uso</option>
+          </select>
+          <span>Objeto simulado criado na etapa Arrange para emular dependências ainda não implementadas.</span>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn btn-primary" id="btnGradeSim" type="button">Corrigir Simulado da Aula 4</button>
+        <button class="btn" id="btnResetSim" type="button">Refazer Simulado</button>
+      </div>
+
+      <div class="score-banner" id="scoreBanner"></div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(5)" type="button">Anterior</button>
+        <a class="btn btn-primary" href="simulado-rec.html">Fazer Simulado Geral SUB/REC (10 Questões)</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="slides.js"></script>
+</body>
+</html>

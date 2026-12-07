@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nativo ou não?</title>
+    <style>
+        .instrucao {
+            margin-bottom: 5px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Nativo ou Estrangeiro?</h1>
+    
+    <!-- Adicionada a classe 'instrucao' aqui -->
+    <p class="instrucao">Digite seu país:</p>
+    
+    <input type="text" id="pais">
+    <input type="button" onclick="resultado()" value="Enviar">
+    <p id="paragrafo"></p>
+
+    <script>
+        function resultado(){
+            const pais = document.getElementById("pais").value.toLowerCase().trim();
+            const p = document.getElementById("paragrafo");
+            
+            if (pais !== "") {
+                p.style.color = "black"; 
+                if (pais === "brasil") {
+                    p.innerHTML = `Resultado: Você é Nativo`;
+                } else {
+                    p.innerHTML = `Resultado: Você é Estrangeiro`;
+                }
+            } else {
+                p.style.color = "red";
+                p.innerHTML = `Obrigatorio digitar seu país`;
+            }
+        }
+    </script>
+</body>
+</html>

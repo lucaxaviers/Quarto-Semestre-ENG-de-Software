@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrowdStrike (2024): Componentes Privilegiados e Disponibilidade do SO</title>
+  <style>
+    :root {
+      --bg: #F3F4F6;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --subtle: #F8FAFC;
+      --line: #E4E4E7;
+      --accent: #0055B8;
+      --danger: #B91C1C;
+      --ok: #047857;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 48px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      z-index: 50;
+      font-size: 13px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 500; }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--subtle); border-color: #CBD5E1; }
+    .btn-primary { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .timer-badge { font-size: 12px; font-weight: 600; color: var(--muted); min-width: 56px; text-align: center; }
+    .timer-badge.good { color: var(--ok); }
+    .timer-badge.warning { color: #B45309; }
+
+    .stage {
+      width: 100vw;
+      height: calc(100vh - 48px);
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+    }
+
+    .deck {
+      width: min(1160px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 88px);
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      padding: 44px 56px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .uni-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 3.4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: clamp(23px, 2.3vw, 31px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .lead {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .split-40-60 {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .split-50-50 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .split-code {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .big-stat {
+      background: var(--subtle);
+      border-left: 4px solid var(--danger);
+      padding: 24px 26px;
+    }
+
+    .big-stat .num {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--danger);
+      line-height: 1.05;
+    }
+
+    .big-stat .cap {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .big-stat .meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    ul.bullets {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    ul.bullets li {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .row-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .row-item:first-child { border-top: 1px solid var(--line); }
+
+    .row-item strong {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .row-item span {
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    table.clean-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--subtle);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    table.clean-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.45;
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    table.clean-table td.label {
+      font-weight: 600;
+      color: var(--muted);
+      width: 24%;
+    }
+
+    .col-divided {
+      padding-left: 28px;
+      border-left: 1px solid var(--line);
+    }
+
+    .col-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .note-strip {
+      background: var(--subtle);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .note-strip.danger {
+      border-left-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.9em;
+      background: #F1F5F9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0F172A;
+    }
+
+    pre.code-block {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: #18181B;
+      color: #F4F4F5;
+      padding: 18px 20px;
+      border-radius: 6px;
+    }
+
+    .cm { color: #A1A1AA; }
+    .kw { color: #93C5FD; }
+    .fn { color: #6EE7B7; }
+
+    .svg-wrap {
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      padding: 14px;
+      border-radius: 6px;
+    }
+
+    .authors-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .authors-table td {
+      padding: 8px 12px 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .authors-table td.ra {
+      color: var(--muted);
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 13px;
+      padding-right: 28px;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { background: #FFFFFF; overflow: visible; display: block; margin: 0; padding: 0; }
+      .topbar { display: none !important; }
+      .stage { margin: 0; padding: 0; height: auto; width: 1280px; display: block; }
+      .deck { width: 1280px; aspect-ratio: auto; max-height: none; }
+      .slide,
+      .slide.active {
+        position: static;
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        width: 1280px;
+        height: 720px;
+        padding: 44px 56px;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <span>Fundamentos de Sistemas Operacionais (2s/2026) · Tema 4: CrowdStrike</span>
+    </div>
+    <div class="topbar-controls">
+      <span id="timerDisplay" class="timer-badge">00:00</span>
+      <button class="btn" id="btnTimer" type="button">Iniciar Timer</button>
+      <button class="btn" id="btnPrint" type="button">Exportar PDF</button>
+      <button class="btn" id="btnPrev" type="button">← Anterior</button>
+      <span id="counter" style="font-size:12px;font-weight:600;color:var(--muted);min-width:48px;text-align:center;">1 / 11</span>
+      <button class="btn" id="btnNext" type="button">Próximo →</button>
+      <button class="btn btn-primary" id="btnFullscreen" type="button">Tela Cheia (F)</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="deck" id="deck">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide active" data-speaker="Lucas Rodrigues Xavier">
+        <div>
+          <div class="uni-label">PUC-Campinas · Fundamentos de Sistemas Operacionais · 2s/2026</div>
+          <h1>CrowdStrike (2024):<br>Componentes Privilegiados e<br>Disponibilidade do SO</h1>
+        </div>
+
+        <div class="slide-body" style="justify-content:flex-end; gap:18px;">
+          <p class="lead">
+            Por que uma atualização de configuração no driver <code>CSAgent.sys</code> derrubou 8,5 milhões de computadores Windows no mundo todo.
+          </p>
+
+          <table class="authors-table">
+            <tr>
+              <td><strong>Lucas Rodrigues Xavier</strong></td>
+              <td class="ra">RA 25000508</td>
+              <td><strong>Leonardo Gambaroni Alves</strong></td>
+              <td class="ra">RA 25003494</td>
+            </tr>
+            <tr>
+              <td style="border-bottom:none;"><strong>Mateus Oliveira Rafael</strong></td>
+              <td class="ra" style="border-bottom:none;">RA 25001369</td>
+              <td style="border-bottom:none;"><strong>Tiago Medeiros</strong></td>
+              <td class="ra" style="border-bottom:none;">RA 25000845</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>Prof. Msc. Lucas Reis</span>
+          <span>1 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: O INCIDENTE -->
+      <section class="slide" data-speaker="Lucas Rodrigues Xavier">
+        <h2>O apagão de 19 de julho de 2024</h2>
+
+        <div class="slide-body">
+          <div class="split-40-60">
+            <div class="big-stat">
+              <div class="num">8,5 milhões</div>
+              <div class="cap">de computadores Windows em Tela Azul (BSOD)</div>
+              <div class="meta">
+                Estimativa oficial da Microsoft (~1% dos PCs Windows globais).<br>
+                Gatilho: atualização <strong>Channel File 291</strong> (19/07/2024).
+              </div>
+            </div>
+
+            <ul class="bullets">
+              <li><strong>O que parou:</strong> sistemas de check-in em aeroportos, hospitais, bancos, supermercados e emissoras de TV.</li>
+              <li><strong>Sintoma:</strong> as máquinas entravam em Tela Azul e reiniciavam em loop antes mesmo de abrir a tela de login.</li>
+              <li><strong>Por que só no Windows:</strong> a atualização defeituosa era específica do agente Falcon para Windows; Linux e macOS não foram afetados.</li>
+              <li><strong>Impacto visível:</strong> telas azuis tomaram painéis de embarque e terminais de atendimento em aeroportos e empresas pelo mundo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Fontes: Microsoft Official Blog · Relatório CrowdStrike (2024)</span>
+          <span>2 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: MODO DUAL -->
+      <section class="slide" data-speaker="Lucas Rodrigues Xavier">
+        <h2>Modo Dual: User Space vs Kernel Space</h2>
+
+        <div class="slide-body">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 920 225" width="100%" height="215" role="img" aria-label="User Space vs Kernel Space">
+              <rect x="20" y="16" width="405" height="190" rx="6" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+              <text x="40" y="46" font-size="13" font-weight="700" fill="#0055B8">MODO USUÁRIO (BIT DE MODO = 1)</text>
+              <text x="40" y="76" font-size="14" font-weight="600" fill="#18181B">Navegador, editor de texto, jogos, aplicativos</text>
+              <text x="40" y="98" font-size="13" fill="#52525B">Cada processo roda isolado no seu espaço de memória.</text>
+              <rect x="40" y="122" width="365" height="62" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+              <text x="56" y="148" font-size="13.5" font-weight="700" fill="#047857">Se o aplicativo tenta ler memória inválida:</text>
+              <text x="56" y="168" font-size="13" fill="#18181B">Hardware envia trap ao SO, que fecha só o app.</text>
+
+              <line x1="435" y1="112" x2="485" y2="112" stroke="#52525B" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="460" y="98" font-size="11" font-weight="700" fill="#52525B" text-anchor="middle">TRAP</text>
+
+              <rect x="495" y="16" width="405" height="190" rx="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5"/>
+              <text x="515" y="46" font-size="13" font-weight="700" fill="#B91C1C">MODO NÚCLEO (BIT DE MODO = 0)</text>
+              <text x="515" y="76" font-size="14" font-weight="600" fill="#18181B">Núcleo do Windows + Drivers (CSAgent.sys)</text>
+              <text x="515" y="98" font-size="13" fill="#52525B">Instruções privilegiadas e acesso total à memória.</text>
+              <rect x="515" y="122" width="365" height="62" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+              <text x="531" y="148" font-size="13.5" font-weight="700" fill="#B91C1C">Se o driver tenta ler memória inválida:</text>
+              <text x="531" y="168" font-size="13" fill="#18181B">Não há camada acima para segurar → Tela Azul (BSOD).</text>
+            </svg>
+          </div>
+
+          <div class="note-strip">
+            <strong>Modo Dual de operação:</strong> o hardware usa o <strong>bit de modo</strong> (1 = usuário, 0 = kernel) para proteger o SO. Mas qualquer driver aceito no modo kernel passa a executar com privilégio máximo.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Conceitos de SO: Modo de Operação Dual · Proteção de Memória</span>
+          <span>3 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: POR QUE RODAR NO KERNEL -->
+      <section class="slide" data-speaker="Leonardo Gambaroni Alves">
+        <h2>Por que o CrowdStrike rodava em Ring 0?</h2>
+
+        <div class="slide-body">
+          <div class="row-list">
+            <div class="row-item">
+              <strong>1. Subsistema de E/S no Kernel</strong>
+              <span>Drivers ficam dentro da camada do kernel abaixo do subsistema de E/S para filtrar abertura de arquivos, criação de processos e rede em tempo real.</span>
+            </div>
+            <div class="row-item">
+              <strong>2. Menor atraso (Latência)</strong>
+              <span>Evita o overhead de passar mensagens e cruzar o bit de modo (usuário/kernel) milhares de vezes por segundo para cada evento.</span>
+            </div>
+            <div class="row-item">
+              <strong>3. Autoproteção</strong>
+              <span>Mesmo que um malware consiga permissão de administrador no espaço do usuário, ele não consegue encerrar facilmente um driver protegido no kernel.</span>
+            </div>
+          </div>
+
+          <div class="note-strip danger">
+            <strong>Contrapartida:</strong> o driver <code>CSAgent.sys</code> compartilha o espaço de memória do núcleo do Windows. Quando ele trava, o sistema operacional cai junto.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Conceitos de SO: Estrutura de Kernel · Drivers de Dispositivos</span>
+          <span>4 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: DRIVER VS CONTEÚDO -->
+      <section class="slide" data-speaker="Leonardo Gambaroni Alves">
+        <h2>Código do driver vs Atualização de conteúdo</h2>
+
+        <div class="slide-body">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th>Código do Sensor (<code>CSAgent.sys</code>)</th>
+                <th>Rapid Response Content (Channel Files)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label">O que é</td>
+                <td>Binário compilado do driver que roda em Ring 0.</td>
+                <td>Arquivos de regras rápidas baixados pela nuvem.</td>
+              </tr>
+              <tr>
+                <td class="label">Frequência de troca</td>
+                <td>Rara; exige assinatura digital da Microsoft e testes longos.</td>
+                <td>Diária ou em minutos, sem precisar reiniciar o computador.</td>
+              </tr>
+              <tr>
+                <td class="label">Mudou em 19/07/2024?</td>
+                <td><strong>Não.</strong> O driver instalado era o mesmo de antes.</td>
+                <td><strong>Sim.</strong> O arquivo <strong>Channel File 291</strong> foi atualizado.</td>
+              </tr>
+              <tr>
+                <td class="label">Onde era executado</td>
+                <td>Diretamente no kernel do Windows.</td>
+                <td>Lido pelo <strong>Content Interpreter</strong> dentro do driver em Ring 0.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-strip">
+            <strong>Ponto principal:</strong> mesmo sem trocar o executável do driver, um arquivo de configuração com erro entrou direto no interpretador que rodava dentro do kernel.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Fonte: Relatório Técnico da CrowdStrike (2024)</span>
+          <span>5 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: CAUSA RAIZ 21 vs 20 -->
+      <section class="slide" data-speaker="Mateus Oliveira Rafael">
+        <h2>Causa raiz: 21 campos esperados, 20 fornecidos</h2>
+
+        <div class="slide-body">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 920 215" width="100%" height="205" role="img" aria-label="Incompatibilidade de 21 vs 20 campos">
+              <rect x="18" y="20" width="272" height="175" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+              <text x="36" y="48" font-size="11.5" font-weight="700" fill="#0055B8">FEV/2024 · MODELO DE REGRA</text>
+              <text x="36" y="76" font-size="15" font-weight="700" fill="#18181B">Esperava 21 parâmetros</text>
+              <text x="36" y="100" font-size="13" fill="#52525B">Criado no sensor 7.11 para</text>
+              <text x="36" y="118" font-size="13" fill="#52525B">vigiar Named Pipes do Windows.</text>
+              <text x="36" y="164" font-size="13" font-weight="700" fill="#0055B8">Índices esperados: 0 a 20</text>
+
+              <line x1="296" y1="108" x2="322" y2="108" stroke="#52525B" stroke-width="2"/>
+              <polygon points="320,103 328,108 320,113" fill="#52525B"/>
+
+              <rect x="330" y="20" width="272" height="175" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+              <text x="348" y="48" font-size="11.5" font-weight="700" fill="#52525B">CÓDIGO DO SENSOR</text>
+              <text x="348" y="76" font-size="15" font-weight="700" fill="#18181B">Entregava só 20 valores</text>
+              <text x="348" y="100" font-size="13" fill="#52525B">Por meses, o campo 21 ficava</text>
+              <text x="348" y="118" font-size="13" fill="#52525B">vazio e não era consultado.</text>
+              <text x="348" y="164" font-size="13" font-weight="700" fill="#18181B">Tamanho real: 0 a 19</text>
+
+              <line x1="608" y1="108" x2="634" y2="108" stroke="#B91C1C" stroke-width="2"/>
+              <polygon points="632,103 640,108 632,113" fill="#B91C1C"/>
+
+              <rect x="642" y="20" width="260" height="175" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+              <text x="660" y="48" font-size="11.5" font-weight="700" fill="#B91C1C">19/07 · CHANNEL FILE 291</text>
+              <text x="660" y="76" font-size="15" font-weight="700" fill="#B91C1C">Passou a ler o campo 21</text>
+              <text x="660" y="100" font-size="13" fill="#18181B">Interpretador leu além do fim</text>
+              <text x="660" y="118" font-size="13" fill="#18181B">do vetor alocado na memória.</text>
+              <text x="660" y="164" font-size="13" font-weight="700" fill="#B91C1C">Leitura inválida → Tela Azul</text>
+            </svg>
+          </div>
+
+          <div class="note-strip danger">
+            <strong>Exceção e loop de boot:</strong> o acesso além do limite gera um <strong>Page Fault inválido</strong> (página marcada como inválida <code>i</code> na tabela de páginas). Como o arquivo ficava em <code>C:\Windows\System32\drivers\CrowdStrike\</code>, o boot carregava o driver e travava de novo antes do login.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Conceitos de SO: Exceções · Proteção de Memória · Bit Válido/Inválido</span>
+          <span>6 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: FALHA ACIDENTAL vs ATAQUE -->
+      <section class="slide" data-speaker="Mateus Oliveira Rafael">
+        <h2>Falha acidental não é ataque cibernético</h2>
+
+        <div class="slide-body">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Comparação</th>
+                <th>Caso CrowdStrike (Falha Acidental)</th>
+                <th>Ataque Deliberado (ex.: XZ Utils / Ransomware)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label">Origem</td>
+                <td>Erro interno de validação (21 campos esperados vs 20 enviados) e falta de checagem de limites.</td>
+                <td>Código malicioso plantado de propósito por um invasor para ganhar acesso ou sequestrar dados.</td>
+              </tr>
+              <tr>
+                <td class="label">Objetivo</td>
+                <td>Nenhum; era uma atualização legítima de proteção contra ataques em Named Pipes.</td>
+                <td>Espionagem, roubo de credenciais ou extorsão financeira sem chamar atenção logo de cara.</td>
+              </tr>
+              <tr>
+                <td class="label">Impacto no SO</td>
+                <td>Atingiu diretamente a <strong>Disponibilidade</strong>: o sistema operacional nem conseguia iniciar.</td>
+                <td>Atinge Confidencialidade e Integridade antes de afetar a operação.</td>
+              </tr>
+              <tr>
+                <td class="label">Correção</td>
+                <td>Apagar o arquivo defeituoso no Modo de Segurança resolve o travamento na hora.</td>
+                <td>Exige investigação forense, troca de senhas e reinstalação limpa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>Comparação entre falha acidental e ataque deliberado</span>
+          <span>7 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: DEMO EM C -->
+      <section class="slide" data-speaker="Mateus Oliveira Rafael">
+        <h2>Exemplo prático em C: User Space vs Kernel</h2>
+
+        <div class="slide-body">
+          <div class="split-code">
+            <pre class="code-block"><span class="cm">// Parte 1: leitura invalida no Modo Usuario</span>
+<span class="kw">volatile int</span> *ptr = (<span class="kw">volatile int</span> *)0x0;
+<span class="kw">int</span> val = *ptr; <span class="cm">// Dispara SIGSEGV: SO encerra o app</span>
+
+<span class="cm">// Parte 2: 21 campos esperados vs 20 no vetor</span>
+<span class="kw">int</span> <span class="fn">evaluate_rule_safe</span>(<span class="kw">const int</span> *in, <span class="kw">int</span> len, <span class="kw">int</span> idx) {
+  <span class="kw">if</span> (idx &lt; 0 || idx &gt;= len) {
+    <span class="kw">return</span> ERR_BOUNDS; <span class="cm">// Bloqueia leitura invalida</span>
+  }
+  <span class="kw">return</span> in[idx];
+}</pre>
+
+            <ul class="bullets">
+              <li><strong>Parte 1 (Proteção de processo):</strong> no modo usuário, a MMU e o SO capturam a leitura inválida (<code>SIGSEGV</code>) e isolam o erro sem derrubar a máquina.</li>
+              <li><strong>Parte 2 (Checagem de limites):</strong> sem validar <code>idx &gt;= len</code>, o programa lê memória fora do vetor; em Ring 0, isso provoca Tela Azul.</li>
+              <li><strong>Com validação:</strong> a regra inválida é recusada com segurança e o SO continua rodando.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Arquivo: demo_crowdstrike_sim.c (gcc -Wall -Wextra)</span>
+          <span>8 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: POR QUE PASSOU NOS TESTES -->
+      <section class="slide" data-speaker="Tiago Medeiros">
+        <h2>Por que passou nos testes e parou o mundo todo?</h2>
+
+        <div class="slide-body">
+          <div class="split-50-50">
+            <div>
+              <div class="col-heading">Três falhas no processo de entrega</div>
+              <ul class="bullets">
+                <li><strong>Validador sem cruzamento:</strong> o validador do arquivo assumiu que o sensor entregaria 21 campos, sem conferir contra o código compilado do driver.</li>
+                <li><strong>Falta de bounds checking:</strong> o interpretador dentro do kernel não conferia se o índice pedido cabia no vetor antes de ler.</li>
+                <li><strong>Envio global imediato:</strong> o Channel File 291 foi mandado para todos os clientes ao mesmo tempo, sem testar antes em um grupo pequeno.</li>
+              </ul>
+            </div>
+
+            <div class="col-divided">
+              <div class="col-heading">Por que demorou dias para recuperar?</div>
+              <p style="font-size:15px; line-height:1.55; color:var(--muted); margin-bottom:14px;">
+                Como a Tela Azul acontecia antes da placa de rede iniciar, não era possível mandar uma correção remota pela internet.
+              </p>
+              <div class="note-strip danger">
+                Equipes de suporte precisaram ir fisicamente máquina por máquina, digitar a chave do BitLocker e apagar o arquivo <code>C-00000291*.sys</code> no Modo de Segurança.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Fonte: Análise de Causa Raiz da CrowdStrike (2024)</span>
+          <span>9 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CORREÇÕES E TENDÊNCIA -->
+      <section class="slide" data-speaker="Tiago Medeiros">
+        <h2>Correções adotadas e futuro fora do kernel</h2>
+
+        <div class="slide-body">
+          <div class="split-50-50">
+            <div>
+              <div class="col-heading">O que a CrowdStrike mudou</div>
+              <ul class="bullets">
+                <li>Checagem de limites em tempo de execução dentro do interpretador no driver.</li>
+                <li>Validação cruzada obrigatória entre modelos de regra e código do sensor, junto com testes de entrada inválida (<em>fuzzing</em>).</li>
+                <li><strong>Entrega em ondas (canary):</strong> atualizações vão primeiro para poucos computadores antes de chegar à base inteira.</li>
+              </ul>
+            </div>
+
+            <div class="col-divided">
+              <div class="col-heading">Tendência nos Sistemas Operacionais</div>
+              <ul class="bullets">
+                <li>Aproximar-se da ideia de <strong>Microkernel</strong>: tirar código de terceiros do Ring 0, aceitando pequeno overhead em troca de mais segurança.</li>
+                <li>Seguir modelos como o <strong>macOS</strong> (Darwin/Mach com extensões em modo usuário) e o <strong>Linux eBPF</strong> (código verificado antes de rodar no núcleo).</li>
+                <li>Iniciativa da Microsoft após julho de 2024 para oferecer APIs de segurança fora do kernel do Windows.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Conceitos de SO: Kernel Monolítico vs Microkernel</span>
+          <span>10 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CONCLUSÃO E REFERÊNCIAS -->
+      <section class="slide" data-speaker="Tiago Medeiros">
+        <h2>Conclusão e Referências</h2>
+
+        <div class="slide-body">
+          <div>
+            <div class="col-heading">O que fica para a disciplina</div>
+            <ul class="bullets">
+              <li><strong>Privilégio exige cuidado dobrado:</strong> qualquer leitura inválida em Ring 0 derruba o sistema operacional inteiro, e não só um aplicativo.</li>
+              <li><strong>Dados também podem quebrar o kernel:</strong> arquivos de configuração interpretados dentro do núcleo precisam da mesma validação de código compilado.</li>
+              <li><strong>Disponibilidade:</strong> manter o sistema no ar depende tanto da proteção de memória quanto de atualizações graduais e isolamento fora do kernel.</li>
+            </ul>
+          </div>
+
+          <div style="padding-top:14px; border-top:1px solid var(--line);">
+            <div class="col-heading" style="font-size:14px; color:var(--muted);">Referências</div>
+            <ul class="bullets" style="gap:6px;">
+              <li style="font-size:13.5px;">CrowdStrike: <em>Preliminary Post Incident Review &amp; Root Cause Analysis (Channel File 291)</em>, 2024.</li>
+              <li style="font-size:13.5px;">Microsoft Official Blog: <em>Helping our customers through the CrowdStrike outage</em> (~8,5M dispositivos), jul/2024.</li>
+              <li style="font-size:13.5px;">Silberschatz, A.; Galvin, P. B.; Gagne, G.: <em>Operating System Concepts</em> (Modo Dual, E/S e Proteção de Memória).</li>
+              <li style="font-size:13.5px;">Tanenbaum, A. S. &amp; Bos, H. Sistemas Operacionais Modernos (4ª ed.).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Obrigado pela atenção!</span>
+          <span>11 / 11</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counterEl = document.getElementById('counter');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnTimer = document.getElementById('btnTimer');
+      const timerDisplay = document.getElementById('timerDisplay');
+
+      let current = 0;
+      let seconds = 0;
+      let timerId = null;
+
+      function renderSlide(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        counterEl.textContent = (current + 1) + ' / ' + slides.length;
+      }
+
+      function nextSlide() { if (current < slides.length - 1) renderSlide(current + 1); }
+      function prevSlide() { if (current > 0) renderSlide(current - 1); }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function formatTime(totalSec) {
+        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function toggleTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+          btnTimer.textContent = 'Retomar Timer';
+          return;
+        }
+        btnTimer.textContent = 'Pausar Timer';
+        timerId = setInterval(() => {
+          seconds += 1;
+          timerDisplay.textContent = formatTime(seconds);
+          timerDisplay.classList.remove('good', 'warning');
+          if (seconds >= 720 && seconds <= 900) timerDisplay.classList.add('good');
+          else if (seconds > 900) timerDisplay.classList.add('warning');
+        }, 1000);
+      }
+
+      btnNext.addEventListener('click', nextSlide);
+      btnPrev.addEventListener('click', prevSlide);
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      btnPrint.addEventListener('click', () => window.print());
+      btnTimer.addEventListener('click', toggleTimer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        }
+      });
+
+      renderSlide(0);
+    })();
+  </script>
+</body>
+</html>

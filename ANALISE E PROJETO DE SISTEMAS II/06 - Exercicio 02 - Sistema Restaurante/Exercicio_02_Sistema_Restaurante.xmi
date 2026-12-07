@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="1.1" xmlns:UML="org.omg.xmi.namespace.UML" timestamp="2026-11-23T19:05:00">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.exporter>Antigravity UML Generator</XMI.exporter>
+      <XMI.exporterVersion>1.0</XMI.exporterVersion>
+    </XMI.documentation>
+    <XMI.metamodel xmi.name="UML" xmi.version="1.4"/>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model xmi.id="model_restaurante" name="SistemaRestauranteInteligente" isSpecification="false" isRoot="false" isLeaf="false" isAbstract="false">
+      <UML:Namespace.ownedElement>
+        <!-- Atores -->
+        <UML:Actor xmi.id="actor_cliente" name="Cliente" visibility="public"/>
+        <UML:Actor xmi.id="actor_garcom" name="Garcom" visibility="public"/>
+        <UML:Actor xmi.id="actor_cozinha" name="Cozinha" visibility="public"/>
+        <UML:Actor xmi.id="actor_gerente" name="Gerente" visibility="public"/>
+
+        <!-- Casos de Uso -->
+        <UML:UseCase xmi.id="uc_cardapio" name="Consultar Cardapio Inteligente" visibility="public"/>
+        <UML:UseCase xmi.id="uc_alergenos" name="Verificar Restricoes e Alergenos" visibility="public"/>
+        <UML:UseCase xmi.id="uc_pedido" name="Realizar Pedido na Mesa" visibility="public"/>
+        <UML:UseCase xmi.id="uc_sincronizar" name="Sincronizar Tempo de Preparo" visibility="public"/>
+        <UML:UseCase xmi.id="uc_preparo" name="Gerenciar Preparo na Cozinha" visibility="public"/>
+        <UML:UseCase xmi.id="uc_insumo" name="Sinalizar Falta de Insumo" visibility="public"/>
+        <UML:UseCase xmi.id="uc_conta" name="Fechar e Dividir Conta" visibility="public"/>
+        <UML:UseCase xmi.id="uc_pagamento" name="Efetuar Pagamento" visibility="public"/>
+        <UML:UseCase xmi.id="uc_mesas" name="Gerenciar Mesas e Higienizacao" visibility="public"/>
+        <UML:UseCase xmi.id="uc_manter" name="Manter Cardapio e Estoque" visibility="public"/>
+
+        <!-- Classes -->
+        <UML:Class xmi.id="cls_mesa" name="Mesa" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_mesa_1" name="numeroMesa" visibility="private"/>
+            <UML:Attribute xmi.id="att_mesa_2" name="capacidade" visibility="private"/>
+            <UML:Attribute xmi.id="att_mesa_3" name="situacaoMesa" visibility="private"/>
+            <UML:Operation xmi.id="op_mesa_1" name="consultarMesa" visibility="public"/>
+            <UML:Operation xmi.id="op_mesa_2" name="ocuparMesa" visibility="public"/>
+            <UML:Operation xmi.id="op_mesa_3" name="liberarParaHigienizacao" visibility="public"/>
+            <UML:Operation xmi.id="op_mesa_4" name="finalizarHigienizacao" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_cliente" name="Cliente" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_cli_1" name="idCliente" visibility="private"/>
+            <UML:Attribute xmi.id="att_cli_2" name="nome" visibility="private"/>
+            <UML:Attribute xmi.id="att_cli_3" name="telefone" visibility="private"/>
+            <UML:Operation xmi.id="op_cli_1" name="consultarCliente" visibility="public"/>
+            <UML:Operation xmi.id="op_cli_2" name="registrarRestricao" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_restricao" name="RestricaoAlimentar" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_res_1" name="idRestricao" visibility="private"/>
+            <UML:Attribute xmi.id="att_res_2" name="descricaoAlergeno" visibility="private"/>
+            <UML:Attribute xmi.id="att_res_3" name="nivelRisco" visibility="private"/>
+            <UML:Operation xmi.id="op_res_1" name="verificarCompatibilidade" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_comanda" name="Comanda" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_cmd_1" name="idComanda" visibility="private"/>
+            <UML:Attribute xmi.id="att_cmd_2" name="dataHoraAbertura" visibility="private"/>
+            <UML:Attribute xmi.id="att_cmd_3" name="valorTotal" visibility="private"/>
+            <UML:Attribute xmi.id="att_cmd_4" name="valorPago" visibility="private"/>
+            <UML:Attribute xmi.id="att_cmd_5" name="situacaoComanda" visibility="private"/>
+            <UML:Operation xmi.id="op_cmd_1" name="abrirComanda" visibility="public"/>
+            <UML:Operation xmi.id="op_cmd_2" name="calcularTotal" visibility="public"/>
+            <UML:Operation xmi.id="op_cmd_3" name="consultarSaldoDevedor" visibility="public"/>
+            <UML:Operation xmi.id="op_cmd_4" name="fecharComanda" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_pedido" name="Pedido" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_ped_1" name="idPedido" visibility="private"/>
+            <UML:Attribute xmi.id="att_ped_2" name="dataHoraPedido" visibility="private"/>
+            <UML:Attribute xmi.id="att_ped_3" name="statusPedido" visibility="private"/>
+            <UML:Operation xmi.id="op_ped_1" name="registrarPedido" visibility="public"/>
+            <UML:Operation xmi.id="op_ped_2" name="calcularPrevisaoEntrega" visibility="public"/>
+            <UML:Operation xmi.id="op_ped_3" name="cancelarPedido" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_item_pedido" name="ItemPedido" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_ip_1" name="quantidade" visibility="private"/>
+            <UML:Attribute xmi.id="att_ip_2" name="observacao" visibility="private"/>
+            <UML:Attribute xmi.id="att_ip_3" name="precoUnitario" visibility="private"/>
+            <UML:Attribute xmi.id="att_ip_4" name="horarioDisparoCozinha" visibility="private"/>
+            <UML:Attribute xmi.id="att_ip_5" name="statusPreparo" visibility="private"/>
+            <UML:Operation xmi.id="op_ip_1" name="adicionarItem" visibility="public"/>
+            <UML:Operation xmi.id="op_ip_2" name="sincronizarDisparo" visibility="public"/>
+            <UML:Operation xmi.id="op_ip_3" name="marcarPronto" visibility="public"/>
+            <UML:Operation xmi.id="op_ip_4" name="marcarEntregue" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_item_cardapio" name="ItemCardapio" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_ic_1" name="idItem" visibility="private"/>
+            <UML:Attribute xmi.id="att_ic_2" name="nome" visibility="private"/>
+            <UML:Attribute xmi.id="att_ic_3" name="preco" visibility="private"/>
+            <UML:Attribute xmi.id="att_ic_4" name="tempoPreparoMin" visibility="private"/>
+            <UML:Attribute xmi.id="att_ic_5" name="disponivel" visibility="private"/>
+            <UML:Operation xmi.id="op_ic_1" name="consultarItem" visibility="public"/>
+            <UML:Operation xmi.id="op_ic_2" name="alterarDisponibilidade" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_prato" name="Prato" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_pr_1" name="categoriaCozinha" visibility="private"/>
+            <UML:Attribute xmi.id="att_pr_2" name="porcaoServePessoas" visibility="private"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_bebida" name="Bebida" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_beb_1" name="volumeMl" visibility="private"/>
+            <UML:Attribute xmi.id="att_beb_2" name="alcoolica" visibility="private"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_ficha" name="FichaTecnica" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_ft_1" name="quantidadeNecessaria" visibility="private"/>
+            <UML:Attribute xmi.id="att_ft_2" name="unidadeMedida" visibility="private"/>
+            <UML:Operation xmi.id="op_ft_1" name="validarInsumos" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_insumo" name="Insumo" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_ins_1" name="idInsumo" visibility="private"/>
+            <UML:Attribute xmi.id="att_ins_2" name="nomeInsumo" visibility="private"/>
+            <UML:Attribute xmi.id="att_ins_3" name="quantidadeEstoque" visibility="private"/>
+            <UML:Attribute xmi.id="att_ins_4" name="estoqueMinimo" visibility="private"/>
+            <UML:Attribute xmi.id="att_ins_5" name="ehAlergeno" visibility="private"/>
+            <UML:Operation xmi.id="op_ins_1" name="baixarEstoque" visibility="public"/>
+            <UML:Operation xmi.id="op_ins_2" name="reporEstoque" visibility="public"/>
+            <UML:Operation xmi.id="op_ins_3" name="verificarDisponibilidade" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_divisao" name="DivisaoConta" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_div_1" name="idDivisao" visibility="private"/>
+            <UML:Attribute xmi.id="att_div_2" name="pagadorNome" visibility="private"/>
+            <UML:Attribute xmi.id="att_div_3" name="fracao" visibility="private"/>
+            <UML:Attribute xmi.id="att_div_4" name="valorParte" visibility="private"/>
+            <UML:Operation xmi.id="op_div_1" name="calcularParte" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_pagamento" name="Pagamento" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_pag_1" name="idPagamento" visibility="private"/>
+            <UML:Attribute xmi.id="att_pag_2" name="formaPagamento" visibility="private"/>
+            <UML:Attribute xmi.id="att_pag_3" name="valorPago" visibility="private"/>
+            <UML:Attribute xmi.id="att_pag_4" name="dataPagamento" visibility="private"/>
+            <UML:Attribute xmi.id="att_pag_5" name="quitado" visibility="private"/>
+            <UML:Operation xmi.id="op_pag_1" name="processarPagamento" visibility="public"/>
+            <UML:Operation xmi.id="op_pag_2" name="emitirRecibo" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <UML:Class xmi.id="cls_mensagem" name="Mensagem" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="att_msg_1" name="IdMSG" visibility="private"/>
+            <UML:Attribute xmi.id="att_msg_2" name="DescricaoMSG" visibility="private"/>
+            <UML:Operation xmi.id="op_msg_1" name="ObterMSG" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- Heranças -->
+        <UML:Generalization xmi.id="gen_prato" child="cls_prato" parent="cls_item_cardapio"/>
+        <UML:Generalization xmi.id="gen_bebida" child="cls_bebida" parent="cls_item_cardapio"/>
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

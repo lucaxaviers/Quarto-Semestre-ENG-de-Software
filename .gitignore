@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.geminiignore
+*.class
+*.mp4
+*.wav
+*.mov
+*.avi
+temp_render/
+__pycache__/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini

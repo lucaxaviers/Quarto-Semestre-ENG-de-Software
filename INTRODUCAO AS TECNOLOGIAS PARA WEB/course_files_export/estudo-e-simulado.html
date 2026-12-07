@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumo e simulado - Tecnologias Web</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; }
+  details, fieldset { border: 1px solid #8886; border-radius: 8px; margin: 0 0 16px; padding: 14px 16px; min-width: 0; }
+  summary, legend { font-weight: 700; }
+  summary { cursor: pointer; }
+  legend { padding: 0 6px; }
+  p.enunciado { margin: 0 0 10px; }
+  pre { background: #8882; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  code { background: #8882; padding: 1px 4px; border-radius: 4px; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #8886; padding: 6px 8px; text-align: left; vertical-align: top; }
+  label { display: flex; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+  label:hover { background: #8881; }
+  label.certa { border-color: #2e9d57; background: #2e9d5722; }
+  label.errada { border-color: #d64545; background: #d6454522; }
+  .explicacao { margin-top: 10px; padding: 10px; border-left: 4px solid #3b82f6; background: #3b82f61a; }
+  button { font: inherit; padding: 10px 20px; border-radius: 6px; border: 0; background: #2563eb; color: #fff; cursor: pointer; margin-right: 8px; }
+  #resultado { font-size: 1.2rem; font-weight: 700; margin: 16px 0; }
+</style>
+</head>
+<body>
+<h1>Introdução às Tecnologias Web</h1>
+<p>Leia o resumo, feche os blocos e depois faça o simulado sem consultar.</p>
+
+<h2>1. Resumo</h2>
+
+<details open>
+<summary>Aulas 08/09 - Frontend consumindo a API com fetch</summary>
+<ul>
+  <li><code>fetch</code> envia a requisição; <code>await</code> espera; <code>resposta.json()</code> converte o JSON. Quem atualiza a tela é o seu JavaScript.</li>
+  <li><code>await</code> só dentro de função <code>async</code> (regra vista em aula).</li>
+  <li>POST e PUT precisam de <code>method</code>, <code>"Content-Type": "application/json"</code> e <code>body: JSON.stringify(aluno)</code>.</li>
+  <li><code>resposta.ok</code> é <code>true</code> de 200 a 299. Um 404 não faz o fetch falhar sozinho: verifique e use <code>throw</code> com <code>try/catch</code>.</li>
+  <li><code>/alunos?situacao=Ativo</code> chega em <code>req.query</code>; <code>/alunos/:ra</code> em <code>req.params</code>; o corpo em <code>req.body</code>.</li>
+  <li>Origens diferentes (portas 5500 e 3000) exigem <code>app.use(cors())</code> no backend.</li>
+  <li>Divisão: <code>api.js</code> (chamadas HTTP), <code>alunos-lista.js</code> (listagem), <code>aluno-formulario.js</code> (cadastro e edição).</li>
+</ul>
+</details>
+
+<details open>
+<summary>Aula 10 - Backend com Oracle Database</summary>
+<ul>
+  <li>O array em memória some ao reiniciar; a tabela persiste. O navegador fala com a API, e a API fala com o banco pelo driver <code>oracledb</code>.</li>
+  <li><code>.env</code> guarda as credenciais e vai no <code>.gitignore</code>.</li>
+  <li>Constraints: <code>PRIMARY KEY</code> (sem repetir e sem nulo), <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code> (só quando a coluna é omitida).</li>
+  <li>Pool: <code>createPool</code> cria, <code>getConnection</code> pega, <code>conn.close()</code> no <code>finally</code> devolve, <code>closePool</code> encerra tudo.</li>
+  <li>Binds (<code>:ra</code>) recebem os valores. <code>autoCommit: true</code> vai no 3º argumento de <code>execute</code>.</li>
+  <li><code>OUT_FORMAT_OBJECT</code> retorna objetos; aliases com aspas duplas (<code>AS "ra"</code>) mantêm minúsculas.</li>
+</ul>
+<table>
+  <tr><th>Rota</th><th>Sucesso</th><th>JSON</th></tr>
+  <tr><td>GET /alunos</td><td>200</td><td>array ou []</td></tr>
+  <tr><td>GET /alunos/:ra</td><td>200</td><td>aluno ou null</td></tr>
+  <tr><td>POST /alunos</td><td>201</td><td>mensagem</td></tr>
+  <tr><td>PUT /alunos/:ra</td><td>200</td><td>aluno atualizado</td></tr>
+  <tr><td>DELETE /alunos/:ra</td><td>200</td><td>mensagem e aluno</td></tr>
+</table>
+<p>PUT e DELETE dão 404 se <code>rowsAffected === 0</code>. Erros capturados dão 500. O DELETE é lógico: faz <code>UPDATE</code> para <code>'Inativo'</code>.</p>
+</details>
+
+<details open>
+<summary>Aula 11 - Autenticação e sessões</summary>
+<ul>
+  <li><b>Autenticação:</b> quem é você? <b>Sessão:</b> como continuar identificado? <b>Autorização:</b> o que pode fazer?</li>
+  <li><b>401:</b> sem sessão válida ou login inválido. <b>403:</b> logado, mas sem permissão. <b>400:</b> e-mail ou senha mal informados.</li>
+  <li>Perfil Consulta só lê. Admin também cadastra, edita e inativa.</li>
+  <li>HTTP não lembra o usuário. O servidor envia <code>Set-Cookie</code>; o navegador devolve em <code>Cookie</code>.</li>
+  <li>Dados da sessão ficam no servidor; o cookie <code>portal.sid</code> leva o identificador assinado.</li>
+  <li>Cookie: <code>httpOnly</code> (JavaScript não lê), <code>sameSite</code> (restringe envio entre sites), <code>secure</code> (só HTTPS), <code>maxAge</code> (30 min).</li>
+  <li>bcrypt: hash não se descriptografa. <code>compare</code> usa o salt e o custo guardados. Mesma senha pode gerar hashes diferentes.</li>
+  <li>Login: <code>regenerate</code>, grava o usuário, <code>save</code>, responde. Logout: <code>destroy</code> e <code>clearCookie</code>.</li>
+  <li><code>exigirLogin</code> vem antes de <code>exigirAdmin</code>. <code>next()</code> libera a próxima função.</li>
+  <li>MemoryStore: reiniciou o backend, perdeu as sessões (o Oracle mantém os dados).</li>
+</ul>
+</details>
+
+<h2>2. Simulado - 8 questões</h2>
+<form id="prova"></form>
+<div id="resultado" role="status"></div>
+<button type="button" id="corrigir">Corrigir</button>
+<button type="button" id="refazer">Refazer</button>
+
+<script>
+// Em cada questão, a PRIMEIRA alternativa é a correta (a tela embaralha).
+const questoes = [
+{ t: "Fetch", q: "Um POST para /alunos chega à API sem os dados esperados em req.body. No código abaixo, o que está errado no frontend?",
+  code: 'await fetch(API_BASE_URL + "/alunos", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: aluno\n});',
+  a: ["Falta converter o objeto com JSON.stringify(aluno).",
+      "O método de cadastro deveria ser GET.",
+      "O header Content-Type não pode ser usado no POST.",
+      "Os dados deveriam ser lidos em req.query.",
+      "Falta chamar aluno.json() no body."],
+  e: "O body precisa ser texto JSON; o objeto JavaScript é convertido com JSON.stringify." },
+{ t: "Fetch", q: "Sobre o tratamento de respostas com fetch, assinale a alternativa correta.",
+  a: ["Em um status 404 é preciso verificar resposta.ok, pois o fetch não lança erro sozinho por causa do status.",
+      "resposta.ok é true para qualquer resposta recebida do servidor.",
+      "resposta.ok é true somente para o status 200, e false para 201.",
+      "O try/catch captura todo status 400 mesmo sem nenhum throw.",
+      "resposta.json() atualiza o HTML com a mensagem de erro."],
+  e: "ok cobre 200-299. Para tratar 400 ou 404 no catch, é preciso lançar o erro." },
+{ t: "Oracle", q: "Na rota abaixo, qual é a função do bloco finally?",
+  code: 'let conn;\ntry {\n  conn = await getConn();\n  const result = await conn.execute(sql, binds);\n  return res.status(200).json(result.rows ?? []);\n} catch (erro) {\n  return res.status(500).json({ mensagem: "Erro na consulta!" });\n} finally {\n  if (conn) await conn.close();\n}',
+  a: ["Devolver a conexão ao pool, tanto no sucesso quanto no erro.",
+      "Encerrar o pool de conexões a cada requisição.",
+      "Executar somente quando ocorre erro.",
+      "Confirmar a transação com COMMIT.",
+      "Não é executado, pois há return antes dele."],
+  e: "finally roda mesmo com return ou erro. Com pool, conn.close() devolve a conexão." },
+{ t: "Oracle", q: "Um aluno é cadastrado pela API com sucesso (versão da Aula 10). Qual é a resposta?",
+  a: ["Status 201 e um objeto contendo apenas a mensagem.",
+      "Status 201 e o objeto completo do aluno.",
+      "Status 200 e um array com todos os alunos.",
+      "Status 200 e null.",
+      "Status 204 sem conteúdo."],
+  e: "O POST não retorna o aluno nesta versão; para consultá-lo usa-se o GET por RA." },
+{ t: "Oracle", q: "PUT /alunos/999 é chamado por um Admin logado, mas não existe aluno com RA 999. O que a rota faz?",
+  a: ["result.rowsAffected é 0 e a API responde 404.",
+      "Insere um novo aluno com RA 999 e responde 201.",
+      "Responde 200 com null.",
+      "Responde 403, pois o recurso não existe.",
+      "Responde 200 com um array vazio."],
+  e: "UPDATE sem linha correspondente afeta 0 linhas. Já o GET por RA inexistente responde 200 com null." },
+{ t: "Autenticação", q: "Considere as situações: (I) GET /alunos sem sessão; (II) usuário de perfil Consulta tenta DELETE /alunos/1. Os status são, respectivamente:",
+  a: ["401 e 403", "403 e 401", "401 e 401", "404 e 403", "400 e 405"],
+  e: "401: não há sessão válida. 403: autenticado, mas sem permissão." },
+{ t: "Autenticação", q: "Sobre o armazenamento de senhas com bcrypt, assinale a alternativa correta.",
+  a: ["O salt fica incluído no valor armazenado, e bcrypt.compare verifica a senha sem descriptografar o hash.",
+      "O hash é descriptografado no login usando o SESSION_SECRET.",
+      "A mesma senha gera sempre o mesmo hash, mesmo com salts diferentes.",
+      "O custo 12 indica que a senha deve ter 12 caracteres.",
+      "Usar bcrypt torna qualquer senha fraca impossível de adivinhar."],
+  e: "Hash não se reverte. O salt e o custo estão na própria string, usados pelo compare." },
+{ t: "Autenticação", q: "Após o login, o usuário abre outra página e o nome continua aparecendo no cabeçalho. Por quê?",
+  a: ["O navegador envia o cookie da sessão em GET /sessao, e o servidor devolve os dados do usuário.",
+      "As variáveis JavaScript da página anterior são transferidas automaticamente.",
+      "A senha fica salva no cookie e o login é refeito a cada página.",
+      "O HTTP identifica o usuário automaticamente após o primeiro POST.",
+      "O Oracle grava o nome diretamente no HTML da nova página."],
+  e: "Cada página cria um novo contexto JavaScript; a identificação vem da sessão no servidor." }
+];
+
+const prova = document.getElementById("prova");
+const letras = "ABCDE";
+
+function el(tag, texto, classe) {
+  const e = document.createElement(tag);
+  if (texto) e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+}
+
+function embaralhar(lista) {
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  return lista;
+}
+
+function montar() {
+  prova.replaceChildren();
+  document.getElementById("resultado").textContent = "";
+  questoes.forEach((q, n) => {
+    const bloco = el("fieldset");
+    bloco.append(el("legend", `Questão ${n + 1} - ${q.t}`), el("p", q.q, "enunciado"));
+    if (q.code) bloco.append(el("pre", q.code));
+    embaralhar(q.a.map((texto, i) => ({ texto, certa: i === 0 }))).forEach((alt, i) => {
+      const rotulo = el("label");
+      const radio = el("input");
+      radio.type = "radio";
+      radio.name = "q" + n;
+      if (alt.certa) radio.dataset.certa = "1";
+      rotulo.append(radio, el("span", `${letras[i]}) ${alt.texto}`));
+      bloco.append(rotulo);
+    });
+    prova.append(bloco);
+  });
+}
+
+function corrigir() {
+  let acertos = 0;
+  prova.querySelectorAll("fieldset").forEach((bloco, n) => {
+    const q = questoes[n];
+    const certa = bloco.querySelector("[data-certa]");
+    const marcada = bloco.querySelector("input:checked");
+    if (marcada === certa) acertos++;
+    else if (marcada) marcada.parentElement.classList.add("errada");
+    certa.parentElement.classList.add("certa");
+    if (!bloco.querySelector(".explicacao")) {
+      const prefixo = !marcada ? "Em branco. " : marcada === certa ? "Acertou. " : "Errou. ";
+      bloco.append(el("div", prefixo + q.e, "explicacao"));
+    }
+    bloco.disabled = true;
+  });
+  const saida = document.getElementById("resultado");
+  saida.textContent = `Acertos: ${acertos}/${questoes.length}`;
+  saida.scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("corrigir").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach((d) => (d.open = false));
+  corrigir();
+});
+document.getElementById("refazer").addEventListener("click", () => {
+  montar();
+  document.querySelector("#prova").scrollIntoView();
+});
+montar();
+</script>
+</body>
+</html>

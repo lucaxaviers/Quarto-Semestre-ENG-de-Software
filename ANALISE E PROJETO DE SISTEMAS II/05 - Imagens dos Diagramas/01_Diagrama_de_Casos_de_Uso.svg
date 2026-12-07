@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="625" viewBox="0 0 1050 625" style="background:#FFFFFF;font-family:Arial,Helvetica,sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#333333" stroke-width="1.5"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 7 L 1 13 z" fill="#FFFFFF" stroke="#333333" stroke-width="1.4"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#333333" stroke="#333333" stroke-width="1"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#FFFFFF" stroke="#333333" stroke-width="1.3"/>
+    </marker>
+  </defs>
+<rect x="190" y="20" width="700" height="585" fill="#FAFAFA" stroke="#333" stroke-width="1.4"/><text x="540" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Sistema de Restaurante Inteligente (RestauranteFlow)</text>
+    <g transform="translate(80,115)">
+      <circle cx="0" cy="-22" r="8" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="-14" x2="0" y2="6" stroke="#333" stroke-width="1.4"/>
+      <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <text x="0" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">Cliente</text>
+    </g>
+    <g transform="translate(80,290)">
+      <circle cx="0" cy="-22" r="8" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="-14" x2="0" y2="6" stroke="#333" stroke-width="1.4"/>
+      <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <text x="0" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">Garçom</text>
+    </g>
+    <g transform="translate(80,465)">
+      <circle cx="0" cy="-22" r="8" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="-14" x2="0" y2="6" stroke="#333" stroke-width="1.4"/>
+      <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <text x="0" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">Cozinha / Chef</text>
+    </g>
+    <g transform="translate(975,360)">
+      <circle cx="0" cy="-22" r="8" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="-14" x2="0" y2="6" stroke="#333" stroke-width="1.4"/>
+      <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <text x="0" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">Gateway Pag.</text>
+    </g>
+    <g transform="translate(975,455)">
+      <circle cx="0" cy="-22" r="8" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="-14" x2="0" y2="6" stroke="#333" stroke-width="1.4"/>
+      <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <text x="0" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">SEFAZ (NF-e)</text>
+    </g>
+    <g transform="translate(975,550)">
+      <circle cx="0" cy="-22" r="8" fill="#FFFFCC" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="-14" x2="0" y2="6" stroke="#333" stroke-width="1.4"/>
+      <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="10" y2="22" stroke="#333" stroke-width="1.4"/>
+      <text x="0" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">Gerente</text>
+    </g>
+    <ellipse cx="375" cy="85" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="82" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Reservar Mesa e</tspan><tspan x="375" dy="15">Consultar Fila</tspan></text>
+    <ellipse cx="375" cy="155" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="152" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Consultar Cardápio</tspan><tspan x="375" dy="15">Inteligente</tspan></text>
+    <ellipse cx="725" cy="155" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="725" y="152" text-anchor="middle" font-size="11" fill="#111"><tspan x="725" dy="0">Verificar Restrições</tspan><tspan x="725" dy="15">e Alérgenos</tspan></text>
+    <ellipse cx="375" cy="230" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="227" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Realizar Pedido</tspan><tspan x="375" dy="15">na Mesa</tspan></text>
+    <ellipse cx="725" cy="230" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="725" y="227" text-anchor="middle" font-size="11" fill="#111"><tspan x="725" dy="0">Sincronizar Tempo</tspan><tspan x="725" dy="15">de Preparo</tspan></text>
+    <ellipse cx="375" cy="305" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="302" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Gerenciar Preparo</tspan><tspan x="375" dy="15">na Cozinha (KDS)</tspan></text>
+    <ellipse cx="725" cy="305" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="725" y="302" text-anchor="middle" font-size="11" fill="#111"><tspan x="725" dy="0">Sinalizar Falta</tspan><tspan x="725" dy="15">de Insumo</tspan></text>
+    <ellipse cx="375" cy="380" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="377" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Solicitar Cancelamento</tspan><tspan x="375" dy="15">ou Troca de Item</tspan></text>
+    <ellipse cx="375" cy="455" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="452" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Fechar e Dividir</tspan><tspan x="375" dy="15">Conta (Split Justo)</tspan></text>
+    <ellipse cx="725" cy="455" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="725" y="452" text-anchor="middle" font-size="11" fill="#111"><tspan x="725" dy="0">Efetuar Pagamento e</tspan><tspan x="725" dy="15">Emitir Nota Fiscal</tspan></text>
+    <ellipse cx="375" cy="535" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="375" y="532" text-anchor="middle" font-size="11" fill="#111"><tspan x="375" dy="0">Gerenciar Mesas</tspan><tspan x="375" dy="15">e Higienização</tspan></text>
+    <ellipse cx="725" cy="535" rx="115" ry="25" fill="#FFFFCC" stroke="#333" stroke-width="1.3"/>
+    <text x="725" y="532" text-anchor="middle" font-size="11" fill="#111"><tspan x="725" dy="0">Manter Cardápio,</tspan><tspan x="725" dy="15">Fichas e Estoque</tspan></text><line x1="98" y1="100" x2="260" y2="85" stroke="#333" stroke-width="1.2"/><line x1="98" y1="115" x2="260" y2="155" stroke="#333" stroke-width="1.2"/><line x1="98" y1="125" x2="260" y2="230" stroke="#333" stroke-width="1.2"/><line x1="98" y1="135" x2="260" y2="455" stroke="#333" stroke-width="1.2"/><line x1="98" y1="280" x2="260" y2="230" stroke="#333" stroke-width="1.2"/><line x1="98" y1="290" x2="260" y2="380" stroke="#333" stroke-width="1.2"/><line x1="98" y1="300" x2="260" y2="455" stroke="#333" stroke-width="1.2"/><line x1="98" y1="310" x2="260" y2="535" stroke="#333" stroke-width="1.2"/><line x1="98" y1="460" x2="260" y2="305" stroke="#333" stroke-width="1.2"/><line x1="98" y1="470" x2="260" y2="380" stroke="#333" stroke-width="1.2"/><line x1="955" y1="365" x2="840" y2="448" stroke="#333" stroke-width="1.2"/><line x1="955" y1="455" x2="840" y2="458" stroke="#333" stroke-width="1.2"/><line x1="955" y1="550" x2="840" y2="535" stroke="#333" stroke-width="1.2"/><line x1="610" y1="155" x2="490" y2="155" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/><rect x="514.0" y="139" width="72" height="14" fill="#FAFAFA"/><text x="550.0" y="150" text-anchor="middle" font-size="10.5" fill="#111">&lt;&lt;extend&gt;&gt;</text><line x1="490" y1="230" x2="610" y2="230" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/><rect x="514.0" y="214" width="72" height="14" fill="#FAFAFA"/><text x="550.0" y="225" text-anchor="middle" font-size="10.5" fill="#111">&lt;&lt;include&gt;&gt;</text><line x1="610" y1="305" x2="490" y2="305" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/><rect x="514.0" y="289" width="72" height="14" fill="#FAFAFA"/><text x="550.0" y="300" text-anchor="middle" font-size="10.5" fill="#111">&lt;&lt;extend&gt;&gt;</text><line x1="490" y1="455" x2="610" y2="455" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/><rect x="514.0" y="439" width="72" height="14" fill="#FAFAFA"/><text x="550.0" y="450" text-anchor="middle" font-size="10.5" fill="#111">&lt;&lt;include&gt;&gt;</text></svg>

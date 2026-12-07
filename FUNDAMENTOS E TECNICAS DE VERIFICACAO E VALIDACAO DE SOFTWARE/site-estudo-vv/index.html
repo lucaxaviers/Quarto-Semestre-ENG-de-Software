@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 01 — Fundamentos de V&amp;V e Teste de Software | Prof. Ivan Granja</title>
+  <style>
+    :root {
+      --bg-page: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0F4F8;
+      --bg-code: #F8FAFC;
+      --border: #EAECEF;
+      --border-strong: #D1D5DB;
+      --ink-black: #141416;
+      --ink-primary: #1D1D1F;
+      --ink-secondary: #6E6E73;
+      --action: #0066CC;
+      --action-hover: #0071E3;
+      --ok-bg: #ECFDF5;
+      --ok-border: #A7F3D0;
+      --ok-text: #065F46;
+      --err-bg: #FEF2F2;
+      --err-border: #FECACA;
+      --err-text: #991B1B;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.04);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-card: 22px;
+      --radius-inner: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    /* Barra de progresso no topo (GPU transform scaleX) */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(0, 0, 0, 0.06);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--action);
+      transform-origin: left center;
+      transform: scaleX(0.111);
+      transition: transform 180ms var(--ease);
+    }
+
+    /* Header acrílico fixo */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .badge-module {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--action);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #FAFAFC;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--action);
+      border-color: var(--action);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--action-hover);
+      border-color: var(--action-hover);
+    }
+
+    /* Seletor rápido de slides */
+    .slide-pills {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .slide-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .pill-btn.active {
+      background: var(--ink-black);
+      color: #FFFFFF;
+      border-color: var(--ink-black);
+    }
+
+    /* Palco principal */
+    .stage {
+      max-width: 1080px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .slide {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 36px 40px;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideEnter 180ms var(--ease) forwards;
+    }
+
+    @keyframes slideEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill, .btn, .pill-btn, .slide.active {
+        transition: none;
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Cabeçalho do slide */
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--action);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .slide-ref {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--ink-black);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    .slide-title {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .slide-lead {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      margin: 0 0 26px;
+      max-width: 78ch;
+    }
+
+    /* Blocos estruturados */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 18px 20px;
+      background: #FFFFFF;
+    }
+
+    .box-subtle {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 18px 20px;
+    }
+
+    .box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--action);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .term-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      background: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .term-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-bottom: 3px;
+    }
+
+    .term-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--action);
+      margin-bottom: 6px;
+    }
+
+    .term-desc {
+      font-size: 14px;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .kw-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-black);
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* Tabelas de comparação */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #FFFFFF;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-page);
+      color: var(--ink-black);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Container SVG */
+    .diagram-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      background: #FFFFFF;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .diagram-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Exemplo prático + Dica do Ivan */
+    .example-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      background: var(--bg-code);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .example-box pre {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #141416;
+      color: #F6F7F9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .tip-box {
+      border: 1px solid #D6E6F7;
+      border-radius: var(--radius-inner);
+      background: var(--bg-subtle);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .tip-box strong {
+      color: var(--ink-black);
+    }
+
+    /* Exercício interativo por slide */
+    .quiz-box {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-inner);
+      padding: 20px 22px;
+      background: #FFFFFF;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-question {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .option-btn:hover {
+      border-color: var(--action);
+      background: #FFFFFF;
+    }
+
+    .option-btn.selected {
+      border-color: var(--action);
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback.err {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* Simulado final */
+    .sim-q {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: #FFFFFF;
+    }
+
+    .sim-q-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-bottom: 10px;
+    }
+
+    .assoc-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .assoc-row:last-child {
+      border-bottom: none;
+    }
+
+    .assoc-select {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .score-banner {
+      display: none;
+      border: 1px solid #D6E6F7;
+      border-radius: var(--radius-inner);
+      background: var(--bg-subtle);
+      padding: 18px 20px;
+      margin-top: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg-subtle);
+      color: var(--ink-black);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* ===== Melhorias de UI/UX ===== */
+    html { scroll-behavior: smooth; }
+    body { font-size: 17px; }
+    .term-desc { font-size: 15px; line-height: 1.6; }
+    .term-title { font-size: 16px; }
+    .slide-lead { font-size: 17px; line-height: 1.6; }
+    .slide > .grid-2, .slide > .grid-3 { gap: 22px; }
+    .term-item, .box, .box-subtle { transition: border-color 180ms var(--ease); }
+    .term-item:hover { border-color: var(--border-strong); }
+
+    :focus-visible {
+      outline: 2px solid var(--action);
+      outline-offset: 2px;
+    }
+
+    .btn-ghost {
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      background: transparent;
+      border-color: transparent;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); border-color: transparent; color: var(--ink-primary); }
+
+    .quiz-progress {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--action);
+      background: var(--bg-subtle);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Índice interno do slide (navegação por seção) */
+    .slide-toc {
+      position: sticky;
+      top: 118px;
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 0 12px;
+      margin: 0 0 18px;
+      background: linear-gradient(#FFFFFF 78%, rgba(255,255,255,0));
+    }
+    .toc-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .toc-btn:hover { border-color: var(--action); color: var(--action); }
+    .toc-btn.active { background: var(--ink-black); border-color: var(--ink-black); color: #FFFFFF; }
+    .slide [data-toc] { scroll-margin-top: 170px; }
+
+    /* Cartão de exercício destacado e dica de prova com rótulo */
+    .quiz-box { background: var(--bg-page); }
+    .quiz-box .option-btn { background: #FFFFFF; }
+    .quiz-box.answered { background: #FFFFFF; }
+    .tip-box { border-color: #BBD5F0; }
+
+    .table-wrap table { min-width: 520px; }
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+
+    @media print {
+      .topbar, .progress-track, .footer-nav, .slide-toc, .btn { display: none !important; }
+      .slide { display: block !important; opacity: 1 !important; transform: none !important; box-shadow: none; page-break-after: always; }
+    }
+
+    @media (max-width: 820px) {
+      body { font-size: 16px; }
+      .slide-toc { top: 96px; }
+      .quiz-progress { display: none; }
+      .topbar-inner { padding: 8px 14px; }
+      .slide-pills { padding: 0 14px 8px; }
+      .stage { padding: 0 12px; margin-top: 14px; }
+      .footer-nav { flex-direction: column-reverse; align-items: stretch; }
+      .footer-nav .btn { width: 100%; }
+    }
+
+    @media (max-width: 820px) {
+      .slide {
+        padding: 24px 18px;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .assoc-row {
+        grid-template-columns: 1fr;
+      }
+      .topbar-title {
+        display: none;
+      }
+    }
+    /* ===== Correções mobile e robustez (v3) ===== */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .stage, .slide, .grid-2 > *, .grid-3 > *, .box, .box-subtle, .term-item, .example-box, .tip-box, .quiz-box, .sim-q { min-width: 0; }
+    .slide { overflow-wrap: anywhere; }
+    .example-box pre { white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+    .slide-toc { top: calc(var(--hdr, 118px) - 1px); }
+    .slide [data-toc] { scroll-margin-top: calc(var(--hdr, 118px) + 64px); }
+    .topbar-inner { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    .stage { padding-bottom: max(48px, env(safe-area-inset-bottom)); }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr) !important; }
+      .assoc-row { grid-template-columns: minmax(0, 1fr) !important; }
+      .topbar-inner { padding: 8px 12px; gap: 6px; }
+      .brand-group { width: 100%; justify-content: space-between; }
+      .badge-module { font-size: 11px; }
+      .topbar-title { display: none; }
+      .nav-controls { width: 100%; justify-content: space-between; gap: 6px; }
+      .nav-controls .btn { flex: 1; padding: 0 10px; font-size: 13px; }
+      .nav-controls .btn-ghost { flex: 0 0 auto; }
+      .slide-counter { padding: 0 4px; font-size: 12px; }
+      .slide-pills { display: none; }
+      .slide { padding: 20px 14px; border-radius: 18px; }
+      .slide-title { font-size: 24px; }
+      .slide-meta { gap: 6px; }
+      .slide-toc { padding: 6px 0 10px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .slide-toc::-webkit-scrollbar { display: none; }
+      .toc-btn { flex: 0 0 auto; min-height: 40px; }
+      .diagram-card { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px; }
+      .diagram-card svg { min-width: 640px; }
+      .diagram-caption { position: sticky; left: 0; }
+      .box, .box-subtle, .example-box, .tip-box, .quiz-box, .sim-q { padding: 14px; }
+      .option-btn { min-height: 48px; padding: 12px; line-height: 1.4; }
+      .assoc-select { width: 100%; min-height: 48px; font-size: 16px; }
+      th, td { padding: 10px; font-size: 13px; }
+      .table-wrap table { min-width: 460px; }
+    }
+    .btn { text-decoration: none; }
+    .module-switcher { display: inline-flex; align-items: center; gap: 4px; background: var(--bg-page); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .mod-link { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink-secondary); text-decoration: none; white-space: nowrap; transition: background-color 180ms var(--ease), color 180ms var(--ease); }
+    .mod-link:hover { color: var(--ink-black); }
+    .mod-link.active { background: var(--bg-card); color: var(--action); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    @media (max-width: 820px) {
+      .brand-group { justify-content: center; }
+      .module-switcher { width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+      .module-switcher::-webkit-scrollbar { display: none; }
+      .mod-link { flex: 0 0 auto; text-align: center; }
+    }
+
+/* Tabelas dentro de caixas: rolagem interna, sem vazar para o vizinho */
+.box, .box-subtle { overflow-x: auto; }
+.box table, .box-subtle table { min-width: 0; width: 100%; font-size: 13px; }
+.box th, .box-subtle th { white-space: nowrap; padding: 10px 8px; font-size: 11px; }
+.box td, .box-subtle td { padding: 10px 8px; }
+.grid-2 > .box:has(table), .grid-2 > .box-subtle:has(table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <nav class="module-switcher" aria-label="Módulos do curso">
+          <a class="mod-link active" href="index.html">Aula 1</a>
+          <a class="mod-link" href="aula-02.html">Aula 2</a>
+          <a class="mod-link" href="aula-03.html">Aula 3</a>
+          <a class="mod-link" href="aula-04.html">Aula 4</a>
+          <a class="mod-link" href="simulado-rec.html">Simulado REC</a>
+        </nav>
+        <span class="topbar-title">Fundamentos de V&amp;V e Teste de Software (Prof. Ivan Granja)</span>
+      </div>
+      <div class="nav-controls">
+        <span class="quiz-progress" id="quizProgress" title="Exercícios respondidos nos slides 1 a 8">Exercícios 0/8</span>
+        <button class="btn btn-ghost" id="btnResetAll" type="button" title="Apagar respostas salvas">Zerar</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 9</span>
+        <button class="btn" id="btnPrev" type="button" aria-label="Slide anterior">Anterior</button>
+        <button class="btn btn-primary" id="btnNext" type="button" aria-label="Próximo slide">Próximo</button>
+      </div>
+    </div>
+    <nav class="slide-pills" id="slidePills" aria-label="Índice dos slides">
+      <button class="pill-btn active" data-slide="0" type="button">1. Mapa &amp; Siglas</button>
+      <button class="pill-btn" data-slide="1" type="button">2. SQM · SQA · SQC</button>
+      <button class="pill-btn" data-slide="2" type="button">3. Estática × V&amp;V</button>
+      <button class="pill-btn" data-slide="3" type="button">4. Erro × Defeito × Falha</button>
+      <button class="pill-btn" data-slide="4" type="button">5. Custo &amp; POR ISSO</button>
+      <button class="pill-btn" data-slide="5" type="button">6. Oráculo &amp; Caso</button>
+      <button class="pill-btn" data-slide="6" type="button">7. 3 Eixos &amp; Regressão</button>
+      <button class="pill-btn" data-slide="7" type="button">8. Pirâmide</button>
+      <button class="pill-btn" data-slide="8" type="button">9. Simulado (5 Questões)</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-index="0">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 1 · Visão Geral &amp; Estratégia</span>
+        <span class="slide-ref">Base: Provas P1/P2 + conteúdo da disciplina</span>
+      </div>
+      <h1 class="slide-title">Domine os fundamentos de V&amp;V no padrão exato da prova.</h1>
+      <p class="slide-lead">
+        Cada slide abaixo traz os conceitos em <strong>Português e Inglês</strong> (com sigla e por extenso), palavras-chave de diferenciação, diagrama visual, exemplo real de engenharia de software e um exercício imediato para fixação.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Os 4 formatos de questão da banca</span>
+          <div class="term-item">
+            <div class="term-title">1. Preenchimento de Lacunas</div>
+            <p class="term-desc">Cobra a correspondência exata entre eixos (Quando / Como / O quê) e elementos (Oráculo / Saída Esperada).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">2. Asserções I, II e III</div>
+            <p class="term-desc">Troca apenas uma palavra-chave (ex.: <em>ponta</em> por <em>base</em> na pirâmide; <em>progressão</em> por <em>regressão</em>).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">3. Asserção I POR ISSO Asserção II</div>
+            <p class="term-desc">Exige testar cada frase isoladamente (V/F) e depois validar se a II é a <strong>causa</strong> real da I.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">4. Associação com Desconto por Erro</div>
+            <p class="term-desc"><strong>+1,0</strong> por acerto e <strong>-1,0</strong> por erro. Há mais definições do que conceitos: deixe as extras em branco.</p>
+          </div>
+        </div>
+
+        <div class="box-subtle">
+          <span class="box-label">Glossário de Siglas Essenciais (PT / EN)</span>
+          <table>
+            <thead>
+              <tr><th>Sigla</th><th>Inglês (Original)</th><th>Português</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>SQM</code></td><td>Software Quality Management</td><td>Gestão da Qualidade de Software</td></tr>
+              <tr><td><code>SQA</code></td><td>Software Quality Assurance</td><td>Garantia da Qualidade de Software</td></tr>
+              <tr><td><code>SQC</code></td><td>Software Quality Control</td><td>Controle da Qualidade de Software</td></tr>
+              <tr><td><code>V&amp;V</code></td><td>Verification and Validation</td><td>Verificação e Validação</td></tr>
+              <tr><td><code>SDLC</code></td><td>Software Development Life Cycle</td><td>Ciclo de Vida de Desenvolvimento</td></tr>
+              <tr><td><code>TC</code></td><td>Test Case</td><td>Caso de Teste</td></tr>
+              <tr><td><code>UT</code></td><td>Unit Testing</td><td>Teste Unitário (de Unidade)</td></tr>
+              <tr><td><code>IT</code></td><td>Integration Testing</td><td>Teste de Integração</td></tr>
+              <tr><td><code>E2E</code></td><td>End-to-End Testing</td><td>Teste de Ponta a Ponta</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz="q1">
+        <div class="quiz-header">
+          <span class="slide-tag">Exercício · Slide 1</span>
+        </div>
+        <p class="quiz-question">Considerando o glossário de siglas da Engenharia de Software, qual opção associa corretamente a sigla ao seu significado e escopo?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) SQA (Software Quality Assurance) — exame direto de um executável para localizar a causa raiz no código.</button>
+          <button class="option-btn" data-correct="true" type="button">b) SQM (Software Quality Management) — framework guarda-chuva que coordena SQA, SQC, Testes, normas e CI/CD.</button>
+          <button class="option-btn" data-correct="false" type="button">c) V&amp;V (Verification and Validation) — sinônimo exclusivo de teste unitário automatizado (UT).</button>
+        </div>
+        <div class="feedback" data-ok="Correto. SQM (Gestão da Qualidade de Software) é o framework guarda-chuva que engloba SQA, SQC, Testes e processos." data-err="Incorreto. SQM é o guarda-chuva geral; SQA foca no processo (não no código-fonte); V&V abrange verificação e validação ao longo de todo o ciclo."></div>
+      </div>
+
+      <div class="footer-nav">
+        <span class="slide-ref">Use as setas do teclado (← / →) para navegar.</span>
+        <button class="btn btn-primary" onclick="goToSlide(1)" type="button">Ir para Slide 2: SQM, SQA e SQC</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-index="1">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 2 · Qualidade no Processo vs. Produto</span>
+        <span class="slide-ref">Cai em P1 Modelo C e D (Q10)</span>
+      </div>
+      <h2 class="slide-title">SQM, SQA, SQC e Depuração não são sinônimos.</h2>
+      <p class="slide-lead">
+        A banca mistura as definições de garantia de processo, controle de artefato e correção de código-fonte. Separe pelo <strong>alvo de cada atividade</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <div class="term-item">
+            <div class="term-title">Gestão da Qualidade de Software — SQM</div>
+            <div class="term-en">Software Quality Management (SQM)</div>
+            <p class="term-desc">Framework "guarda-chuva" que coordena normas, padrões, <code>SQA</code>, <code>SQC</code>, Teste, Gerência de Configuração (<code>GCVS</code>) e <code>CI/CD</code>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Garantia da Qualidade de Software — SQA</div>
+            <div class="term-en">Software Quality Assurance (SQA) · SWEBOK</div>
+            <p class="term-desc">Foca no <strong>processo</strong> (ferramentas + métodos + técnicas + pessoas). Prover <strong>confiança</strong> de que o processo está estabelecido e é continuamente melhorado.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Controle da Qualidade de Software — SQC</div>
+            <div class="term-en">Software Quality Control (SQC) · SWEBOK</div>
+            <p class="term-desc">Examina <strong>artefatos específicos</strong> (documentos estáticos ou executáveis dinâmicos) para verificar conformidade com especificações: testes, revisões e inspeções.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Depuração — Debugging</div>
+            <div class="term-en">Software Debugging (sem sigla)</div>
+            <p class="term-desc">Localizar, analisar a <strong>causa raiz</strong> e <strong>corrigir</strong> comportamentos inesperados diretamente no código-fonte.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="diagram-card">
+            <svg viewBox="0 0 460 320" role="img" aria-label="Diagrama comparativo SQM, SQA, SQC e Debugging">
+              <rect x="10" y="10" width="440" height="300" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+              <!-- SQM Guarda-chuva -->
+              <rect x="30" y="24" width="400" height="54" rx="12" fill="#141416"/>
+              <text x="230" y="47" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">SQM — Software Quality Management (Guarda-chuva)</text>
+              <text x="230" y="65" text-anchor="middle" fill="#D1D5DB" font-size="11">Normas · Padrões · SQA · SQC · Testes · CI/CD</text>
+
+              <!-- SQA -->
+              <rect x="30" y="96" width="190" height="106" rx="12" fill="#FFFFFF" stroke="#0066CC" stroke-width="1.5"/>
+              <rect x="42" y="108" width="48" height="20" rx="6" fill="#F0F4F8"/>
+              <text x="66" y="122" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="700">SQA</text>
+              <text x="42" y="146" fill="#1D1D1F" font-size="12" font-weight="700">Alvo: PROCESSO</text>
+              <text x="42" y="164" fill="#6E6E73" font-size="11">• Prover confiança</text>
+              <text x="42" y="180" fill="#6E6E73" font-size="11">• Melhoria contínua</text>
+
+              <!-- SQC -->
+              <rect x="240" y="96" width="190" height="106" rx="12" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.5"/>
+              <rect x="252" y="108" width="48" height="20" rx="6" fill="#F0F4F8"/>
+              <text x="276" y="122" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">SQC</text>
+              <text x="252" y="146" fill="#1D1D1F" font-size="12" font-weight="700">Alvo: ARTEFATOS</text>
+              <text x="252" y="164" fill="#6E6E73" font-size="11">• Testes, revisões, inspeções</text>
+              <text x="252" y="180" fill="#6E6E73" font-size="11">• Conformidade com spec</text>
+
+              <!-- Depuração -->
+              <rect x="30" y="218" width="400" height="74" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+              <text x="46" y="242" fill="#141416" font-size="12" font-weight="700">Depuração (Debugging) ≠ Teste</text>
+              <text x="46" y="261" fill="#6E6E73" font-size="11">Teste/SQC expõe a falha → Depuração localiza a causa raiz no código e corrige.</text>
+              <text x="46" y="278" fill="#0066CC" font-size="11" font-weight="600">Palavras-chave: "causa raiz" + "código-fonte" + "remediação"</text>
+            </svg>
+            <div class="diagram-caption">Separação conceitual cobrada nas questões de associação (P1 Q10).</div>
+          </div>
+
+          <div class="example-box">
+            <span class="box-label">Dia a dia em Engenharia de Software</span>
+            <p class="term-desc">
+              Definir que todo <em>Pull Request</em> exige <em>Code Review</em> e cobertura mínima de 80% na pipeline é <strong>SQA</strong> (regra do processo). Rodar a suíte de testes e revisar o diagrama de arquitetura daquela entrega é <strong>SQC</strong> (checar o artefato). Abrir o <em>stack trace</em> no IDE para descobrir um <code>NullPointerException</code> e corrigi-lo é <strong>Depuração</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Na questão 10 (associação), olhe o verbo principal: <em>"prover confiança que um <strong>processo</strong> esteja estabelecido"</em> = <strong>SQA</strong>; <em>"verificações de um <strong>produto</strong> em relação às especificações (testes, revisões, inspeções)"</em> = <strong>SQC</strong>; <em>"localizar <strong>causa raiz</strong> e corrigir no código-fonte"</em> = <strong>Depuração</strong>.
+      </div>
+
+      <div class="quiz-box" data-quiz="q2">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 2</span></div>
+        <p class="quiz-question">Qual afirmação descreve corretamente o Controle de Qualidade de Software (SQC — Software Quality Control)?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Define políticas organizacionais para garantir que o processo seja melhorado continuamente.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Examina artefatos específicos do projeto (estáticos ou dinâmicos) por meio de testes, revisões e inspeções para checar conformidade com especificações.</button>
+          <button class="option-btn" data-correct="false" type="button">c) Analisa o código-fonte após uma exceção para localizar a causa raiz e aplicar o patch de correção.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. SQC olha para os artefatos (documentos e executáveis). A alternativa (a) descreve SQA e a (c) descreve Depuração (Debugging)." data-err="Incorreto. SQC examina artefatos do projeto (documentos e executáveis) para checar conformidade, usando revisões, inspeções e testes."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(0)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(2)" type="button">Ir para Slide 3: Estática × Dinâmica e V&amp;V</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-index="2">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 3 · Estática × Dinâmica e V&amp;V</span>
+        <span class="slide-ref">Modelo em V &amp; IEEE Std 729</span>
+      </div>
+      <h2 class="slide-title">Análise Estática detecta defeitos; Dinâmica expõe falhas.</h2>
+      <p class="slide-lead">
+        Verificação e Validação não são sinônimos. Entenda o que acontece em cada braço do <strong>Modelo em V</strong> e as 3 propriedades desejáveis da Verificação.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 250" role="img" aria-label="Modelo em V relacionando atividades estáticas e dinâmicas">
+          <rect x="10" y="10" width="800" height="230" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <!-- Linhas do V -->
+          <line x1="170" y1="45" x2="410" y2="205" stroke="#141416" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="410" y1="205" x2="650" y2="45" stroke="#0066CC" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Braço Esquerdo -->
+          <rect x="28" y="32" width="210" height="44" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="133" y="50" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Requisitos (Funcionais / NFs)</text>
+          <text x="133" y="66" text-anchor="middle" fill="#6E6E73" font-size="11">Modelos Lógicos · Preparação</text>
+
+          <rect x="78" y="95" width="205" height="44" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="180" y="113" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Projeto &amp; Arquitetura</text>
+          <text x="180" y="129" text-anchor="middle" fill="#6E6E73" font-size="11">Modelos Físicos · Planos de Teste</text>
+
+          <rect x="295" y="182" width="230" height="42" rx="10" fill="#141416"/>
+          <text x="410" y="201" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Implementação (Código) → Teste de Unidade</text>
+          <text x="410" y="216" text-anchor="middle" fill="#D1D5DB" font-size="10">Base do V: início da execução dinâmica</text>
+
+          <!-- Braço Direito -->
+          <rect x="537" y="95" width="205" height="44" rx="10" fill="#FFFFFF" stroke="#0066CC"/>
+          <text x="639" y="113" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">Teste de Integração (IT)</text>
+          <text x="639" y="129" text-anchor="middle" fill="#6E6E73" font-size="11">Comunicação entre módulos</text>
+
+          <rect x="572" y="32" width="220" height="44" rx="10" fill="#FFFFFF" stroke="#0066CC"/>
+          <text x="682" y="50" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">Aceitação &amp; Sistema (E2E)</text>
+          <text x="682" y="66" text-anchor="middle" fill="#6E6E73" font-size="11">Homologação funcional + produto</text>
+
+          <!-- Setas tracejadas de rastreabilidade -->
+          <line x1="242" y1="54" x2="568" y2="54" stroke="#6E6E73" stroke-dasharray="4 4"/>
+          <text x="410" y="48" text-anchor="middle" fill="#6E6E73" font-size="11" font-weight="600">Planos de Teste de Aceitação / Sistema</text>
+          <line x1="286" y1="117" x2="533" y2="117" stroke="#6E6E73" stroke-dasharray="4 4"/>
+          <text x="410" y="111" text-anchor="middle" fill="#6E6E73" font-size="11" font-weight="600">Planos de Teste de Integração</text>
+        </svg>
+        <div class="diagram-caption">Braço esquerdo: análise estática + preparação de planos. Braço direito: execução dinâmica usando os planos.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr><th>Critério</th><th>Análise Estática (Static Analysis)</th><th>Análise Dinâmica (Dynamic Analysis)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Execução</strong></td><td><strong>Não</strong> executa o software.</td><td><strong>Exige execução</strong> (release/executável).</td></tr>
+              <tr><td><strong>Exemplos</strong></td><td>Inspeções, Revisões, <em>Walkthroughs</em>, <em>Peer-reviews</em>.</td><td>Testes (UT, IT, E2E) e Simulação.</td></tr>
+              <tr><td><strong>Quando</strong></td><td>Durante <strong>todo</strong> o processo.</td><td>Nos ciclos de teste após codificação.</td></tr>
+              <tr><td><strong>Objetivo</strong></td><td>Detectar <strong>defeitos</strong> (nos artefatos).</td><td>Expor <strong>falhas</strong> (em execução).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Verificação vs. Validação (V&amp;V)</span>
+          <div class="term-item">
+            <div class="term-title">Verificação (Verification)</div>
+            <p class="term-desc"><em>"Estamos construindo o software da <strong>maneira correta</strong>?"</em><br/>Confere se o artefato satisfaz as especificações da fase: <strong>Correção</strong>, <strong>Completitude (Completeza)</strong> e <strong>Consistência</strong>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Validação (Validation)</div>
+            <p class="term-desc"><em>"Estamos construindo o <strong>software correto</strong> (desejado pelo usuário)?"</em><br/>Conformidade com as necessidades do cliente/usuário (ex.: homologação).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box" style="margin-top:18px;">
+        <span class="box-label">Dia a dia em Engenharia de Software</span>
+        <p class="term-desc">
+          Rodar <code>ESLint</code> + revisar um <em>RFC</em> de API antes de codar é <strong>Análise Estática</strong> (acha defeitos antes de existir binário). Subir a aplicação em <em>staging</em> e rodar o cliente na homologação para checar se o fluxo de PIX atende ao negócio é <strong>Validação</strong> (dinâmica).
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Em P1 Modelo C e D (Q4), o professor dá um cenário de documento omisso ou modelo com erro e pergunta quais das <strong>3 propriedades da Verificação</strong> falharam: <strong>Completude</strong> (faltou informação/omissão), <strong>Correção</strong> (informação errada/equivocada) ou <strong>Consistência</strong> (artefatos derivados divergem entre si).
+      </div>
+
+      <div class="quiz-box" data-quiz="q3">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 3</span></div>
+        <p class="quiz-question">Sobre Análise Estática, Análise Dinâmica e V&amp;V, assinale a alternativa correta:</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Análise estática exige a compilação e execução parcial da aplicação em ambiente de produção.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Verificação busca assegurar correção, completitude e consistência em relação às especificações ("construir da maneira correta").</button>
+          <button class="option-btn" data-correct="false" type="button">c) Validação tem como único foco detectar defeitos em diagramas e requisitos antes da codificação.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Verificação responde 'da maneira correta' (correção, completitude, consistência). Validação responde 'software correto para o usuário'." data-err="Incorreto. Análise estática não executa código; validação foca na conformidade com os requisitos desejados pelo usuário."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(1)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(3)" type="button">Ir para Slide 4: Cadeia Erro → Defeito → Falha</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-index="3">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 4 · Taxonomia IEEE Std 729</span>
+        <span class="slide-ref">Cai em P2 Q5</span>
+      </div>
+      <h2 class="slide-title">Engano gera Defeito, que gera Erro, que manifesta Falha.</h2>
+      <p class="slide-lead">
+        No vocabulário informal tudo vira "bug". Na prova do Prof. Ivan, cada palavra dessa cadeia causal tem definição fechada pela <strong>IEEE Std 729</strong>.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 140" role="img" aria-label="Cadeia causal: Erro Humano -> Defeito -> Erro Computacional -> Falha">
+          <rect x="10" y="10" width="800" height="120" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <!-- Caixas -->
+          <rect x="26" y="30" width="168" height="80" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="110" y="54" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">1. Engano / Erro Humano</text>
+          <text x="110" y="71" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="600">Mistake / Human Error</text>
+          <text x="110" y="92" text-anchor="middle" fill="#6E6E73" font-size="10">Ação humana equivocada</text>
+
+          <path d="M198 70 L220 70" stroke="#0066CC" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="224" y="30" width="168" height="80" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="308" y="54" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">2. Defeito (Bug)</text>
+          <text x="308" y="71" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="600">Fault</text>
+          <text x="308" y="92" text-anchor="middle" fill="#6E6E73" font-size="10">Imperfeição no artefato</text>
+
+          <path d="M396 70 L418 70" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="422" y="30" width="176" height="80" rx="12" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="510" y="54" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">3. Erro Computacional</text>
+          <text x="510" y="71" text-anchor="middle" fill="#0066CC" font-size="11" font-weight="600">Computational Error</text>
+          <text x="510" y="92" text-anchor="middle" fill="#6E6E73" font-size="10">|Obtido - Esperado|</text>
+
+          <path d="M602 70 L624 70" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="628" y="30" width="166" height="80" rx="12" fill="#141416"/>
+          <text x="711" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4. Falha</text>
+          <text x="711" y="71" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="600">Failure</text>
+          <text x="711" y="92" text-anchor="middle" fill="#D1D5DB" font-size="10">Perceptível ao usuário</text>
+        </svg>
+        <div class="diagram-caption">Cadeia exata: Engano → Defeito → Erro Computacional → Falha.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Palavras-chave que diferenciam cada termo</span>
+          <div class="term-item">
+            <div class="term-title">Erro Humano ou Engano · Human Error (Mistake)</div>
+            <p class="term-desc"><span class="kw-pill">atividade humana</span> <span class="kw-pill">equivocada</span><br/>Ação do desenvolvedor/analista (distração, desconhecimento da regra).</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Defeito · Fault (Bug)</div>
+            <p class="term-desc"><span class="kw-pill">artefato</span> <span class="kw-pill">imperfeição</span> <span class="kw-pill">código compilado</span><br/>É a materialização do engano no código, diagrama ou requisito. Relação com falha: <code>1:1</code>, <code>1:N</code> ou <code>N:1</code>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Erro Computacional · Computational Error</div>
+            <p class="term-desc"><span class="kw-pill">diferença</span> <span class="kw-pill">valor obtido vs. esperado</span><br/>Estado interno incorreto em memória/variável durante a execução.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Falha · Failure</div>
+            <p class="term-desc"><span class="kw-pill">execução</span> <span class="kw-pill">perceptível pelo usuário</span> <span class="kw-pill">fora dos limites</span><br/>Manifestação externa visível na saída do sistema.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-box">
+            <span class="box-label">Exemplo prático em código (Checkout E-commerce)</span>
+            <p class="term-desc">A regra de negócio pede <strong>10% de desconto</strong> sobre <code>R$ 90,00</code> (esperado: <code>81,00</code>):</p>
+<pre>// 1. ENGANO: dev achou que desconto era absoluto, não %
+// 2. DEFEITO (fault): linha incorreta no artefato
+function calcularTotal(preco, taxaDesconto) {
+  return preco - taxaDesconto; // deveria ser preco * (1 - taxaDesconto)
+}
+// 3. ERRO COMPUTACIONAL: obtido = 89.90 vs esperado = 81.00 (dif = +8.90)
+// 4. FALHA (failure): cliente vê "Total: R$ 89,90" na tela de pagamento</pre>
+          </div>
+
+          <div class="box-subtle">
+            <span class="box-label">Mascaramento de Defeitos (Fault Masking)</span>
+            <p class="term-desc">
+              Um defeito pode ficar dormente sem gerar falha se nunca receber a entrada que o ativa, ou por <strong>mascaramento</strong>: um defeito anterior desvia o fluxo ou oculta outro defeito logo abaixo dele.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Na P2 Q5, ele coloca "Erro Computacional" e "Teste de Software" à esquerda e joga <em>Engano</em> e <em>Falha</em> como distratores à direita. Memorize: <strong>Diferença entre obtido e esperado</strong> = Erro Computacional; <strong>Perceptível pelo usuário</strong> = Falha; <strong>Atividade humana equivocada</strong> = Engano.
+      </div>
+
+      <div class="quiz-box" data-quiz="q4">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 4</span></div>
+        <p class="quiz-question">Em um sistema bancário, um dev digitou <code>&gt;</code> em vez de <code>&gt;=</code> na verificação de saldo. Ao tentar sacar exatamente todo o saldo, o usuário recebeu a mensagem "Saldo insuficiente". Qual foi a Falha (Failure)?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) A confusão mental do desenvolvedor ao escolher o operador.</button>
+          <button class="option-btn" data-correct="false" type="button">b) O símbolo <code>&gt;</code> escrito no arquivo <code>ContaService.ts</code>.</button>
+          <button class="option-btn" data-correct="true" type="button">c) A exibição da mensagem "Saldo insuficiente" ao usuário ao tentar sacar o valor exato do saldo.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. (a) é o Engano (Mistake), (b) é o Defeito (Fault) no artefato, e (c) é a Falha (Failure) perceptível pelo usuário em execução." data-err="Incorreto. Falha (Failure) é sempre o resultado externo fora dos limites aceitáveis, perceptível pelo usuário durante a execução."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(2)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(4)" type="button">Ir para Slide 5: Custo &amp; Lógica do POR ISSO</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-index="4">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 5 · Curva de Boehm &amp; POR ISSO</span>
+        <span class="slide-ref">Cai em P1 Modelos A e B</span>
+      </div>
+      <h2 class="slide-title">O custo cresce exponencialmente e explode em Produção.</h2>
+      <p class="slide-lead">
+        Entenda a Curva de Boehm e domine a pegadinha clássica das questões <strong>Asserção I POR ISSO Asserção II</strong> que reprovam por leitura apressada.
+      </p>
+
+      <div class="grid-2">
+        <div class="diagram-card" style="margin-bottom:0;">
+          <svg viewBox="0 0 460 270" role="img" aria-label="Curva de Boehm - Custo relativo de correção por etapa">
+            <rect x="10" y="10" width="440" height="250" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+            <!-- Eixos -->
+            <line x1="56" y1="210" x2="424" y2="210" stroke="#6E6E73" stroke-width="1.5"/>
+            <line x1="56" y1="36" x2="56" y2="210" stroke="#6E6E73" stroke-width="1.5"/>
+            <text x="20" y="125" text-anchor="middle" fill="#6E6E73" font-size="11" transform="rotate(-90 20 125)">Custo Relativo (Boehm)</text>
+
+            <!-- Curva exponencial -->
+            <path d="M72 204 Q 190 198, 275 162 T 402 48" fill="none" stroke="#0066CC" stroke-width="3"/>
+
+            <!-- Pontos -->
+            <circle cx="72" cy="204" r="4.5" fill="#141416"/>
+            <circle cx="136" cy="197" r="4.5" fill="#141416"/>
+            <circle cx="202" cy="186" r="4.5" fill="#141416"/>
+            <circle cx="268" cy="164" r="4.5" fill="#141416"/>
+            <circle cx="334" cy="120" r="4.5" fill="#141416"/>
+            <circle cx="402" cy="48" r="6" fill="#0066CC"/>
+
+            <!-- Rótulos eixo X -->
+            <text x="72" y="228" text-anchor="middle" fill="#1D1D1F" font-size="10">Requisitos</text>
+            <text x="136" y="228" text-anchor="middle" fill="#1D1D1F" font-size="10">Projeto</text>
+            <text x="202" y="228" text-anchor="middle" fill="#1D1D1F" font-size="10">Código</text>
+            <text x="268" y="228" text-anchor="middle" fill="#1D1D1F" font-size="10">Test. Dev</text>
+            <text x="334" y="228" text-anchor="middle" fill="#1D1D1F" font-size="10">Aceitação</text>
+            <text x="402" y="228" text-anchor="middle" fill="#0066CC" font-size="10" font-weight="700">Produção</text>
+
+            <!-- Callout -->
+            <rect x="266" y="34" width="124" height="34" rx="8" fill="#141416"/>
+            <text x="328" y="49" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Pico máximo (100x+)</text>
+            <text x="328" y="62" text-anchor="middle" fill="#93C5FD" font-size="9">Operation / Produção</text>
+          </svg>
+          <div class="diagram-caption">Fonte: B. Boehm, <em>Software Engineering Economics</em>.</div>
+        </div>
+
+        <div>
+          <div class="term-item">
+            <div class="term-title">Custo da Não Qualidade — CoPQ</div>
+            <div class="term-en">Cost of Poor Quality (CoPQ) · SDLC (Software Development Life Cycle)</div>
+            <p class="term-desc">Quanto mais tarde um defeito é descoberto no ciclo de vida (<code>SDLC</code>), maior o retrabalho. O pico absoluto ocorre em <strong>Produção / Operação (Operation)</strong> — nunca em pré-produção.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Pré-Produção vs. Produção</div>
+            <div class="term-en">Pre-Production (Staging) vs. Production (Operation)</div>
+            <p class="term-desc">Em <em>Staging</em>, você corrige antes de impactar clientes. Em <strong>Produção</strong> há perda de receita, <em>rollback</em>, suporte, multa e dano de imagem.</p>
+          </div>
+          <div class="example-box" style="margin-bottom:0;">
+            <span class="box-label">Exemplo real (Regra de frete)</span>
+            <p class="term-desc">
+              Achar uma regra errada na revisão de requisitos custa 15 min de edição de texto. Achar o mesmo bug em <strong>Produção</strong> exige <em>hotfix</em> emergencial, <em>rollback</em>, estorno de pedidos e recálculo em banco de dados.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Método infalível para questões "Asserção I POR ISSO Asserção II":</strong>
+        <br/>1. Avalie a <strong>I sozinha</strong> (V ou F) e a <strong>II sozinha</strong> (V ou F). Na P1 Modelo A, a II dizia <em>"sendo mais alta na pré-produção"</em> → falsa na hora!
+        <br/>2. Se ambas forem V, inverta mentalmente: leia <em>"[Asserção I] <strong>porque</strong> [Asserção II]"</em>. Se fizer sentido, é <strong>(a)</strong>; se quem justifica for a I (ou forem independentes), é <strong>(b)</strong>.
+      </div>
+
+      <div class="quiz-box" data-quiz="q5">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 5</span></div>
+        <p class="quiz-question">Asserção I: "Quanto mais cedo um defeito for detectado no SDLC, menor será o custo de correção." POR ISSO Asserção II: "O custo máximo de correção de um bug ocorre na fase de homologação em pré-produção."</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) As asserções I e II são verdadeiras, e a II justifica a I.</button>
+          <button class="option-btn" data-correct="true" type="button">b) A asserção I é verdadeira, e a II é falsa.</button>
+          <button class="option-btn" data-correct="false" type="button">c) A asserção I é falsa, e a II é verdadeira.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. I é verdadeira (base da Curva de Boehm). II é falsa porque o custo máximo ocorre em PRODUÇÃO (operação), não na pré-produção." data-err="Incorreto. Atenção à palavra 'pré-produção' na II: o custo mais alto é sempre na fase de operação/produção."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(3)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(5)" type="button">Ir para Slide 6: Oráculo &amp; Caso de Teste</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-index="5">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 6 · Caso de Teste, Massa &amp; Oráculo</span>
+        <span class="slide-ref">Cai em P1 Modelo A (Q1 e Q2)</span>
+      </div>
+      <h2 class="slide-title">"Se não existirem expectativas, não existirão surpresas."</h2>
+      <p class="slide-lead">
+        Teste de software não serve para provar que o sistema não tem bugs, mas para <strong>expor falhas</strong> comparando o obtido contra o esperado pelo <strong>Oráculo</strong>.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 155" role="img" aria-label="Fluxo do Oráculo na Atividade de Teste (Van Vliet)">
+          <rect x="10" y="10" width="800" height="135" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+          <!-- Input & Strategy -->
+          <rect x="26" y="54" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="81" y="73" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">Estratégia</text>
+          <text x="81" y="88" text-anchor="middle" fill="#6E6E73" font-size="10">Subconjunto entrada</text>
+
+          <path d="M136 76 L190 42" stroke="#1D1D1F" stroke-width="1.5"/>
+          <path d="M136 76 L190 110" stroke="#1D1D1F" stroke-width="1.5"/>
+
+          <!-- Oracle -->
+          <rect x="192" y="22" width="190" height="44" rx="10" fill="#F0F4F8" stroke="#0066CC" stroke-width="1.5"/>
+          <text x="287" y="41" text-anchor="middle" fill="#0066CC" font-size="12" font-weight="700">Oráculo (Test Oracle)</text>
+          <text x="287" y="56" text-anchor="middle" fill="#1D1D1F" font-size="10">Define saída esperada antes</text>
+
+          <!-- SUT -->
+          <rect x="192" y="88" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"/>
+          <text x="287" y="107" text-anchor="middle" fill="#141416" font-size="12" font-weight="700">Programa / SUT</text>
+          <text x="287" y="122" text-anchor="middle" fill="#6E6E73" font-size="10">System Under Test (saída real)</text>
+
+          <!-- Compare -->
+          <path d="M382 44 L455 76" stroke="#0066CC" stroke-width="1.5"/>
+          <path d="M382 110 L455 76" stroke="#141416" stroke-width="1.5"/>
+
+          <rect x="455" y="52" width="175" height="48" rx="10" fill="#141416"/>
+          <text x="542" y="73" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Comparação / Asserção</text>
+          <text x="542" y="89" text-anchor="middle" fill="#93C5FD" font-size="10">expect(obtido).toBe(esperado)</text>
+
+          <path d="M630 76 L666 76" stroke="#0066CC" stroke-width="2"/>
+
+          <rect x="668" y="52" width="124" height="48" rx="10" fill="#FFFFFF" stroke="#EAECEF"/>
+          <text x="730" y="73" text-anchor="middle" fill="#141416" font-size="11" font-weight="700">Resultado</text>
+          <text x="730" y="88" text-anchor="middle" fill="#6E6E73" font-size="10">Passou ou Falhou</text>
+        </svg>
+        <div class="diagram-caption">Modelo de Oráculo (H. Van Vliet): expectativa antecipada vs. saída real.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-label">Estrutura Mínima</span>
+          <div class="term-item">
+            <div class="term-title">Caso de Teste (TC) · Test Case</div>
+            <p class="term-desc">Template associado a um requisito/elemento de teste. Contém <strong>entradas</strong>, <strong>condições</strong> (pré/pós) e <strong>saídas esperadas</strong>.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Massa de Dados · Test Data</div>
+            <p class="term-desc">Linhas concretas com valores de entrada + saída esperada. Deve ser <strong>sensível ao contexto</strong> e incluir entradas inválidas/inesperadas.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Suíte de Teste &amp; Script de Teste</div>
+            <p class="term-desc"><strong>Suíte (Test Suite):</strong> agrupa TCs por critério (positivos, negativos, segurança). <strong>Script (Test Script):</strong> passo a passo manual ou código automatizado que detalha <em>como</em> executar o TC.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="term-item">
+            <div class="term-title">Oráculo de Teste · Test Oracle</div>
+            <p class="term-desc">Fonte autoritativa que aponta <strong>adiantadamente</strong> a saída esperada para cada linha de dados do Caso de Teste. Sem oráculo, não há verificação.</p>
+          </div>
+          <div class="example-box" style="margin-bottom:0;">
+            <span class="box-label">Na automação (Asserção / Assertion)</span>
+            <p class="term-desc">As "surpresas" (falhas detectadas) ocorrem nas instruções de <strong>asserção</strong> (<code>assert</code> / <code>expect</code>), tanto em testes manuais quanto automatizados:</p>
+<pre>test('aplica frete gratis acima de R$ 200', () =&gt; {
+  const resultado = calcularFrete({ total: 250 }); // Entrada (Massa)
+  expect(resultado).toBe(0); // Asserção comparando com o Oráculo (0)
+});</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Pegadinha clássica de P1:
+        <br/>• Quem define a saída esperada do Caso de Teste? <strong>O Oráculo</strong> (nunca marque "o testador"!).
+        <br/>• Teste bem-sucedido é o que passa sem erros? <strong>NÃO!</strong> Teste bem-sucedido é o que <strong>expõe falhas ainda não descobertas</strong>.
+      </div>
+
+      <div class="quiz-box" data-quiz="q6">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 6</span></div>
+        <p class="quiz-question">Sobre Oráculo e Análise de Resultados na execução de testes, assinale a correta:</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) O oráculo define a saída esperada somente após a execução inicial do sistema pelo testador.</button>
+          <button class="option-btn" data-correct="false" type="button">b) As asserções só existem em testes manuais, pois na automação o script já garante ausência de defeitos.</button>
+          <button class="option-btn" data-correct="true" type="button">c) O oráculo aponta adiantadamente a saída esperada de cada linha de dados, e em automação as "surpresas" são produzidas nas instruções de asserção.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Esse é exatamente o gabarito da Q1 e Q2 da P1 Modelo A." data-err="Incorreto. O oráculo aponta ADIANTADAMENTE os resultados esperados, e as asserções produzem as surpresas na automação."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(4)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(6)" type="button">Ir para Slide 7: 3 Eixos &amp; Regressão</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-index="6">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 7 · Os 3 Eixos &amp; Progressão × Regressão</span>
+        <span class="slide-ref">Cai em P1 Modelo B (Q1 e Q2)</span>
+      </div>
+      <h2 class="slide-title">O que testar, Quando testar e Como testar.</h2>
+      <p class="slide-lead">
+        Não confunda <strong>Nível</strong> com <strong>Técnica</strong> nem <strong>Progressão</strong> com <strong>Regressão</strong>. Essa troca de palavras vale 2,0 pontos fáceis na P1.
+      </p>
+
+      <div class="grid-3">
+        <div class="box">
+          <span class="box-label">Eixo 1 · O QUE TESTAR?</span>
+          <div class="term-title">Requisitos / Objetos / Elementos de Teste</div>
+          <div class="term-en">Test Basis &amp; Test Items</div>
+          <p class="term-desc">
+            <span class="kw-pill">Estrutural</span> Classe, função, WebService, componente.<br/>
+            <span class="kw-pill">Comportamental</span> Regra de negócio, cenário, carga, segurança.
+          </p>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Eixo 2 · QUANDO TESTAR?</span>
+          <div class="term-title">Níveis / Estágios de Teste</div>
+          <div class="term-en">Test Levels</div>
+          <p class="term-desc">
+            <strong>Unidade (UT)</strong> → <strong>Integração (IT)</strong> → <strong>Sistema</strong> → <strong>Aceitação</strong> (Progressão) e <strong>Regressão</strong>.
+          </p>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Eixo 3 · COMO TESTAR?</span>
+          <div class="term-title">Técnicas de Teste</div>
+          <div class="term-en">Test Techniques</div>
+          <p class="term-desc">
+            • <strong>Funcional / Caixa-Preta</strong> (<em>Black-Box</em>): requisitos.<br/>
+            • <strong>Estrutural / Caixa-Branca</strong> (<em>White-Box</em>): código.<br/>
+            • <strong>Baseada em Mutação</strong> (<em>Mutation Testing</em>): mutantes em P.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tipo no Ágil</th><th>Inglês</th><th>Escopo / Foco</th><th>Papel da Automação</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Teste de Progressão</strong></td>
+              <td><em>Progression Testing</em></td>
+              <td>Novas <em>features</em> desenvolvidas no <strong>sprint em andamento</strong>.</td>
+              <td>Valida a entrega nova (manual ou automatizada).</td>
+            </tr>
+            <tr>
+              <td><strong>Teste de Regressão</strong></td>
+              <td><em>Regression Testing</em></td>
+              <td><em>Features</em> já prontas de <strong>sprints anteriores</strong> (garantir que nada quebrou).</td>
+              <td>Tem máxima eficiência quando <strong>reexecutado via automação</strong> (CI/CD).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nível de teste</th><th>O que é verificado</th><th>Elementos de teste típicos</th><th>Quem / contra o quê</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Unidade</strong><br/><em>Unit</em></td><td>Se cada unidade funciona conforme o especificado.</td><td>Módulo, função, classe, programa.</td><td>Desenvolvedor; automação simples e rápida.</td></tr>
+            <tr><td><strong>Integração</strong><br/><em>Integration</em></td><td>A arquitetura, o funcionamento das unidades juntas e as interfaces entre elas.</td><td>Elementos estruturais que se comunicam ou têm acoplamento (APIs, serviços, componentes).</td><td>Foco nas integrações; caixa-preta com apoio de caixa-branca.</td></tr>
+            <tr><td><strong>Sistema</strong><br/><em>System</em></td><td>Requisitos não funcionais, em ambiente próximo ao de produção.</td><td>Usabilidade, segurança, desempenho, estabilidade, carga.</td><td>Põe o sistema à prova (verificação).</td></tr>
+            <tr><td><strong>Aceitação</strong><br/><em>Acceptance</em></td><td>Satisfação dos requisitos do cliente: o que o software deve fazer e como deve funcionar.</td><td>Funcionalidades, cenários, processos de negócio.</td><td>Validação na presença do cliente (homologação).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="term-desc" style="margin-bottom:22px;">
+        <strong>Requisito/objeto/elemento de teste</strong> é algo abstrato, mas verificável, que pode vir dos documentos de requisitos (casos de uso, histórias), do design, da arquitetura ou do próprio código. Se ele não está explícito para a equipe, isso indica <strong>baixa testabilidade</strong>. Pode ser <em>estrutural</em> (programa, classe, web service, chamada REST, componente) ou <em>comportamental</em> (regra de negócio, funcionalidade, cenário, tempo de resposta, carga).
+      </p>
+
+      <div class="example-box">
+        <span class="box-label">Dia a dia em Sprint Scrum (Sprint 4)</span>
+        <p class="term-desc">
+          Na Sprint 4 o time lançou o pagamento por <strong>PIX</strong>. Testar o fluxo novo do QR Code do PIX é <strong>Teste de Progressão</strong>. Rodar automaticamente a suíte antiga de <strong>Cartão de Crédito e Boleto</strong> (entregues nas Sprints 1–3) para garantir que a alteração no checkout não quebrou o que já funcionava é <strong>Teste de Regressão</strong>.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica de Prova (Padrão Ivan):</strong> Memorize a tríade exata: <strong>Níveis = Quando</strong> | <strong>Técnicas = Como</strong> | <strong>Requisitos/Objetos/Elementos = O quê</strong>. E lembre: Progressão = <em>sprint atual</em>; Regressão = <em>sprints anteriores</em>.
+      </div>
+
+      <div class="quiz-box" data-quiz="q7">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 7</span></div>
+        <p class="quiz-question">Em métodos ágeis, qual afirmação está correta sobre o Teste de Regressão e os 3 eixos do teste?</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) O teste de regressão foca exclusivamente nas features novas do sprint em andamento.</button>
+          <button class="option-btn" data-correct="true" type="button">b) Os níveis de teste respondem a "quando testar", as técnicas a "como testar", e o teste de regressão ganha eficiência quando automatizado.</button>
+          <button class="option-btn" data-correct="false" type="button">c) A técnica Caixa-Branca deriva casos de teste exclusivamente a partir da especificação de requisitos, sem ver o código.</button>
+        </div>
+        <div class="feedback" data-ok="Correto. Regressão revalida sprints anteriores (melhor com automação), níveis = quando, técnicas = como." data-err="Incorreto. Progressão = sprint em andamento; Regressão = sprints anteriores; Caixa-Branca usa a estrutura interna do código."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(5)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(7)" type="button">Ir para Slide 8: Pirâmide do Teste</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 ==================== -->
+    <section class="slide" data-index="7">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 8 · A Pirâmide do Teste</span>
+        <span class="slide-ref">Caiu em TODAS as P1!</span>
+      </div>
+      <h2 class="slide-title">Base unitária rápida; topo E2E lento e trabalhoso.</h2>
+      <p class="slide-lead">
+        A Pirâmide do Teste apareceu em dois modelos diferentes da P1 com pequenas inversões nas frases. Domine exatamente o que pertence a cada andar.
+      </p>
+
+      <div class="grid-2">
+        <div class="diagram-card" style="margin-bottom:0;">
+          <svg viewBox="0 0 460 280" role="img" aria-label="Pirâmide do Teste: Base Unit, Meio Integration, Topo End-to-End">
+            <rect x="10" y="10" width="440" height="260" rx="14" fill="#F6F7F9" stroke="#EAECEF"/>
+            <!-- Topo / Ponta (E2E) -->
+            <polygon points="230,30 165,102 295,102" fill="#141416"/>
+            <text x="230" y="75" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">E2E / UI</text>
+            <text x="230" y="91" text-anchor="middle" fill="#93C5FD" font-size="9">Processos de negócio</text>
+
+            <!-- Meio (Integration) -->
+            <polygon points="160,108 300,108 345,176 115,176" fill="#0066CC"/>
+            <text x="230" y="138" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Integração (Integration)</text>
+            <text x="230" y="156" text-anchor="middle" fill="#E0F2FE" font-size="10">Serviços · APIs · Features · Arquitetura</text>
+
+            <!-- Base (Unit) -->
+            <polygon points="110,182 350,182 396,246 64,246" fill="#FFFFFF" stroke="#141416" stroke-width="1.8"/>
+            <text x="230" y="210" text-anchor="middle" fill="#141416" font-size="13" font-weight="700">Unitários (Unit Testing — UT)</text>
+            <text x="230" y="229" text-anchor="middle" fill="#6E6E73" font-size="10">Maior quantidade · Rápido (ms) · Menor custo ($)</text>
+
+            <!-- Indicadores laterais -->
+            <text x="36" y="54" fill="#6E6E73" font-size="10" font-weight="700">+ Custo ($$$)</text>
+            <text x="36" y="68" fill="#6E6E73" font-size="10">+ Lento</text>
+            <text x="348" y="54" fill="#6E6E73" font-size="10" font-weight="700">Caixa-Preta</text>
+            <text x="348" y="68" fill="#6E6E73" font-size="10">(UI / UX)</text>
+
+            <text x="36" y="218" fill="#0066CC" font-size="10" font-weight="700">- Custo ($)</text>
+            <text x="36" y="232" fill="#0066CC" font-size="10">+ Rápido</text>
+            <text x="370" y="218" fill="#0066CC" font-size="10" font-weight="700">Caixa-Branca</text>
+            <text x="370" y="232" fill="#0066CC" font-size="10">(em essência)</text>
+          </svg>
+          <div class="diagram-caption">Pirâmide do Teste.</div>
+        </div>
+
+        <div class="box">
+          <span class="box-label">Características exatas de cada camada</span>
+          <div class="term-item">
+            <div class="term-title">Base · Teste Unitário (Unit Testing — UT)</div>
+            <p class="term-desc">Conduzido pelo <strong>desenvolvedor</strong>. Automação simples, verificação rápida, menor custo por teste, <strong>Caixa-Branca</strong> em essência. Ex.: testar função <code>calcularDesconto()</code> com Vitest/JUnit.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Meio · Teste de Integração (Integration Testing — IT)</div>
+            <p class="term-desc">Nível arquitetural: integração entre módulos, APIs e <strong>features</strong>. Automação menos simples, verificação mais exigente, <strong>Caixa-Preta c/ apoio Caixa-Branca</strong>. Ex.: Supertest chamando Controller + PostgreSQL.</p>
+          </div>
+          <div class="term-item">
+            <div class="term-title">Ponta (Topo) · Ponta a Ponta (End-to-End — E2E)</div>
+            <p class="term-desc">Menor quantidade. Simula a <strong>UI/UX</strong> na sequência real de serviços do backend e <strong>processos de negócio</strong>. Automação trabalhosa, verificação meticulosa com muitas asserções, <strong>Caixa-Preta</strong>. Ex.: Playwright fazendo login + compra.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:18px;">
+        <strong>Pegadinha Real das Provas P1 Modelos A e B:</strong>
+        <br/>• No <strong>Modelo A</strong>, ele escreveu: <em>"Testes unitários, <strong>na ponta</strong> da figura..."</em> → <strong>FALSA</strong> (unitários ficam na <strong>base</strong>!).
+        <br/>• No <strong>Modelo B</strong>, ele escreveu: <em>"A parte intermediária acomoda testes de <strong>processos de negócio</strong>..."</em> → <strong>FALSA</strong> (processos de negócio são <strong>E2E/topo</strong>; no meio ficam integração, serviços e features).
+      </div>
+
+      <div class="quiz-box" data-quiz="q8">
+        <div class="quiz-header"><span class="slide-tag">Exercício · Slide 8</span></div>
+        <p class="quiz-question">Sobre a Pirâmide do Teste adotada em métodos ágeis, assinale a única afirmação FALSA:</p>
+        <div class="options-list">
+          <button class="option-btn" data-correct="false" type="button">a) Testes unitários ficam na base da pirâmide, têm automação simples e baixo custo por teste.</button>
+          <button class="option-btn" data-correct="false" type="button">b) Testes End-to-End ficam em menor quantidade no topo, com automação trabalhosa simulando a UI e muitas asserções.</button>
+          <button class="option-btn" data-correct="true" type="button">c) A camada intermediária da pirâmide concentra os testes unitários conduzidos exclusivamente na interface visual (UI).</button>
+        </div>
+        <div class="feedback" data-ok="Correto. A alternativa (c) é falsa porque unitários ficam na BASE (não no meio) e não rodam na UI — quem simula a UI é o E2E no topo." data-err="Incorreto. Releia a alternativa (c): ela mistura camada intermediária, teste unitário e UI."></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(6)" type="button">Anterior</button>
+        <button class="btn btn-primary" onclick="goToSlide(8)" type="button">Ir para Slide 9: Simulado Final (5 Questões)</button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9 ==================== -->
+    <section class="slide" data-index="8">
+      <div class="slide-meta">
+        <span class="slide-tag">Slide 9 · Simulado Final da Aula 1</span>
+        <span class="slide-ref">5 Questões inéditas no estilo P1 e P2 do Prof. Ivan</span>
+      </div>
+      <h2 class="slide-title">Teste seu domínio antes de avançar para a Aula 2.</h2>
+      <p class="slide-lead">
+        Responda às 5 questões abaixo sem consultar os slides anteriores e clique em <strong>Corrigir Simulado</strong> para calcular sua nota (escala 0 a 10).
+      </p>
+
+      <!-- Q1 -->
+      <div class="sim-q" data-sim="s1" data-ans="b">
+        <div class="sim-q-title">1. (2,0 pts · Estilo P1 Lacunas) Preencha corretamente as lacunas:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          "No projeto de testes, os ____________ indicam <em>quando</em> testar, as ____________ definem <em>como</em> testar, os ____________ correspondem a <em>o quê</em> testar, e cada caso de teste tem sua saída esperada apontada adiantadamente pelo ____________."
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) scripts de teste – massas de dados – níveis – testador</button>
+          <button class="option-btn" data-val="b" type="button">b) níveis de teste – técnicas – requisitos/elementos de teste – oráculo</button>
+          <button class="option-btn" data-val="c" type="button">c) requisitos/elementos de teste – técnicas – níveis de teste – oráculo</button>
+          <button class="option-btn" data-val="d" type="button">d) níveis de teste – técnicas – objetos de teste – desenvolvedor</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="sim-q" data-sim="s2" data-ans="c">
+        <div class="sim-q-title">2. (2,0 pts · Estilo P1 Asserções I, II, III) Avalie as afirmações:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> O objetivo central do teste de software é provar a ausência de defeitos após a entrega em produção.<br/>
+          <strong>II.</strong> A análise estática não envolve execução do sistema e tem como objetivo detectar defeitos nos artefatos.<br/>
+          <strong>III.</strong> O teste de regressão revalida funcionalidades de sprints anteriores e ganha eficiência quando automatizado.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Apenas I e II são verdadeiras</button>
+          <button class="option-btn" data-val="b" type="button">b) Apenas I é verdadeira</button>
+          <button class="option-btn" data-val="c" type="button">c) Apenas II e III são verdadeiras</button>
+          <button class="option-btn" data-val="d" type="button">d) Todas as afirmações são verdadeiras</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="sim-q" data-sim="s3" data-ans="d">
+        <div class="sim-q-title">3. (2,0 pts · Estilo P1 Pirâmide do Teste) Avalie as afirmações:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>I.</strong> Os testes unitários ficam na base da pirâmide, têm automação mais simples e menor custo por teste.<br/>
+          <strong>II.</strong> A camada intermediária da pirâmide concentra os testes manuais exploratórios na UI para processos de negócio.<br/>
+          <strong>III.</strong> Testes End-to-End ocorrem em menor quantidade, simulam a UI na sequência dos serviços de backend e exigem verificação meticulosa.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) Apenas I é verdadeira</button>
+          <button class="option-btn" data-val="b" type="button">b) Apenas II e III são verdadeiras</button>
+          <button class="option-btn" data-val="c" type="button">c) Todas são verdadeiras</button>
+          <button class="option-btn" data-val="d" type="button">d) Apenas I e III são verdadeiras</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="sim-q" data-sim="s4" data-ans="e">
+        <div class="sim-q-title">4. (2,0 pts · Estilo P1 POR ISSO) Avalie as duas asserções:</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          <strong>Asserção I:</strong> O custo de correção de um erro é mais alto na fase de pré-produção (testes de aceitação) do que na fase de operação em produção.<br/>
+          <strong>POR ISSO</strong><br/>
+          <strong>Asserção II:</strong> A validação garante apenas que o código compila sem erros de sintaxe, ignorando os requisitos do usuário.
+        </p>
+        <div class="options-list">
+          <button class="option-btn" data-val="a" type="button">a) I e II são verdadeiras, e II justifica I</button>
+          <button class="option-btn" data-val="b" type="button">b) I e II são verdadeiras, mas II não justifica I</button>
+          <button class="option-btn" data-val="c" type="button">c) I é verdadeira e II é falsa</button>
+          <button class="option-btn" data-val="d" type="button">d) I é falsa e II é verdadeira</button>
+          <button class="option-btn" data-val="e" type="button">e) I e II são falsas</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="sim-q" data-sim="s5">
+        <div class="sim-q-title">5. (2,0 pts · Estilo P2 Associação — cada erro desconta 1 acerto, mínimo 0)</div>
+        <p class="term-desc" style="margin-bottom:12px;">
+          Associe <strong>1. Garantia de Qualidade (SQA)</strong> e <strong>2. Falha (Failure)</strong>. Deixe as extras em branco.
+        </p>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Falha</option>
+          </select>
+          <span>Atividade humana executada de maneira equivocada que produz resultados incorretos.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="1">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Falha</option>
+          </select>
+          <span>Conjunto de atividades necessárias para prover confiança de que um processo esteja estabelecido e possa ser continuamente melhorado.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Falha</option>
+          </select>
+          <span>Diferença entre o valor obtido (computado) e o valor esperado (correto).</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="2">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Falha</option>
+          </select>
+          <span>Resultado produzido fora da faixa de limites aceitáveis, perceptível pelo usuário, obtido da execução de um sistema.</span>
+        </div>
+        <div class="assoc-row">
+          <select class="assoc-select" data-expected="blank">
+            <option value="blank">( ) Em branco</option>
+            <option value="1">1. SQA</option>
+            <option value="2">2. Falha</option>
+          </select>
+          <span>Processo de localizar a causa raiz e corrigir comportamentos inesperados no código-fonte.</span>
+        </div>
+        <div class="feedback" id="s5Feedback"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn btn-primary" id="btnGradeSim" type="button">Corrigir Simulado da Aula 1</button>
+        <button class="btn" id="btnResetSim" type="button">Refazer Simulado</button>
+      </div>
+
+      <div class="score-banner" id="scoreBanner"></div>
+
+      <div class="footer-nav">
+        <button class="btn" onclick="goToSlide(7)" type="button">Anterior</button>
+        <a class="btn btn-primary" href="aula-02.html">Ir para Aula 2: Caixa-Preta &amp; Thread Testing</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const pills = Array.from(document.querySelectorAll('.pill-btn'));
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      let current = 0;
+      try {
+        const saved = parseInt(localStorage.getItem('vv1_slide'), 10);
+        if (!isNaN(saved) && saved >= 0 && saved < slides.length) current = saved;
+      } catch (e) { /* storage indisponível */ }
+
+      function updateView() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = 'Slide ' + (current + 1) + ' / ' + slides.length;
+        progressFill.style.transform = 'scaleX(' + ((current + 1) / slides.length).toFixed(4) + ')';
+        try { localStorage.setItem('vv1_slide', String(current)); } catch (e) { /* ignore */ }
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === slides.length - 1;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      window.goToSlide = function (index) {
+        if (index < 0 || index >= slides.length) return;
+        current = index;
+        updateView();
+      };
+
+      btnPrev.addEventListener('click', () => goToSlide(current - 1));
+      btnNext.addEventListener('click', () => goToSlide(current + 1));
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => goToSlide(Number(pill.dataset.slide)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight') goToSlide(current + 1);
+        if (e.key === 'ArrowLeft') goToSlide(current - 1);
+      });
+
+      /* Quizzes individuais por slide */
+      document.querySelectorAll('.quiz-box').forEach((box) => {
+        const buttons = Array.from(box.querySelectorAll('.option-btn'));
+        const fb = box.querySelector('.feedback');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('correct', 'wrong'));
+            const isOk = btn.dataset.correct === 'true';
+            btn.classList.add(isOk ? 'correct' : 'wrong');
+            if (!isOk) {
+              const rightBtn = buttons.find((b) => b.dataset.correct === 'true');
+              if (rightBtn) rightBtn.classList.add('correct');
+            }
+            fb.className = 'feedback show ' + (isOk ? 'ok' : 'err');
+            fb.textContent = isOk ? fb.dataset.ok : fb.dataset.err;
+          });
+        });
+      });
+
+      /* Seleção de opções no Simulado */
+      const simAnswers = {};
+      document.querySelectorAll('.sim-q[data-ans]').forEach((qEl) => {
+        const key = qEl.dataset.sim;
+        const buttons = Array.from(qEl.querySelectorAll('.option-btn'));
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+            btn.classList.add('selected');
+            simAnswers[key] = btn.dataset.val;
+          });
+        });
+      });
+
+      const explanations = {
+        s1: 'Gabarito (b): Níveis = Quando testar; Técnicas = Como testar; Requisitos/Elementos = O quê testar; Oráculo = saída esperada adiantadamente.',
+        s2: 'Gabarito (c): I é falsa porque teste nunca prova ausência de defeitos (ele expõe falhas). II e III estão corretas.',
+        s3: 'Gabarito (d): II é falsa porque processos de negócio via UI ficam no topo (E2E), não na camada intermediária.',
+        s4: 'Gabarito (e): I é falsa porque o custo máximo é em Produção/Operação. II é falsa porque Validação checa conformidade com requisitos do usuário.'
+      };
+
+      document.getElementById('btnGradeSim').addEventListener('click', () => {
+        let total = 0;
+
+        ['s1', 's2', 's3', 's4'].forEach((key) => {
+          const qEl = document.querySelector('.sim-q[data-sim="' + key + '"]');
+          const expected = qEl.dataset.ans;
+          const chosen = simAnswers[key];
+          const fb = qEl.querySelector('.feedback');
+          const buttons = Array.from(qEl.querySelectorAll('.option-btn'));
+          buttons.forEach((b) => {
+            b.classList.remove('selected', 'correct', 'wrong');
+            if (b.dataset.val === expected) b.classList.add('correct');
+            else if (b.dataset.val === chosen && chosen !== expected) b.classList.add('wrong');
+          });
+          const ok = chosen === expected;
+          if (ok) total += 2;
+          fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+          fb.textContent = (ok ? 'Correto (+2,0). ' : 'Incorreto (0,0). ') + explanations[key];
+        });
+
+        /* Questão 5: associação com desconto por erro */
+        const rows = Array.from(document.querySelectorAll('.sim-q[data-sim="s5"] .assoc-select'));
+        let acertos = 0;
+        let erros = 0;
+        rows.forEach((sel) => {
+          const exp = sel.dataset.expected;
+          const val = sel.value;
+          if (exp !== 'blank') {
+            if (val === exp) acertos++;
+            else if (val !== 'blank') erros++;
+          } else if (val !== 'blank') {
+            erros++;
+          }
+        });
+        const q5Score = Math.max(0, acertos - erros);
+        total += q5Score;
+
+        const s5Fb = document.getElementById('s5Feedback');
+        s5Fb.className = 'feedback show ' + (q5Score === 2 ? 'ok' : 'err');
+        s5Fb.textContent = 'Pontuação na Q5: ' + q5Score.toFixed(1) + ' / 2,0 (Acertos: ' + acertos + ', Erros descontados: ' + erros + '). Sequência correta: Em branco (Engano) · 1 (SQA) · Em branco (Erro Computacional) · 2 (Falha) · Em branco (Depuração).';
+
+        const banner = document.getElementById('scoreBanner');
+        banner.className = 'score-banner show';
+        banner.innerHTML = '<strong>Nota Final na Aula 1: ' + total.toFixed(1) + ' / 10,0</strong> — ' +
+          (total >= 8 ? 'Excelente domínio do Módulo 1. Pronto para avançar para a Aula 2 (Caixa-Preta e Thread Testing).' : 'Revise os slides das questões erradas acima e refaça o simulado até bater 10,0.');
+      });
+
+      document.getElementById('btnResetSim').addEventListener('click', () => {
+        Object.keys(simAnswers).forEach((k) => delete simAnswers[k]);
+        document.querySelectorAll('.sim-q .option-btn').forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+        document.querySelectorAll('.sim-q .feedback').forEach((f) => { f.className = 'feedback'; f.textContent = ''; });
+        document.querySelectorAll('.assoc-select').forEach((s) => { s.value = 'blank'; });
+        const banner = document.getElementById('scoreBanner');
+        banner.className = 'score-banner';
+        banner.textContent = '';
+      });
+
+      /* ===== Índice interno por slide + scroll-spy ===== */
+      const tocMap = [
+        ['.grid-2, .grid-3, .table-wrap', 'Conceitos'],
+        ['.diagram-card', 'Diagrama'],
+        ['.example-box', 'Exemplo prático'],
+        ['.tip-box', 'Dica de prova'],
+        ['.quiz-box', 'Exercício'],
+        ['.sim-q', 'Questões']
+      ];
+      slides.forEach((slide, idx) => {
+        if (idx === 0) return;
+        const lead = slide.querySelector('.slide-lead');
+        if (!lead) return;
+        const items = [];
+        tocMap.forEach(([sel, label]) => {
+          const el = slide.querySelector(sel);
+          if (el) { el.setAttribute('data-toc', label); items.push({ el, label }); }
+        });
+        if (items.length < 2) return;
+        const nav = document.createElement('nav');
+        nav.className = 'slide-toc';
+        nav.setAttribute('aria-label', 'Seções do slide');
+        items.forEach(({ el, label }) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'toc-btn';
+          b.textContent = label;
+          b.addEventListener('click', () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+          nav.appendChild(b);
+          el._tocBtn = b;
+        });
+        lead.after(nav);
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting && en.target._tocBtn) {
+                nav.querySelectorAll('.toc-btn').forEach((x) => x.classList.remove('active'));
+                en.target._tocBtn.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-30% 0px -60% 0px' });
+          items.forEach(({ el }) => io.observe(el));
+        }
+      });
+
+      /* ===== Persistência dos exercícios (slides 1 a 8) ===== */
+      const quizBoxes = Array.from(document.querySelectorAll('.quiz-box'));
+      const progressEl = document.getElementById('quizProgress');
+      function readStore() {
+        try { return JSON.parse(localStorage.getItem('vv1_quiz') || '{}'); } catch (e) { return {}; }
+      }
+      function writeStore(obj) {
+        try { localStorage.setItem('vv1_quiz', JSON.stringify(obj)); } catch (e) { /* ignore */ }
+      }
+      function refreshProgress() {
+        const n = quizBoxes.filter((b) => b.classList.contains('answered')).length;
+        progressEl.textContent = 'Exercícios ' + n + '/' + quizBoxes.length;
+      }
+      quizBoxes.forEach((box) => {
+        const id = box.dataset.quiz;
+        const btns = Array.from(box.querySelectorAll('.option-btn'));
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            box.classList.add('answered');
+            const s = readStore();
+            s[id] = i;
+            writeStore(s);
+            refreshProgress();
+          });
+        });
+      });
+      const stored = readStore();
+      quizBoxes.forEach((box) => {
+        const i = stored[box.dataset.quiz];
+        const btns = box.querySelectorAll('.option-btn');
+        if (typeof i === 'number' && btns[i]) btns[i].click();
+      });
+      refreshProgress();
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        if (!window.confirm('Apagar respostas salvas e voltar ao slide 1?')) return;
+        try { localStorage.removeItem('vv1_quiz'); localStorage.removeItem('vv1_slide'); } catch (e) { /* ignore */ }
+        quizBoxes.forEach((box) => {
+          box.classList.remove('answered');
+          box.querySelectorAll('.option-btn').forEach((b) => b.classList.remove('correct', 'wrong'));
+          const fb = box.querySelector('.feedback');
+          fb.className = 'feedback';
+          fb.textContent = '';
+        });
+        refreshProgress();
+        document.getElementById('btnResetSim').click();
+        goToSlide(0);
+      });
+
+      function syncHeaderHeight() {
+        const h = document.querySelector('.topbar').offsetHeight;
+        document.documentElement.style.setProperty('--hdr', h + 'px');
+      }
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight);
+      window.addEventListener('orientationchange', syncHeaderHeight);
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+  <title>Preparatório Intensivo P2 — Introdução às Tecnologias Web</title>
+  
+  <!-- Tipografia: Geist, Outfit e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Estilos Customizados de Alto Contraste -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar Superior -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+      <div class="container px-3 px-sm-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+          <span class="brand-tag">ITW</span>
+          <span>Revisão P2 <span class="badge bg-secondary text-secondary-emphasis font-monospace fw-normal fs-xs">Aulas 05 a 08</span></span>
+        </a>
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#navP2" aria-controls="navP2" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navP2">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 pt-2 pt-lg-0">
+            <li class="nav-item"><a class="nav-link py-2" href="#aulas-p2">Resumo das Aulas</a></li>
+            <li class="nav-item"><a class="nav-link py-2" href="#simulador-thunder">Simulador de API</a></li>
+            <li class="nav-item"><a class="nav-link py-2" href="#teoricos-p2">Questões Teóricas</a></li>
+            <li class="nav-item"><a class="nav-link py-2" href="#praticos-p2">Laboratórios Práticos</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <button class="btn btn-sm btn-outline-danger w-100 w-lg-auto" onclick="reiniciarProgressoP2()" title="Zerar respostas salvas">
+                Reiniciar Progresso
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container px-3 px-sm-4 my-3 my-md-4">
+    <!-- Painel de Desempenho e Hero -->
+    <section class="mb-4 mb-md-5">
+      <div class="hero-panel p-3 p-sm-4 p-md-5 rounded-4 mb-3 mb-md-4 text-white shadow-lg">
+        <div class="row align-items-center g-3 g-md-4">
+          <div class="col-lg-8">
+            <div class="d-inline-flex align-items-center gap-2 px-2 px-sm-3 py-1 rounded-pill bg-white bg-opacity-10 border border-white border-opacity-15 mb-2 mb-md-3">
+              <span class="badge-dot"></span>
+              <span class="small fw-medium text-uppercase letter-spacing text-secondary-emphasis">Simulado Oficial PUC-Campinas</span>
+            </div>
+            <h1 class="h3 h2-md fw-bold mb-2 text-white">Preparatório Intensivo — Prova 2</h1>
+            <p class="text-secondary mb-3 mb-md-4 small fs-md-6">
+              Conteúdos abordados: <strong class="text-white">DOM e Validações</strong> (Aula 05), <strong class="text-white">Node.js e TypeScript</strong> (Aula 06), <strong class="text-white">API REST Express</strong> (Aula 07) e <strong class="text-white">Fetch API e CORS</strong> (Aula 08).
+            </p>
+            
+            <!-- Barra de Progresso Integrada -->
+            <div class="progresso-container p-2 p-sm-3 rounded-3 border border-white border-opacity-10">
+              <div class="d-flex justify-content-between align-items-center small mb-1 mb-sm-2 fw-medium text-white">
+                <span>Progresso Geral do Simulado</span>
+                <span id="porcentagemProgressoGeral" class="text-primary-subtle font-monospace">0%</span>
+              </div>
+              <div class="progress" style="height: 8px;">
+                <div id="barraProgressoGeral" class="progress-bar bg-primary" role="progressbar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 text-lg-end">
+            <div class="status-badge-box p-3 rounded-4 backdrop-blur w-100" style="max-width: 320px;">
+              <small class="text-secondary text-uppercase d-block mb-1 font-monospace" style="font-size: 0.72rem; letter-spacing: 0.05em;">Status Atual</small>
+              <span id="badgePreparo" class="badge bg-primary fs-6 p-2 w-100 text-truncate d-block">Nível 1: Iniciante na P2</span>
+              <p class="small text-secondary mb-0 mt-2 font-sans" style="font-size: 0.8rem;">Complete as 12 questões e os 4 laboratórios para gabaritar a P2.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas em Grid Responsivo 2x2 no Celular -->
+      <div class="row g-2 g-sm-3">
+        <div class="col-6 col-lg-3">
+          <div class="card card-status border-0 shadow-sm h-100">
+            <div class="card-body p-3 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-secondary small fw-medium d-block text-truncate">Domínio Teórico</span>
+                <h3 id="contadorTeorico" class="fw-bold text-primary mb-0 font-monospace mt-1">0 / 12</h3>
+              </div>
+              <small class="text-secondary mt-1 mt-sm-2 d-block text-truncate" style="font-size: 0.75rem;">12 Questões</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-lg-3">
+          <div class="card card-status border-0 shadow-sm h-100">
+            <div class="card-body p-3 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-secondary small fw-medium d-block text-truncate">Laboratórios Práticos</span>
+                <h3 id="contadorPratico" class="fw-bold text-success mb-0 font-monospace mt-1">0 / 4</h3>
+              </div>
+              <small class="text-secondary mt-1 mt-sm-2 d-block text-truncate" style="font-size: 0.75rem;">4 Níveis de Código</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-lg-3">
+          <div class="card card-status border-0 shadow-sm h-100 border-start border-3 border-warning">
+            <div class="card-body p-3 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-secondary small fw-medium d-block text-truncate">Nota Simulada (PUC)</span>
+                <h3 id="notaSimulada" class="fw-bold text-warning mb-0 font-monospace mt-1">0.0</h3>
+              </div>
+              <small id="detalheArredondamento" class="text-secondary mt-1 mt-sm-2 d-block font-monospace text-truncate" style="font-size: 0.75rem;">Arredondamento: 0.0</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-lg-3">
+          <div class="card card-status border-0 shadow-sm h-100">
+            <div class="card-body p-3 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-secondary small fw-medium d-block text-truncate">XP Acumulado</span>
+                <h3 id="xpTotal" class="fw-bold text-white mb-0 font-monospace mt-1">0 XP</h3>
+              </div>
+              <small class="text-secondary mt-1 mt-sm-2 d-block text-truncate" style="font-size: 0.75rem;">Meta: 1600 XP</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: AULAS DA P2 (AULAS 05, 06, 07 e 08) -->
+    <section id="aulas-p2" class="mb-4 mb-md-5">
+      <div class="card border-0 shadow-sm card-content">
+        <div class="card-header bg-dark text-white py-3 px-3 px-sm-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h4 class="h6 h5-md mb-0 text-white fw-bold">Conteúdo Completo da P2 — Dividido por Aula</h4>
+          <span class="badge bg-secondary text-white font-monospace small">Aulas 05 a 08</span>
+        </div>
+        <div class="card-body p-3 p-sm-4">
+          <!-- Segmented Tab Bar com Scroll Suave no Mobile -->
+          <div class="tabs-scroll-wrapper mb-3 mb-sm-4">
+            <ul class="nav nav-pills custom-tabs" id="abasP2" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-medium" data-bs-toggle="tab" data-bs-target="#tab-aula05" type="button" role="tab">
+                  Aula 05: JS e DOM
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link fw-medium" data-bs-toggle="tab" data-bs-target="#tab-aula06" type="button" role="tab">
+                  Aula 06: Node e TypeScript
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link fw-medium" data-bs-toggle="tab" data-bs-target="#tab-aula07" type="button" role="tab">
+                  Aula 07: Rotas e API REST
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link fw-medium" data-bs-toggle="tab" data-bs-target="#tab-aula08" type="button" role="tab">
+                  Aula 08: Fetch e CORS
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-content">
+            <!-- AULA 05 -->
+            <div class="tab-pane fade show active" id="tab-aula05" role="tabpanel">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-primary">Aula 05</span>
+                <h5 class="fw-bold text-white mb-0 fs-6 fs-md-5">JavaScript no Navegador, DOM, Eventos, Validação e JSON</h5>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 border h-100 card-teorico-box">
+                    <h6 class="fw-bold text-white mb-2">1. Sintaxe, Script Defer e DOM</h6>
+                    <ul class="small mb-0 list-unstyled d-flex flex-column gap-2 text-secondary">
+                      <li>
+                        <code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code>: o atributo <code>defer</code> aguarda o HTML ser totalmente interpretado antes de executar o script.
+                      </li>
+                      <li>
+                        <strong class="text-white">Variáveis e Comparação:</strong> Use <code>const</code> por padrão e <code>let</code> quando o valor mudar (não usamos <code>var</code>). O operador <code>===</code> compara <strong>valor e tipo</strong> estritamente.
+                      </li>
+                      <li>
+                        <strong class="text-white">Seleção no DOM:</strong> <code>document.getElementById("id")</code> ou <code>document.querySelector("#id" / ".classe")</code>.
+                      </li>
+                      <li>
+                        <strong class="text-white">Manipulação:</strong> <code>elemento.innerText</code> altera texto; <code>elemento.classList.add("is-invalid")</code> e <code>.remove("d-none")</code> alteram classes CSS; <code>campo.value</code> lê o valor digitado no input.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 border h-100 card-teorico-box">
+                    <h6 class="fw-bold text-white mb-2">2. Eventos, Validação em Camadas e JSON</h6>
+                    <ul class="small mb-0 list-unstyled d-flex flex-column gap-2 text-secondary">
+                      <li>
+                        <strong class="text-white">Evento de Formulário:</strong> O evento <code>submit</code> pertence ao <code>&lt;form&gt;</code>. Usamos <code>event.preventDefault()</code> para bloquear o envio tradicional que recarregaria a página.
+                      </li>
+                      <li>
+                        <strong class="text-white">Higienização:</strong> <code>campo.value.trim()</code> remove espaços extras no início e no fim antes de validar se está vazio.
+                      </li>
+                      <li>
+                        <strong class="text-white">Estratégia de Validação:</strong> Use uma flag <code>let formularioValido = true;</code> para exibir todos os erros de uma vez próximos aos campos (evitando depender apenas de <code>alert()</code>).
+                      </li>
+                      <li>
+                        <strong class="text-white">3 Camadas de Validação:</strong> HTML (<code>required</code>) &rarr; JS (experiência imediata) &rarr; <strong class="text-white border-bottom border-warning">Backend (obrigatória para segurança e consistência de dados)</strong>.
+                      </li>
+                      <li>
+                        <strong class="text-white">Objeto &rarr; JSON:</strong> Agrupamos os dados em um objeto JS e convertemos para texto com <code>JSON.stringify(objeto, null, 2)</code>.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AULA 06 -->
+            <div class="tab-pane fade" id="tab-aula06" role="tabpanel">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-primary">Aula 06</span>
+                <h5 class="fw-bold text-white mb-0 fs-6 fs-md-5">Backend com Node.js, TypeScript e Express</h5>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 border h-100 card-teorico-box">
+                    <h6 class="fw-bold text-white mb-2">1. Node.js, NPM e Express Inicial</h6>
+                    <ul class="small mb-0 list-unstyled d-flex flex-column gap-2 text-secondary">
+                      <li>
+                        <strong class="text-white">Navegador vs Servidor:</strong> No navegador, o JS acessa DOM e eventos de tela; no servidor (Node.js), acessa rede, sistema de arquivos (<code>fs</code>), processos e bibliotecas.
+                      </li>
+                      <li>
+                        <code>node -v</code> e <code>npm -v</code> verificam as versões instaladas no terminal.
+                      </li>
+                      <li>
+                        <code>npm init -y</code> cria o arquivo <code>package.json</code> (identidade do projeto, scripts e dependências).
+                      </li>
+                      <li>
+                        <code>npm install express</code> baixa o Express e cria a pasta <code>node_modules/</code>.
+                      </li>
+                      <li>
+                        No JS puro, adiciona-se <code>"type": "module"</code> no <code>package.json</code> para usar <code>import/export</code>. Ao migrar para TypeScript compilado, exclui-se <code>"type": "module"</code> e roda-se <code>node lib/index.js</code>.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 border h-100 card-teorico-box">
+                    <h6 class="fw-bold text-white mb-2">2. TypeScript e Regras do tsconfig.json</h6>
+                    <ul class="small mb-0 list-unstyled d-flex flex-column gap-2 text-secondary">
+                      <li>
+                        <strong class="text-white">JS vs TS:</strong> JS tem tipagem dinâmica (o erro só aparece em tempo de execução). TS é um superset com tipagem estática e interfaces (o erro é pego na compilação).
+                      </li>
+                      <li>
+                        <strong class="text-white">Comandos TS (<code>-D</code> = devDependencies):</strong>
+                        <ul class="mt-1 ps-3">
+                          <li><code>npm i typescript -D</code> (necessário só em desenvolvimento; produção roda JS compilado).</li>
+                          <li><code>npm i @types/node @types/express -D</code> (definições de tipos para bibliotecas JS).</li>
+                          <li><code>npx tsc --init</code> (cria o <code>tsconfig.json</code>) e <code>npm i @tsconfig/recommended -D</code>.</li>
+                          <li><code>npm i tsc-watch -D</code> (recompila e reinicia automaticamente no <code>npm start</code>).</li>
+                        </ul>
+                      </li>
+                      <li>
+                        <strong class="text-white">Propriedades do <code>tsconfig.json</code>:</strong> <code>rootDir: "src"</code> (código fonte TS), <code>outDir: "lib"</code> (saída JS compilada), <code>noImplicitAny</code>, <code>noImplicitReturns</code>, <code>noEmitOnError</code>, <code>strictNullChecks</code>, <code>noUnusedLocals</code>.
+                      </li>
+                      <li>
+                        <strong class="text-white">Git:</strong> <code>node_modules/</code> e <code>lib/</code> ficam no <code>.gitignore</code> pois são geradas automaticamente.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AULA 07 -->
+            <div class="tab-pane fade" id="tab-aula07" role="tabpanel">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-primary">Aula 07</span>
+                <h5 class="fw-bold text-white mb-0 fs-6 fs-md-5">Rotas, API REST, Params/Query/Body e Status HTTP</h5>
+              </div>
+              <p class="small text-secondary mb-3">
+                <strong class="text-white">Conceito-chave:</strong> API REST não retorna página HTML renderizada; retorna dados puros estruturados em <strong class="text-white">JSON</strong>. Um <strong class="text-white">Endpoint</strong> é a combinação de <strong class="text-white">Método HTTP + Caminho do Recurso</strong> (substantivo no plural, ex.: <code>/alunos</code> ou <code>/musicas</code>).
+              </p>
+
+              <div class="table-responsive mb-3">
+                <table class="table table-sm table-hover table-bordered align-middle small mb-0">
+                  <thead class="table-dark">
+                    <tr>
+                      <th style="min-width: 110px;">Forma</th>
+                      <th style="min-width: 140px;">Onde vem</th>
+                      <th style="min-width: 130px;">Express</th>
+                      <th style="min-width: 160px;">Cuidados</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge bg-primary me-1">Params</span></td>
+                      <td>No caminho (<code>/musicas/1</code>)</td>
+                      <td><code>req.params.id</code></td>
+                      <td>Converter com <code>Number()</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-info text-white me-1">Query</span></td>
+                      <td>Após <code>?</code> (<code>?genero=Rock</code>)</td>
+                      <td><code>req.query.genero</code></td>
+                      <td>Filtros com <code>.filter()</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-success me-1">Body</span></td>
+                      <td>No corpo JSON (<code>POST/PUT</code>)</td>
+                      <td><code>req.body</code></td>
+                      <td>Exige <code>app.use(express.json())</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="p-3 rounded-3 border small card-teorico-box">
+                <strong class="text-white d-block mb-1">Regras das Rotas na P2:</strong>
+                <ul class="mb-0 ps-3 text-secondary d-flex flex-column gap-1">
+                  <li><strong class="text-white">Status HTTP:</strong> <code>200 OK</code>, <code>201 Created</code>, <code>400 Bad Request</code>, <code>404 Not Found</code>, <code>500 Internal Server Error</code>.</li>
+                  <li><strong class="text-white">Exclusão Lógica (DELETE):</strong> Não apaga o item; altera <code>item.situacao = "Inativa"</code> para preservar histórico.</li>
+                  <li><strong class="text-white">Uso do return:</strong> Sempre utilize <code>return res.status(...).json(...)</code> nos erros para evitar dupla resposta.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- AULA 08 -->
+            <div class="tab-pane fade" id="tab-aula08" role="tabpanel">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-primary">Aula 08</span>
+                <h5 class="fw-bold text-white mb-0 fs-6 fs-md-5">Frontend Consumindo API REST com Fetch e CORS</h5>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 border h-100 card-teorico-box">
+                    <h6 class="fw-bold text-white mb-2">1. Arquitetura do Frontend e Fetch</h6>
+                    <ul class="small mb-0 list-unstyled d-flex flex-column gap-2 text-secondary">
+                      <li>
+                        <strong class="text-white">Separação de Responsabilidades:</strong>
+                        <ul class="ps-3 mt-1">
+                          <li><strong>View:</strong> estrutura e visual HTML/Bootstrap.</li>
+                          <li><strong>Controller:</strong> controle de DOM e listeners de eventos.</li>
+                          <li><strong>Service/API (api.js):</strong> chamadas HTTP isoladas com <code>fetch()</code>.</li>
+                        </ul>
+                      </li>
+                      <li>
+                        <strong class="text-white">Como o fetch funciona:</strong> É assíncrono (usa <code>async / await</code>). <code>await fetch(url)</code> faz a requisição e <code>await resposta.json()</code> converte os dados.</li>
+                      <li>
+                        <strong class="text-white">Renderização da Tabela:</strong> Sempre execute <code>tabela.innerHTML = "";</code> antes de iterar para não duplicar linhas.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 border h-100 card-teorico-box">
+                    <h6 class="fw-bold text-white mb-2">2. POST/PUT no Fetch, Erros e CORS</h6>
+                    <ul class="small mb-0 list-unstyled d-flex flex-column gap-2 text-secondary">
+                      <li>
+                        <strong class="text-white">Enviando JSON (POST e PUT):</strong> Passe <code>method: "POST"</code>, <code>headers: { "Content-Type": "application/json" }</code> e <code>body: JSON.stringify(objeto)</code>.
+                      </li>
+                      <li>
+                        <strong class="text-white">Tratamento de Erros:</strong> A propriedade <code>resposta.ok</code> é true apenas para status 200-299. Se <code>!resposta.ok</code>, lançamos erro com <code>throw new Error()</code>.
+                      </li>
+                      <li>
+                        <strong class="text-white">CORS:</strong> Ocorre por origens distintas entre cliente e servidor. Solução no Express: <code>app.use(cors())</code>.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: SIMULADOR INTERATIVO ESTILO THUNDER CLIENT (MÚSICAS) -->
+    <section id="simulador-thunder" class="mb-4 mb-md-5">
+      <div class="card border-0 shadow-sm thunder-card">
+        <div class="card-header bg-primary text-white py-3 px-3 px-sm-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h4 class="h6 h5-md mb-0 fw-bold text-white">Simulador de Testes de API</h4>
+            <small class="text-white opacity-75 d-block" style="font-size: 0.78rem;">Express em Memória (Sem dependência de backend externo)</small>
+          </div>
+          <span class="badge bg-white text-dark fw-bold font-monospace shadow-sm">Express 3000</span>
+        </div>
+        
+        <div class="card-body p-3 p-sm-4">
+          <p class="small text-secondary mb-3">
+            Escolha um teste rápido ou monte a requisição manualmente para inspecionar o processamento de <code>req.params</code>, <code>req.query</code> e <code>req.body</code>:
+          </p>
+
+          <!-- Botões de Cenários Pré-configurados com Scroll Horizontal no Mobile -->
+          <div class="scenario-scroll-wrapper mb-3">
+            <div class="scenario-buttons d-flex gap-2">
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(1)">
+                <span class="badge bg-success text-white">GET</span> /musicas
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(2)">
+                <span class="badge bg-success text-white">GET</span> /musicas/1 (200)
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(3)">
+                <span class="badge bg-success text-white">GET</span> /musicas/999 (404)
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(4)">
+                <span class="badge bg-warning text-dark fw-bold">POST</span> Válido (201)
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(5)">
+                <span class="badge bg-warning text-dark fw-bold">POST</span> Inválido (400)
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(6)">
+                <span class="badge bg-info text-white">PUT</span> /musicas/1 (200)
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(7)">
+                <span class="badge bg-danger text-white">DEL</span> /musicas/1
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(8)">
+                <span class="badge bg-success text-white">GET</span> ?situacao=Ativa
+              </button>
+              <button class="btn btn-sm btn-outline-light text-nowrap" onclick="carregarCenarioThunder(9)">
+                <span class="badge bg-success text-white">GET</span> ?genero=Rock
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra de Requisição com Layout Otimizado para Celulares -->
+          <div class="row g-2 mb-3">
+            <div class="col-4 col-sm-3 col-md-2">
+              <select id="thunderMetodo" class="form-select fw-bold select-metodo">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+            </div>
+            <div class="col-8 col-sm-9 col-md-8">
+              <div class="input-group">
+                <span class="input-group-text font-monospace small text-secondary d-none d-sm-inline-block">localhost:3000</span>
+                <input type="text" id="thunderUrl" class="form-control font-monospace" value="/musicas" placeholder="/musicas">
+              </div>
+            </div>
+            <div class="col-12 col-md-2 d-grid mt-2 mt-md-0">
+              <button class="btn btn-send fw-bold py-2" onclick="executarRequisicaoSimulada()">
+                Enviar
+              </button>
+            </div>
+          </div>
+
+          <!-- Painéis de Body e Resposta -->
+          <div class="row g-3">
+            <div class="col-12 col-md-5">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label small fw-bold mb-0 text-white">Body JSON:</label>
+                <small class="text-secondary font-monospace" style="font-size: 0.75rem;">application/json</small>
+              </div>
+              <textarea id="thunderBody" rows="7" class="form-control font-monospace small thunder-textarea" placeholder='{ "titulo": "...", "artista": "...", "genero": "...", "anoLancamento": 1990, "duracao": 200 }'></textarea>
+            </div>
+            <div class="col-12 col-md-7">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small fw-bold text-white">Resposta Express:</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span id="thunderStatusBadge" class="badge bg-secondary font-monospace">Aguardando</span>
+                  <button class="btn btn-sm btn-outline-light py-0 px-2 font-sans" onclick="copiarRespostaThunder()" title="Copiar resposta JSON">
+                    Copiar
+                  </button>
+                </div>
+              </div>
+              <pre id="thunderResposta" class="bg-dark text-light p-3 rounded-3 small mb-2 thunder-pre font-monospace" style="height: 150px; overflow-y: auto;">// Clique em "Enviar" para inspecionar a resposta JSON.</pre>
+              <div id="thunderExplicacaoInterna" class="alert alert-info py-2 px-3 small mb-0 rounded-3 border-0">
+                <strong class="text-white">Raio-X do Express:</strong> Selecione um teste e envie para ver quais objetos (<code>req.params</code>, <code>req.query</code> ou <code>req.body</code>) foram acionados.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: EXERCÍCIOS TEÓRICOS PROGRESSIVOS -->
+    <section id="teoricos-p2" class="mb-4 mb-md-5">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h3 class="h5 h4-md fw-bold mb-0 text-white">Simulado Teórico (12 Questões)</h3>
+          <p class="text-secondary small mb-0">Cada acerto adiciona 50 XP (60% da nota oficial).</p>
+        </div>
+        <span class="badge bg-secondary text-white border border-secondary px-2 px-sm-3 py-2 small">3 Questões por Aula</span>
+      </div>
+      <div id="listaQuestoesP2" class="row g-3 g-md-4">
+        <!-- Gerado dinamicamente via script.js -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: EXERCÍCIOS PRÁTICOS PROGRESSIVOS -->
+    <section id="praticos-p2" class="mb-4 mb-md-5">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h3 class="h5 h4-md fw-bold mb-0 text-white">Laboratórios Práticos de Código</h3>
+          <p class="text-secondary small mb-0">Cada laboratório concede 250 XP (40% da nota oficial).</p>
+        </div>
+        <span class="badge bg-success px-2 px-sm-3 py-2 small">Correção Automática</span>
+      </div>
+
+      <!-- Prático Nível 1: Aula 05 -->
+      <div class="card border-0 shadow-sm mb-3 mb-md-4 ide-card">
+        <div class="card-header bg-dark d-flex justify-content-between align-items-center py-2 px-3 border-bottom border-secondary">
+          <h5 class="h6 mb-0 fw-bold text-white text-truncate">Nível 1 (Aula 05) — DOM, Eventos e Validação</h5>
+          <span id="badgePratico1" class="badge bg-secondary flex-shrink-0 ms-2">Pendente</span>
+        </div>
+        <div class="card-body p-3 p-sm-4">
+          <p class="small text-secondary mb-3">
+            Complete o listener de submissão do formulário, impedindo recarregamento, higienizando o campo e serializando o objeto para JSON:
+          </p>
+          <div class="bg-dark text-light p-3 rounded-3 font-monospace small ide-code-block">
+            <div>formulario.addEventListener("<input type="text" id="c1_evento" class="input-code" placeholder="evento">", function (event) {</div>
+            <div class="ps-3 ps-sm-4">event.<input type="text" id="c1_prevent" class="input-code" style="width:145px" placeholder="metodo()">;</div>
+            <div class="ps-3 ps-sm-4">const titulo = campoTitulo.value.<input type="text" id="c1_trim" class="input-code" placeholder="metodo()">;</div>
+            <div class="ps-3 ps-sm-4">if (titulo === "") {</div>
+            <div class="ps-4 ps-sm-5">campoTitulo.classList.<input type="text" id="c1_add" class="input-code" style="width:75px" placeholder="metodo">("is-invalid");</div>
+            <div class="ps-4 ps-sm-5">return;</div>
+            <div class="ps-3 ps-sm-4">}</div>
+            <div class="ps-3 ps-sm-4">const demanda = { titulo };</div>
+            <div class="ps-3 ps-sm-4">const json = <input type="text" id="c1_json" class="input-code" style="width:150px" placeholder="Objeto.metodo">(demanda);</div>
+            <div>});</div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3 mt-3">
+            <button class="btn btn-primary btn-sm px-3 fw-semibold py-2" onclick="corrigirPraticoP2(1)">
+              Validar Nível 1
+            </button>
+            <div id="msgPratico1" class="small fw-bold d-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prático Nível 2: Aula 06 -->
+      <div class="card border-0 shadow-sm mb-3 mb-md-4 ide-card">
+        <div class="card-header bg-dark d-flex justify-content-between align-items-center py-2 px-3 border-bottom border-secondary">
+          <h5 class="h6 mb-0 fw-bold text-white text-truncate">Nível 2 (Aula 06) — Configuração do tsconfig.json e Express</h5>
+          <span id="badgePratico2" class="badge bg-secondary flex-shrink-0 ms-2">Pendente</span>
+        </div>
+        <div class="card-body p-3 p-sm-4">
+          <p class="small text-secondary mb-3">
+            Complete o arquivo <code>tsconfig.json</code> e a tipagem das rotas em TypeScript:
+          </p>
+          <div class="bg-dark text-light p-3 rounded-3 font-monospace small ide-code-block">
+            <div class="text-info">// compilerOptions no tsconfig.json</div>
+            <div>"compilerOptions": {</div>
+            <div class="ps-3 ps-sm-4">"<input type="text" id="c2_root" class="input-code" placeholder="diretorioRaiz">": "src",</div>
+            <div class="ps-3 ps-sm-4">"<input type="text" id="c2_out" class="input-code" placeholder="diretorioSaida">": "lib",</div>
+            <div class="ps-3 ps-sm-4">"<input type="text" id="c2_any" class="input-code" style="width:140px" placeholder="regraAny">: true</div>
+            <div>}</div>
+            <div class="text-info mt-2">// src/server.ts</div>
+            <div>app.get("/", (req: <input type="text" id="c2_req" class="input-code" placeholder="TipoReq">, res: <input type="text" id="c2_res" class="input-code" placeholder="TipoRes">) => {</div>
+            <div class="ps-3 ps-sm-4">res.send("Servidor funcionando!");</div>
+            <div>});</div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3 mt-3">
+            <button class="btn btn-primary btn-sm px-3 fw-semibold py-2" onclick="corrigirPraticoP2(2)">
+              Validar Nível 2
+            </button>
+            <div id="msgPratico2" class="small fw-bold d-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prático Nível 3: Aula 07 -->
+      <div class="card border-0 shadow-sm mb-3 mb-md-4 ide-card">
+        <div class="card-header bg-dark d-flex justify-content-between align-items-center py-2 px-3 border-bottom border-secondary">
+          <h5 class="h6 mb-0 fw-bold text-white text-truncate">Nível 3 (Aula 07) — API REST Completa no Express</h5>
+          <span id="badgePratico3" class="badge bg-secondary flex-shrink-0 ms-2">Pendente</span>
+        </div>
+        <div class="card-body p-3 p-sm-4">
+          <p class="small text-secondary mb-3">
+            Complete a API Express preenchendo o middleware, query, params, body, códigos HTTP e inativação lógica:
+          </p>
+          <div class="bg-dark text-light p-3 rounded-3 font-monospace small ide-code-block">
+            <div>const app = express();</div>
+            <div>app.use(express.<input type="text" id="c3_json" class="input-code" placeholder="metodo()">);</div>
+            <br>
+            <div>app.get("/musicas", (req, res) => {</div>
+            <div class="ps-3 ps-sm-4">const { genero, situacao } = req.<input type="text" id="c3_query" class="input-code" placeholder="objeto">;</div>
+            <div class="ps-3 ps-sm-4">let resultado = musicas;</div>
+            <div class="ps-3 ps-sm-4">if (genero) resultado = resultado.filter(m => m.genero === genero);</div>
+            <div class="ps-3 ps-sm-4">if (situacao) resultado = resultado.filter(m => m.situacao === situacao);</div>
+            <div class="ps-3 ps-sm-4">return res.status(200).json(resultado);</div>
+            <div>});</div>
+            <br>
+            <div>app.get("/musicas/:id", (req, res) => {</div>
+            <div class="ps-3 ps-sm-4">const id = <input type="text" id="c3_num" class="input-code" placeholder="Funcao">(req.<input type="text" id="c3_params" class="input-code" placeholder="objeto">.id);</div>
+            <div class="ps-3 ps-sm-4">const musica = musicas.find(m => m.id === id);</div>
+            <div class="ps-3 ps-sm-4">if (!musica) return res.status(<input type="text" id="c3_404" class="input-code" style="width:65px" placeholder="status">).json({ mensagem: "Música não encontrada." });</div>
+            <div class="ps-3 ps-sm-4">return res.status(200).json(musica);</div>
+            <div>});</div>
+            <br>
+            <div>app.post("/musicas", (req, res) => {</div>
+            <div class="ps-3 ps-sm-4">const { titulo, artista, genero, anoLancamento, duracao } = req.<input type="text" id="c3_body" class="input-code" placeholder="objeto">;</div>
+            <div class="ps-3 ps-sm-4">if (!titulo || !artista || !genero || !anoLancamento || !duracao) {</div>
+            <div class="ps-4 ps-sm-5">return res.status(<input type="text" id="c3_400" class="input-code" style="width:65px" placeholder="status">).json({ mensagem: "Campos obrigatórios ausentes." });</div>
+            <div class="ps-3 ps-sm-4">}</div>
+            <div class="ps-3 ps-sm-4">const nova = { id: proximoId++, titulo, artista, genero, anoLancamento, duracao, situacao: "<input type="text" id="c3_ativa" class="input-code" style="width:80px" placeholder="statusInicial">" };</div>
+            <div class="ps-3 ps-sm-4">musicas.push(nova);</div>
+            <div class="ps-3 ps-sm-4">return res.status(<input type="text" id="c3_201" class="input-code" style="width:65px" placeholder="status">).json(nova);</div>
+            <div>});</div>
+            <br>
+            <div>app.delete("/musicas/:id", (req, res) => {</div>
+            <div class="ps-3 ps-sm-4">const id = Number(req.params.id);</div>
+            <div class="ps-3 ps-sm-4">const musica = musicas.find(m => m.id === id);</div>
+            <div class="ps-3 ps-sm-4">if (!musica) return res.status(404).json({ mensagem: "Música não encontrada." });</div>
+            <div class="ps-3 ps-sm-4">musica.situacao = "<input type="text" id="c3_inativa" class="input-code" style="width:80px" placeholder="novoStatus">";</div>
+            <div class="ps-3 ps-sm-4">return res.status(200).json({ mensagem: "Música inativada com sucesso.", musica });</div>
+            <div>});</div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3 mt-3">
+            <button class="btn btn-primary btn-sm px-3 fw-semibold py-2" onclick="corrigirPraticoP2(3)">
+              Validar Nível 3
+            </button>
+            <div id="msgPratico3" class="small fw-bold d-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prático Nível 4: Aula 08 -->
+      <div class="card border-0 shadow-sm mb-3 mb-md-4 ide-card">
+        <div class="card-header bg-dark d-flex justify-content-between align-items-center py-2 px-3 border-bottom border-secondary">
+          <h5 class="h6 mb-0 fw-bold text-white text-truncate">Nível 4 (Aula 08) — Fetch e Renderização Dinâmica</h5>
+          <span id="badgePratico4" class="badge bg-secondary flex-shrink-0 ms-2">Pendente</span>
+        </div>
+        <div class="card-body p-3 p-sm-4">
+          <p class="small text-secondary mb-3">
+            Complete a chamada com <code>fetch</code> e a limpeza do container antes da iteração:
+          </p>
+          <div class="bg-dark text-light p-3 rounded-3 font-monospace small ide-code-block">
+            <div class="text-info">// api.js</div>
+            <div>async function cadastrarMusicaApi(musica) {</div>
+            <div class="ps-3 ps-sm-4">const resposta = <input type="text" id="c4_await" class="input-code" style="width:75px" placeholder="keyword"> fetch(API_BASE_URL + "/musicas", {</div>
+            <div class="ps-4 ps-sm-5">method: "<input type="text" id="c4_post" class="input-code" style="width:75px" placeholder="VERBO">",</div>
+            <div class="ps-4 ps-sm-5">headers: { "Content-Type": "<input type="text" id="c4_type" class="input-code" style="width:160px" placeholder="mime-type">" },</div>
+            <div class="ps-4 ps-sm-5">body: JSON.stringify(musica)</div>
+            <div class="ps-3 ps-sm-4">});</div>
+            <div class="ps-3 ps-sm-4">const dados = await resposta.<input type="text" id="c4_json" class="input-code" style="width:80px" placeholder="metodo()">;</div>
+            <div class="ps-3 ps-sm-4">if (!resposta.<input type="text" id="c4_ok" class="input-code" style="width:55px" placeholder="prop">) throw new Error(dados.mensagem);</div>
+            <div class="ps-3 ps-sm-4">return dados;</div>
+            <div>}</div>
+            <div class="text-info mt-2">// renderização</div>
+            <div>function renderizarTabela(lista) {</div>
+            <div class="ps-3 ps-sm-4">const tabela = document.getElementById("tabelaMusicas");</div>
+            <div class="ps-3 ps-sm-4">tabela.<input type="text" id="c4_inner" class="input-code" style="width:110px" placeholder="propriedade"> = "";</div>
+            <div class="ps-3 ps-sm-4">lista.forEach(item => { tabela.innerHTML += `&lt;tr&gt;&lt;td&gt;${item.titulo}&lt;/td&gt;&lt;/tr&gt;`; });</div>
+            <div>}</div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3 mt-3">
+            <button class="btn btn-primary btn-sm px-3 fw-semibold py-2" onclick="corrigirPraticoP2(4)">
+              Validar Nível 4
+            </button>
+            <div id="msgPratico4" class="small fw-bold d-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-light py-4 mt-4 mt-md-5 border-top border-secondary border-opacity-25">
+    <div class="container px-3 px-sm-4 text-center small">
+      <div class="fw-bold text-white mb-1">Revisão Teórica P2 — Introdução às Tecnologias Web</div>
+      <p class="text-secondary mb-0" style="font-size: 0.82rem;">Pontifícia Universidade Católica de Campinas (PUC-Campinas)</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lógica da Aplicação -->
+  <script src="script.js" defer></script>
+</body>
+</html>

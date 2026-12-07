@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Teórico P2 — Questões Variadas</title>
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --border: #EAECEF;
+      --border-strong: #D5D9E0;
+      --text: #1D1D1F;
+      --text-sec: #6E6E73;
+      --optical-black: #141416;
+      --blue: #0066CC;
+      --blue-hover: #0052A3;
+      --badge-bg: #F0F4F8;
+      --ok-bg: #ECFDF3;
+      --ok-border: #A6F4C5;
+      --ok-text: #067647;
+      --err-bg: #FEF3F2;
+      --err-border: #FECDCA;
+      --err-text: #B42318;
+      --radius-card: 22px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header-glass {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--optical-black);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--badge-bg);
+      color: var(--optical-black);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 26px 20px 64px 20px;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--optical-black);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-sec);
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      width: 0%;
+      transition: width 220ms var(--ease);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: all 180ms var(--ease);
+    }
+
+    .filter-btn + .filter-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 25%;
+      height: 50%;
+      width: 1px;
+      background: #E5E7EB;
+    }
+
+    .filter-btn.active {
+      background: var(--optical-black);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 180ms var(--ease);
+    }
+
+    .btn:hover {
+      background: var(--bg);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .btn-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-type {
+      background: var(--bg);
+      color: var(--text-sec);
+      border: 1px solid var(--border);
+    }
+
+    .q-title {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--optical-black);
+      line-height: 1.45;
+    }
+
+    .vf-box {
+      list-style: none;
+      margin: 0 0 12px 0;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+    }
+
+    .vf-box li {
+      margin-bottom: 8px;
+      padding-left: 34px;
+      text-indent: -34px;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .vf-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-lead-out {
+      margin: 0 0 10px 0;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .opts-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      min-height: 44px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 160ms var(--ease);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--badge-bg);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    textarea.essay-input {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-inner);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--surface);
+      resize: vertical;
+    }
+
+    textarea.essay-input:focus {
+      outline: 2px solid var(--blue);
+      border-color: transparent;
+    }
+
+    .pair-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1fr minmax(180px, 240px);
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      font-size: 14px;
+    }
+
+    select.pair-select {
+      min-height: 42px;
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    select.pair-select.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    select.pair-select.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 600;
+    }
+
+    .kw-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .kw-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+    }
+
+    .kw-tag.hit {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .kw-tag.miss {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      text-align: center;
+      color: var(--text-sec);
+    }
+
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 24px; }
+      .q-card { padding: 16px; }
+      .pair-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-glass">
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">Treino Teórico P2 · Sistemas Operacionais</div>
+        <div class="brand-sub">Discursivas, Ordenação, Relacione, Múltipla Escolha e V/F</div>
+      </div>
+      <div class="stats-row">
+        <span id="stat-progress" class="pill-stat">0 / 16 concluídas</span>
+        <span id="stat-score" class="pill-stat">0 acertos (0%)</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Simulado Teórico em 5 Formatos.</h1>
+      <p>Questões escritas, ordenação de etapas, associação de conceitos, múltipla escolha equilibrada e verdadeiro ou falso no estilo da prova.</p>
+    </section>
+
+    <section class="controls-card">
+      <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+      <div class="toolbar">
+        <div class="pill-group" role="group" aria-label="Filtrar por aula">
+          <button class="filter-btn active" data-lesson="all">Todas (16)</button>
+          <button class="filter-btn" data-lesson="Aula 07">Aula 07 (4)</button>
+          <button class="filter-btn" data-lesson="Aula 08">Aula 08 (4)</button>
+          <button class="filter-btn" data-lesson="Aula 09">Aula 09 (4)</button>
+          <button class="filter-btn" data-lesson="Aula 10">Aula 10 (4)</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-only-wrong" class="btn">Revisar só as que errei</button>
+          <button id="btn-reset" class="btn btn-primary">Embaralhar e Refazer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz-list" class="q-list"></section>
+  </main>
+
+  <script>
+    const typeLabels = {
+      essay: "Resposta Escrita",
+      order: "Ordenação",
+      match: "Relacione",
+      mc: "Múltipla Escolha",
+      vf: "Verdadeiro ou Falso"
+    };
+
+    const baseQuestions = [
+      // AULA 07 (4)
+      {
+        id: 1,
+        type: "essay",
+        lesson: "Aula 07",
+        q: "Explique e diferencie os modos de acesso de Entrada/Saída programada (polling), Entrada/Saída guiada por interrupção e Acesso Direto à Memória (DMA) quanto ao uso da CPU.",
+        keywords: [
+          { label: "espera ocupada / status", regex: /espera|ocupad|loop|status|consult/i },
+          { label: "interrupção / avisa CPU", regex: /interrup|avisa|sinaliz|outras tarefas/i },
+          { label: "DMA direto na memória", regex: /direto|ram|mem[oó]ria|controlador|cycle/i }
+        ],
+        modelAnswer: "Na E/S programada (polling), a CPU consulta o registrador de status em loop (espera ocupada), desperdiçando ciclos em dispositivos lentos. Na E/S por interrupção, a CPU inicia a operação e executa outras tarefas até o dispositivo avisá-la ao concluir. No DMA, um controlador transfere blocos diretamente entre o dispositivo e a RAM (cycle stealing), interrompendo a CPU apenas ao final."
+      },
+      {
+        id: 2,
+        type: "order",
+        lesson: "Aula 07",
+        q: "Ordene sequencialmente (1º ao 3º) as etapas necessárias para preparar um disco novo para armazenar arquivos:",
+        scale: ["1º", "2º", "3º"],
+        items: [
+          { text: "Particionamento (dividir o disco em regiões lógicas independentes).", ans: "2º" },
+          { text: "Formatação lógica (criar sistema de arquivos, metadados e diretórios).", ans: "3º" },
+          { text: "Formatação física de baixo nível (dividir em trilhas e setores com ECC).", ans: "1º" }
+        ],
+        exp: "Primeiro ocorre a formatação física (setores de baixo nível), depois o particionamento (regiões/discos lógicos) e por último a formatação lógica (criação do sistema de arquivos dentro da partição)."
+      },
+      {
+        id: 3,
+        type: "match",
+        lesson: "Aula 07",
+        q: "Relacione cada definição ou situação ao conceito correspondente de Entrada/Saída e Arquivos:",
+        choices: [
+          "Interrupção Mascarável",
+          "Interrupção Não Mascarável",
+          "Driver de Dispositivo",
+          "Escrita no Diretório (.)"
+        ],
+        items: [
+          { text: "Pode ser temporariamente adiada durante região crítica (ex: teclado ou disco).", ans: "Interrupção Mascarável" },
+          { text: "Nunca pode ser desabilitada (ex: falha de hardware, paridade ou energia).", ans: "Interrupção Não Mascarável" },
+          { text: "Camada do kernel que abstrai controladores; sem ela o dispositivo não opera.", ans: "Driver de Dispositivo" },
+          { text: "Permissão exigida para criar (mkdir) ou apagar (rm) um arquivo em Linux.", ans: "Escrita no Diretório (.)" }
+        ],
+        exp: "Eventos normais de E/S usam interrupções mascaráveis; falhas graves usam não mascaráveis; drivers encapsulam controladores no kernel; e criar/remover entradas exige escrita (w) e execução (x) no diretório."
+      },
+      {
+        id: 4,
+        type: "mc",
+        lesson: "Aula 07",
+        q: "Um usuário tenta executar os comandos rm arquivo.txt e cat origem.txt > destino.txt em um diretório Linux. Sobre a verificação de permissões pelo sistema, assinale a alternativa correta:",
+        opts: [
+          "O comando rm exige permissão de escrita no arquivo alvo.",
+          "O comando rm exige permissão de leitura no arquivo alvo.",
+          "O comando rm exige escrita e execução no diretório pai.",
+          "O shell sempre lê origem.txt antes de abrir destino.txt.",
+          "O redirecionamento ignora permissões de escrita em destino.txt."
+        ],
+        ans: 2,
+        exp: "Remover ou criar arquivos altera a lista de entradas do diretório, exigindo escrita (w) e execução (x) no diretório pai; em cat origem.txt > destino.txt, o shell abre e trunca destino.txt antes de ler origem.txt."
+      },
+
+      // AULA 08 (4)
+      {
+        id: 5,
+        type: "essay",
+        lesson: "Aula 08",
+        q: "Explique o que é swapping e por que ele é um fator limitante no desempenho do sistema. Se swapping atrapalha o desempenho, por que ainda é utilizado?",
+        keywords: [
+          { label: "RAM ↔ disco / secundário", regex: /disco|secund[aá]ri|ssd|backing|troca|mover/i },
+          { label: "lentidão / thrashing", regex: /lent|desempenho|thrashing|tempo|transfer/i },
+          { label: "multiprogramação / mais processos", regex: /multiprograma|mais processos|caberiam|falta de mem/i }
+        ],
+        modelAnswer: "Swapping é a técnica de mover processos ou dados entre a RAM e o armazenamento secundário. Ele limita o desempenho porque acessar disco/SSD é muito mais lento que acessar a RAM (podendo causar thrashing). Mesmo assim é usado porque permite rodar mais processos do que caberiam juntos na memória física, elevando o grau de multiprogramação."
+      },
+      {
+        id: 6,
+        type: "match",
+        lesson: "Aula 08",
+        q: "Relacione cada descrição à estratégia de alocação ou técnica de gerenciamento de memória correspondente:",
+        choices: [
+          "First-fit",
+          "Best-fit",
+          "Worst-fit",
+          "Compactação"
+        ],
+        items: [
+          { text: "Aloca na primeira brecha grande o suficiente; costuma parar cedo na busca.", ans: "First-fit" },
+          { text: "Aloca na menor brecha suficiente; reduz sobra imediata, mas cria buracos minúsculos.", ans: "Best-fit" },
+          { text: "Aloca na maior brecha disponível; tenta deixar sobras grandes para novas alocações.", ans: "Worst-fit" },
+          { text: "Reordena a memória para unir blocos livres e reduzir fragmentação externa (exige relocação dinâmica).", ans: "Compactação" }
+        ],
+        exp: "First-fit e Best-fit superam Worst-fit em velocidade e aproveitamento de memória. A compactação combate fragmentação externa, mas só funciona quando o vínculo ocorre em tempo de execução."
+      },
+      {
+        id: 7,
+        type: "mc",
+        lesson: "Aula 08",
+        q: "Na proteção de memória por hardware com registradores de base (relocação) e limite, como a MMU avalia um endereço lógico gerado por um processo em modo usuário?",
+        opts: [
+          "Aceita endereços iguais ao limite e subtrai a base.",
+          "Aceita apenas se menor que o limite e soma a base.",
+          "Envia o endereço ao disco se passar do limite.",
+          "Permite ao usuário alterar o limite sem privilégios.",
+          "Soma a base apenas quando o vínculo é estático."
+        ],
+        ans: 1,
+        exp: "O hardware checa estritamente endereço_lógico < limite (se for igual ou maior, dispara trap ao SO) e soma o registrador de relocação/base para obter o endereço físico."
+      },
+      {
+        id: 8,
+        type: "vf",
+        lesson: "Aula 08",
+        q: "Sobre os conceitos teóricos vistos em sala de aula sobre vinculação de endereços, carga dinâmica e fragmentação, assinale as afirmações com V para verdadeiro e F para falso:",
+        statements: [
+          "Quando a vinculação ocorre em tempo de compilação ou carga, os endereços lógicos e físicos são idênticos.",
+          "No loading dinâmico, todas as rotinas do programa precisam estar carregadas na RAM antes do início da execução.",
+          "A fragmentação interna ocorre quando a memória já alocada ao processo é maior do que o necessário, deixando sobra inutilizada.",
+          "Na linkagem dinâmica, bibliotecas compartilhadas usam um stub e têm sua ligação adiada até o tempo de execução."
+        ],
+        tail: "A alternativa que contém a combinação correta de classificação para essas afirmações é:",
+        opts: [
+          "V - F - V - V",
+          "F - F - V - V",
+          "V - V - F - V",
+          "V - F - F - V",
+          "F - V - V - F"
+        ],
+        ans: 0,
+        exp: "(1) V: lógico e físico só diferem em tempo de execução. (2) F: no loading dinâmico, a rotina só vai para a memória quando é chamada. (3) V: definição de fragmentação interna. (4) V: bibliotecas compartilhadas (DLLs/shared objects)."
+      },
+
+      // AULA 09 (4)
+      {
+        id: 9,
+        type: "essay",
+        lesson: "Aula 09",
+        q: "Descreva como dois processos separados podem compartilhar um espaço de memória em comum utilizando paginação simples.",
+        keywords: [
+          { label: "tabelas de páginas próprias", regex: /tabela/i },
+          { label: "mesmo frame físico", regex: /mesmo\s*(frame|quadro)|mesma\s*regi[aã]o\s*f[ií]sica/i },
+          { label: "permissões / somente leitura", regex: /permiss|leitura|reentrante|libc/i }
+        ],
+        modelAnswer: "Cada processo mantém sua própria tabela de páginas, mas o sistema operacional faz entradas das duas tabelas apontarem para o mesmo frame físico na memória principal (mesmo usando endereços virtuais diferentes). Para segurança, o SO configura os bits de proteção compatíveis, como somente leitura para código compartilhado (ex: libc) ou leitura/escrita para memória compartilhada."
+      },
+      {
+        id: 10,
+        type: "order",
+        lesson: "Aula 09",
+        q: "Classifique os dispositivos pelo tempo de acesso (1 = Mais Lento até 5 = Mais Rápido). Atenção: itens podem empatar no mesmo nível!",
+        scale: ["1 (Mais Lento)", "2", "3", "4", "5 (Mais Rápido)"],
+        items: [
+          { text: "Disco Rígido (HD)", ans: "1 (Mais Lento)" },
+          { text: "Memória RAM", ans: "3" },
+          { text: "Tabela de Páginas", ans: "3" },
+          { text: "TLB", ans: "4" },
+          { text: "Disco SSD", ans: "2" },
+          { text: "Registradores da CPU", ans: "5 (Mais Rápido)" }
+        ],
+        exp: "A Tabela de Páginas fica armazenada na Memória RAM, empatando com ela no nível 3. A ordem completa é: HD (1) < SSD (2) < RAM = Tabela de Páginas (3) < TLB (4) < Registradores da CPU (5)."
+      },
+      {
+        id: 11,
+        type: "mc",
+        lesson: "Aula 09",
+        q: "Sem a TLB, qualquer acesso a dado na memória principal em um sistema paginado exige dois acessos à RAM. Como a TLB e o uso de ASIDs resolvem esse gargalo?",
+        opts: [
+          "Armazenam toda a memória virtual do processo em disco.",
+          "Fazem busca paralela das traduções e identificam processos.",
+          "Substituem o registrador PTBR e eliminam a tabela de páginas.",
+          "Impedem trocas de contexto entre processos na CPU.",
+          "Duplicam cada frame físico em duas páginas virtuais."
+        ],
+        ans: 1,
+        exp: "A TLB é uma memória associativa de busca paralela (retorna o frame sem ir à RAM no hit). Os ASIDs identificam o processo dono de cada linha da TLB, evitando ter de limpá-la após cada troca de contexto."
+      },
+      {
+        id: 12,
+        type: "vf",
+        lesson: "Aula 09",
+        q: "Sobre os conceitos teóricos vistos em sala de aula sobre paginação simples e fragmentação, assinale as seguintes afirmações com V para verdadeiro e F para falso:",
+        statements: [
+          "A paginação elimina a fragmentação externa ao permitir que o espaço físico de um processo seja não contíguo.",
+          "Em média, um processo paginado sofre uma fragmentação interna de meio frame na sua última página.",
+          "Usar frames muito pequenos reduz o tamanho da tabela de páginas na memória principal.",
+          "O registrador PTBR aponta para a tabela de páginas e o PTLR indica o tamanho dela."
+        ],
+        tail: "A alternativa que contém a combinação correta de classificação para essas afirmações é:",
+        opts: [
+          "V - V - V - F",
+          "F - V - F - V",
+          "V - F - F - V",
+          "V - V - F - V",
+          "F - F - V - V"
+        ],
+        ans: 3,
+        exp: "(1) V: páginas podem ir para quaisquer frames livres. (2) V: pior caso é 1 frame - 1 byte; média é 1/2 frame. (3) F: frames menores geram mais frames e tabelas de páginas maiores. (4) V: PTBR (base) e PTLR (comprimento)."
+      },
+
+      // AULA 10 (4)
+      {
+        id: 13,
+        type: "essay",
+        lesson: "Aula 10",
+        q: "Explique o que é Copy-on-Write (COW) e por que ele torna a criação de processos com fork() mais eficiente.",
+        keywords: [
+          { label: "pai e filho compartilham", regex: /pai|filho|compartilh/i },
+          { label: "cópia só na escrita/modificação", regex: /modific|escrit|escrev|altera|copia/i },
+          { label: "economiza RAM / evita cópia", regex: /econom|r[aá]pid|exec|desnecess/i }
+        ],
+        modelAnswer: "No Copy-on-Write (COW), após o fork(), pai e filho compartilham inicialmente as mesmas páginas físicas na RAM em vez de duplicar todo o espaço de endereçamento na hora. Uma nova cópia só é alocada para a página específica que algum dos processos tentar modificar, economizando memória e tempo (especialmente quando o filho chama exec() em seguida)."
+      },
+      {
+        id: 14,
+        type: "order",
+        lesson: "Aula 10",
+        q: "Ordene na sequência correta (1º ao 6º) os passos do tratamento de um Page Fault válido quando há um frame livre disponível:",
+        scale: ["1º", "2º", "3º", "4º", "5º", "6º"],
+        items: [
+          { text: "O SO reserva um frame livre e solicita a leitura da página do disco (processo fica bloqueado).", ans: "3º" },
+          { text: "A MMU detecta a página ausente (bit V=0 / inválido) e gera uma exceção (trap) ao kernel.", ans: "1º" },
+          { text: "O processo volta ao estado pronto e reinicia a instrução que causou a falta.", ans: "6º" },
+          { text: "O kernel verifica se o endereço pertence ao processo e se o acesso é permitido.", ans: "2º" },
+          { text: "Ao terminar a leitura, o SO atualiza a tabela de páginas com o frame e marca válido (V=1).", ans: "5º" },
+          { text: "Enquanto aguarda a E/S do disco, outro processo pronto pode utilizar a CPU.", ans: "4º" }
+        ],
+        exp: "Ordem: (1) trap da MMU → (2) SO valida endereço/permissão → (3) reserva frame e pede leitura do disco bloqueando o processo → (4) outro processo usa a CPU durante a E/S → (5) leitura termina, tabela é atualizada com V=1 → (6) processo volta a pronto e reinicia a instrução."
+      },
+      {
+        id: 15,
+        type: "match",
+        lesson: "Aula 10",
+        q: "Relacione cada definição ao mecanismo correspondente de Memória Virtual e Paginação sob Demanda:",
+        choices: [
+          "zero-fill-on-demand",
+          "Espaço Esparso",
+          "Bit de Validade Inválido (i)",
+          "vfork()"
+        ],
+        items: [
+          { text: "Limpar o conteúdo de um frame livre antes de realocá-lo para impedir leitura de dados antigos.", ans: "zero-fill-on-demand" },
+          { text: "Brecha entre pilha e heap que não exige memória física até que as estruturas cresçam.", ans: "Espaço Esparso" },
+          { text: "Sinaliza na tabela de páginas que a página não está residente na RAM ou é ilegal.", ans: "Bit de Validade Inválido (i)" },
+          { text: "Variação que suspende o pai e faz o filho usar o espaço dele; ideal quando chama exec().", ans: "vfork()" }
+        ],
+        exp: "Todos esses conceitos são cobrados diretamente nos conceitos de paginação sob demanda: zero-fill-on-demand garante segurança; espaço esparso economiza frames; bit 'i' dispara Page Fault; e vfork() evita cópia imediata antes de exec()."
+      },
+      {
+        id: 16,
+        type: "vf",
+        lesson: "Aula 10",
+        q: "Sobre os conceitos teóricos vistos em sala de aula sobre memória virtual e desempenho da paginação sob demanda, assinale as afirmações com V para verdadeiro e F para falso:",
+        statements: [
+          "Na memória virtual, o espaço de endereçamento lógico pode ser muito maior que a memória física disponível.",
+          "Na paginação sob demanda pura, o processo inicia com zero páginas carregadas na memória RAM.",
+          "Mesmo pequenas taxas de Page Fault degradam fortemente o tempo médio de acesso (EAT) devido à lentidão do disco.",
+          "Ao ocorrer um Page Fault válido, o hardware da MMU busca a página diretamente no disco sem acionar o sistema operacional."
+        ],
+        tail: "A alternativa que contém a combinação correta de classificação para essas afirmações é:",
+        opts: [
+          "V - V - V - F",
+          "V - F - V - V",
+          "F - V - V - F",
+          "V - V - F - V",
+          "F - F - V - V"
+        ],
+        ans: 0,
+        exp: "(1) V: separação lógico/físico. (2) V: cada página gera falta no primeiro uso. (3) V: disco opera em milissegundos contra nanossegundos da RAM. (4) F: a MMU dispara trap para o SO tratar o Page Fault."
+      }
+    ];
+
+    let activeLesson = "all";
+    let onlyWrong = false;
+    let questionsOrder = [...baseQuestions];
+    // state[id] = { status: 'ok' | 'wrong', value: ... , essayFeedback?: ... }
+    let qState = {};
+
+    const listEl = document.getElementById("quiz-list");
+    const statProgress = document.getElementById("stat-progress");
+    const statScore = document.getElementById("stat-score");
+    const progressBar = document.getElementById("progress-bar");
+
+    function updateHeaderStats() {
+      const total = baseQuestions.length;
+      const done = Object.keys(qState).length;
+      const hits = Object.values(qState).filter((s) => s.status === "ok").length;
+      const pct = done ? Math.round((hits / done) * 100) : 0;
+
+      statProgress.textContent = `${done} / ${total} concluídas`;
+      statScore.textContent = `${hits} acertos (${pct}%)`;
+      progressBar.style.width = `${(done / total) * 100}%`;
+    }
+
+    function renderQuiz() {
+      updateHeaderStats();
+      listEl.innerHTML = "";
+
+      const filtered = questionsOrder.filter((q) => {
+        if (activeLesson !== "all" && q.lesson !== activeLesson) return false;
+        if (onlyWrong) return qState[q.id] && qState[q.id].status === "wrong";
+        return true;
+      });
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = onlyWrong
+          ? "Nenhuma questão errada ou marcada para revisar neste filtro."
+          : "Nenhuma questão encontrada.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const badgeRow = document.createElement("div");
+        badgeRow.className = "badge-row";
+        const bLesson = document.createElement("span");
+        bLesson.className = "badge";
+        bLesson.textContent = `${item.lesson} · Questão ${idx + 1}`;
+        const bType = document.createElement("span");
+        bType.className = "badge badge-type";
+        bType.textContent = typeLabels[item.type];
+        badgeRow.appendChild(bLesson);
+        badgeRow.appendChild(bType);
+        card.appendChild(badgeRow);
+
+        const title = document.createElement("h2");
+        title.className = "q-title";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        if (item.type === "essay") {
+          renderEssay(card, item);
+        } else if (item.type === "order" || item.type === "match") {
+          renderPairs(card, item);
+        } else {
+          renderChoice(card, item);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderEssay(card, item) {
+      const saved = qState[item.id];
+      const ta = document.createElement("textarea");
+      ta.className = "essay-input";
+      ta.placeholder = "Escreva sua resposta com suas palavras (use os termos técnicos principais)...";
+      ta.value = saved && saved.draft ? saved.draft : "";
+      card.appendChild(ta);
+
+      const btnRow = document.createElement("div");
+      btnRow.className = "btn-row";
+      btnRow.style.marginTop = "10px";
+
+      const btnEval = document.createElement("button");
+      btnEval.className = "btn btn-primary";
+      btnEval.textContent = "Avaliar resposta e ver gabarito";
+      btnRow.appendChild(btnEval);
+
+      const feedbackArea = document.createElement("div");
+
+      function showEssayEvaluation(text) {
+        feedbackArea.innerHTML = "";
+        const box = document.createElement("div");
+        box.className = "explain-box";
+
+        const kwTitle = document.createElement("div");
+        kwTitle.innerHTML = "<strong>Termos-chave detectados na sua resposta:</strong>";
+        box.appendChild(kwTitle);
+
+        const kwList = document.createElement("div");
+        kwList.className = "kw-list";
+        item.keywords.forEach((kw) => {
+          const span = document.createElement("span");
+          const matched = kw.regex.test(text);
+          span.className = "kw-tag " + (matched ? "hit" : "miss");
+          span.textContent = (matched ? "Presente: " : "Faltou: ") + kw.label;
+          kwList.appendChild(span);
+        });
+        box.appendChild(kwList);
+
+        const modelP = document.createElement("div");
+        modelP.style.marginTop = "8px";
+        modelP.innerHTML = `<strong>Resposta esperada:</strong> ${item.modelAnswer}`;
+        box.appendChild(modelP);
+
+        const selfRow = document.createElement("div");
+        selfRow.className = "btn-row";
+        selfRow.style.marginTop = "10px";
+
+        const bOk = document.createElement("button");
+        bOk.className = "btn btn-ok";
+        bOk.textContent = "Acertei a ideia";
+        bOk.addEventListener("click", () => {
+          qState[item.id] = { status: "ok", draft: ta.value, evaluated: true };
+          renderQuiz();
+        });
+
+        const bRev = document.createElement("button");
+        bRev.className = "btn btn-err";
+        bRev.textContent = "Preciso revisar";
+        bRev.addEventListener("click", () => {
+          qState[item.id] = { status: "wrong", draft: ta.value, evaluated: true };
+          renderQuiz();
+        });
+
+        selfRow.appendChild(bOk);
+        selfRow.appendChild(bRev);
+        box.appendChild(selfRow);
+        feedbackArea.appendChild(box);
+      }
+
+      btnEval.addEventListener("click", () => {
+        const currentText = ta.value;
+        if (!qState[item.id]) {
+          const hitCount = item.keywords.filter((k) => k.regex.test(currentText)).length;
+          qState[item.id] = {
+            status: hitCount >= 2 ? "ok" : "wrong",
+            draft: currentText,
+            evaluated: true
+          };
+        } else {
+          qState[item.id].draft = currentText;
+          qState[item.id].evaluated = true;
+        }
+        updateHeaderStats();
+        showEssayEvaluation(currentText);
+      });
+
+      card.appendChild(btnRow);
+      card.appendChild(feedbackArea);
+
+      if (saved && saved.evaluated) {
+        showEssayEvaluation(saved.draft || "");
+      }
+    }
+
+    function renderPairs(card, item) {
+      const saved = qState[item.id];
+      const options = item.type === "order" ? item.scale : item.choices;
+      const listDiv = document.createElement("div");
+      listDiv.className = "pair-list";
+
+      const selects = [];
+      item.items.forEach((row, rIdx) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "pair-row";
+
+        const txt = document.createElement("div");
+        txt.textContent = row.text;
+        rowEl.appendChild(txt);
+
+        const sel = document.createElement("select");
+        sel.className = "pair-select";
+        const def = document.createElement("option");
+        def.value = "";
+        def.textContent = "Selecione...";
+        sel.appendChild(def);
+
+        options.forEach((opt) => {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = opt;
+          sel.appendChild(o);
+        });
+
+        if (saved && saved.picks) {
+          sel.value = saved.picks[rIdx] || "";
+          sel.classList.add(sel.value === row.ans ? "ok" : "err");
+        }
+
+        selects.push(sel);
+        rowEl.appendChild(sel);
+        listDiv.appendChild(rowEl);
+      });
+
+      card.appendChild(listDiv);
+
+      const btnRow = document.createElement("div");
+      btnRow.className = "btn-row";
+      const btnCheck = document.createElement("button");
+      btnCheck.className = "btn btn-primary";
+      btnCheck.textContent = "Corrigir";
+      btnRow.appendChild(btnCheck);
+
+      if (saved) {
+        const pill = document.createElement("span");
+        pill.className = "pill-stat";
+        pill.textContent = `${saved.hits} / ${item.items.length} corretos`;
+        btnRow.appendChild(pill);
+      }
+
+      btnCheck.addEventListener("click", () => {
+        const picks = selects.map((s) => s.value);
+        let hits = 0;
+        item.items.forEach((row, i) => {
+          if (picks[i] === row.ans) hits++;
+        });
+        qState[item.id] = {
+          status: hits === item.items.length ? "ok" : "wrong",
+          picks,
+          hits
+        };
+        renderQuiz();
+      });
+
+      card.appendChild(btnRow);
+
+      if (saved) {
+        const exp = document.createElement("div");
+        exp.className = "explain-box";
+        exp.innerHTML = `<strong>${saved.status === "ok" ? "Tudo certo." : "Revise os itens em vermelho."}</strong> ${item.exp}`;
+        card.appendChild(exp);
+      }
+    }
+
+    function renderChoice(card, item) {
+      if (item.statements && item.statements.length) {
+        const ul = document.createElement("ul");
+        ul.className = "vf-box";
+        item.statements.forEach((st) => {
+          const li = document.createElement("li");
+          li.textContent = `(   ) ${st}`;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      if (item.tail) {
+        const tailEl = document.createElement("p");
+        tailEl.className = "q-lead-out";
+        tailEl.textContent = item.tail;
+        card.appendChild(tailEl);
+      }
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "opts-grid";
+      const saved = qState[item.id];
+      const letters = ["a)", "b)", "c)", "d)", "e)"];
+
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = `${letters[oIdx]} ${optText}`;
+        if (saved) {
+          btn.disabled = true;
+          if (oIdx === item.ans) btn.classList.add("correct");
+          else if (oIdx === saved.chosen) btn.classList.add("wrong");
+        }
+        btn.addEventListener("click", () => {
+          qState[item.id] = {
+            status: oIdx === item.ans ? "ok" : "wrong",
+            chosen: oIdx
+          };
+          renderQuiz();
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      card.appendChild(optsDiv);
+
+      if (saved) {
+        const exp = document.createElement("div");
+        exp.className = "explain-box";
+        exp.innerHTML = `<strong>${saved.status === "ok" ? "Correto." : "Incorreto."}</strong> ${item.exp}`;
+        card.appendChild(exp);
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLesson = btn.dataset.lesson;
+        renderQuiz();
+      });
+    });
+
+    const btnOnlyWrong = document.getElementById("btn-only-wrong");
+    btnOnlyWrong.addEventListener("click", () => {
+      onlyWrong = !onlyWrong;
+      btnOnlyWrong.classList.toggle("btn-primary", onlyWrong);
+      btnOnlyWrong.textContent = onlyWrong ? "Mostrar todas" : "Revisar só as que errei";
+      renderQuiz();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      qState = {};
+      onlyWrong = false;
+      btnOnlyWrong.classList.remove("btn-primary");
+      btnOnlyWrong.textContent = "Revisar só as que errei";
+      questionsOrder = [...baseQuestions].sort(() => Math.random() - 0.5);
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>

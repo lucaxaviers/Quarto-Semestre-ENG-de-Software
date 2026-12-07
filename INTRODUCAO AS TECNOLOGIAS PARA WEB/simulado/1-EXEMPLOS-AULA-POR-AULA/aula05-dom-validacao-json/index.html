@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport (Aula 04): faz o navegador usar a largura real do dispositivo móvel -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 05 — JavaScript, DOM e Validações de Formulários</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: aguarda todo o HTML/DOM ser construído antes de executar o script (Slide 07) -->
+  <script src="exemplo-aula05.js" defer></script>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Exemplo dos Slides: Sistema de Demandas (Aula 05)</h2>
+    <!-- Formulário sem action/method: controlado pelo JavaScript via event.preventDefault() -->
+    <form id="formDemanda">
+      <div class="campo">
+        <label for="tituloDemanda">Título da Demanda:</label>
+        <input type="text" id="tituloDemanda" placeholder="Ex: Corrigir login">
+        <div id="erroTituloDemanda" class="texto-erro"></div>
+      </div>
+      <div class="campo">
+        <label for="descricaoDemanda">Descrição (mínimo 10 caracteres):</label>
+        <input type="text" id="descricaoDemanda" placeholder="Ex: Falha ao acessar o sistema">
+        <div id="erroDescricaoDemanda" class="texto-erro"></div>
+      </div>
+      <div class="campo">
+        <label for="prioridadeDemanda">Prioridade:</label>
+        <select id="prioridadeDemanda">
+          <option value="baixa">Baixa</option>
+          <option value="alta">Alta</option>
+        </select>
+      </div>
+      <button type="submit">Salvar Demanda</button>
+    </form>
+    <h3>JSON Gerado (Pronto para envio futuro):</h3>
+    <pre id="saidaDemanda">// O JSON aparecerá aqui após envio válido...</pre>
+  </div>
+
+</body>
+</html>

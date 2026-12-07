@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulado Aula 05 — Validação de Formulário e JSON</title>
+  <!-- CSS Externo separado -->
+  <link rel="stylesheet" href="style.css">
+  <!-- JavaScript Externo com defer para aguardar a montagem do DOM -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Cadastro de Música — Validação e JSON</h2>
+    <p>Preencha os campos abaixo para testar a validação com flag e a geração do JSON formatado.</p>
+
+    <form id="formMusica">
+      <div class="campo">
+        <label for="tituloMusica">Título da Música:</label>
+        <input type="text" id="tituloMusica" placeholder="Ex: Bohemian Rhapsody">
+        <div id="erroTituloMusica" class="texto-erro"></div>
+      </div>
+
+      <div class="campo">
+        <label for="artistaMusica">Artista / Banda:</label>
+        <input type="text" id="artistaMusica" placeholder="Ex: Queen">
+        <div id="erroArtistaMusica" class="texto-erro"></div>
+      </div>
+
+      <div class="campo">
+        <label for="duracaoMusica">Duração (em segundos):</label>
+        <input type="number" id="duracaoMusica" placeholder="Ex: 354">
+        <div id="erroDuracaoMusica" class="texto-erro"></div>
+      </div>
+
+      <button type="submit" id="btnSalvarMusica">Salvar Música</button>
+    </form>
+
+    <h3>JSON Gerado:</h3>
+    <pre id="saidaExercicio1">// O JSON aparecerá aqui após o envio válido...</pre>
+  </div>
+
+</body>
+
+</html>

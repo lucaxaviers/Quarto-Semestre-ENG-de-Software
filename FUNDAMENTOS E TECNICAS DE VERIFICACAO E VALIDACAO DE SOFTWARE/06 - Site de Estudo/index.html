@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulados de V&amp;V</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: barra translúcida, coluna central de 980px, blocos cinza-claro sobre branco, azul só para ação e destaque. Tema único claro, a pedido. */
+:root{
+  --bg:#ffffff; --bg-alt:#f5f5f7; --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+  --blue:#0071e3; --blue-hover:#0062c4; --blue-soft:#eaf4ff; --on-blue:#ffffff;
+  --ok:#126e36; --ok-soft:#e6f5eb; --bad:#b80018; --bad-soft:#fdecee;
+  --glass:rgba(255,255,255,.78);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.022em;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--fg)}
+.links{display:flex;gap:4px}
+.links a{color:var(--fg);font-size:.875rem;padding:6px 12px;border-radius:99px}
+.links a:hover{background:var(--bg-alt);text-decoration:none}
+.links a[aria-current="page"]{background:var(--blue);color:var(--on-blue)}
+
+main{padding-block:40px 64px}
+.hero{text-align:center;padding-block:24px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.hero h1 span{color:var(--blue)}
+.lead{color:var(--muted);font-size:1.15rem;max-width:56ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.center{justify-content:center}
+.btn{font:500 1rem var(--font);border:1px solid var(--blue);border-radius:980px;padding:10px 22px;cursor:pointer;background:var(--blue);color:var(--on-blue);display:inline-block}
+.btn:hover{background:var(--blue-hover);border-color:var(--blue-hover);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.small{font-size:.875rem;padding:6px 14px}
+.btn:disabled{opacity:.4;cursor:default}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--bg-alt);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .n{color:var(--blue);font-weight:600;font-size:.875rem}
+.card p{color:var(--muted);font-size:.95rem}
+.card .row{margin-top:auto;padding-top:6px}
+.best{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.section{margin-top:48px;display:flex;flex-direction:column;gap:16px}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg-alt);padding:4px;border-radius:14px;width:fit-content;max-width:100%}
+.seg a,.seg button{font:500 .875rem var(--font);color:var(--fg);background:transparent;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.seg a:hover{text-decoration:none}
+.seg [aria-current="page"],.seg [aria-pressed="true"]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.14);color:var(--blue)}
+
+article{margin-top:28px;display:flex;flex-direction:column;gap:28px}
+article section{display:flex;flex-direction:column;gap:10px;min-width:0}
+article ul,article ol{margin:0;padding-left:22px;max-width:70ch}
+article li{margin-block:4px}
+article p{max-width:70ch}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg-alt);font-weight:600}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.9em;background:var(--bg-alt);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.flow{background:var(--bg-alt);border-radius:12px;padding:14px 16px;font-weight:500}
+.alert{background:var(--blue-soft);border-radius:18px;padding:20px 22px}
+.alert h3{color:var(--blue)}
+
+.quiz{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--bg-alt);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.question{font-size:1.35rem;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;font:400 1rem/1.45 var(--font);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt b{color:var(--blue);min-width:1.2em}
+.opt span{flex:1;min-width:0}
+.opt small{font-weight:600;white-space:nowrap}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok b,.opt.ok small{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad b,.opt.bad small{color:var(--bad)}
+.explain{background:var(--bg-alt);border-radius:14px;padding:16px 18px}
+.score{text-align:center;background:var(--bg-alt);border-radius:24px;padding:32px 20px}
+.score strong{display:block;font-size:clamp(3rem,12vw,5rem);line-height:1;color:var(--blue);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.meter{display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:.875rem;font-variant-numeric:tabular-nums}
+.review{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.tag{font-size:.8rem;font-weight:600}
+.tag.ok{color:var(--ok)}
+.tag.bad{color:var(--bad)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;padding-block:20px 32px}
+.paper{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.q{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.q ol{margin:0;padding-left:28px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.choice input{margin-top:5px;accent-color:var(--blue)}
+.choice span{flex:1;min-width:0}
+.choice:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.choice.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad{border-color:var(--bad);background:var(--bad-soft)}
+select,input[type=text],textarea{font:400 1rem var(--font);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:96px;resize:vertical}
+.assoc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
+.diagram{overflow-x:auto;background:var(--bg-alt);border-radius:14px}
+.diagram svg{display:block;width:100%;min-width:620px;height:auto}
+.diagram rect{fill:var(--bg);stroke:var(--blue);stroke-width:1.5}
+.diagram path{fill:none;stroke:var(--muted);stroke-width:1.4}
+.diagram text{fill:var(--fg);font:500 12px var(--font)}
+.diagram text.l{fill:var(--blue);font-size:11px}
+.diagram circle,.diagram marker path{fill:var(--fg);stroke:none}
+.diagram circle.ring{fill:none;stroke:var(--fg);stroke-width:1.5}
+.diagram.grande text{font-size:15px}
+.feedback{background:var(--bg-alt);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.feedback .seg{background:var(--line)}
+.ideia{background:var(--blue);color:#fff;border-radius:16px;padding:16px 20px;font-size:1.15rem;line-height:1.45}
+.analogia,.truque{border-radius:14px;padding:14px 18px;max-width:none!important}
+.analogia{background:var(--bg-alt)}
+.truque{background:var(--blue-soft)}
+.nota{color:var(--muted);font-size:.85rem}
+.formula{font-weight:700;font-size:1.1rem;color:var(--blue)}
+.cadeia{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cadeia span{background:var(--blue-soft);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}
+.cadeia span+span::before{content:"\2192";margin-right:10px;color:var(--blue)}
+.piramide{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.piramide div{border-radius:10px;padding:10px 12px;color:#fff;background:var(--blue);font-size:.9rem}
+.piramide div:nth-child(1){width:62%}
+.piramide div:nth-child(2){width:80%;background:#005bb5}
+.piramide div:nth-child(3){width:100%;background:#004585}
+.pega th:first-child{background:#e6f5eb;color:#126e36;width:50%}
+.pega th:last-child{background:#fdecee;color:#b80018}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px}
+.curvas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.curvas figure{margin:0;background:var(--bg-alt);border-radius:14px;padding:12px;text-align:center;font-size:.85rem}
+.curvas svg{width:100%;max-width:260px;height:auto}
+.cod{margin:0;background:var(--bg-alt);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.5}
+.cod code{background:none;padding:0;overflow-wrap:normal}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Estudo V&amp;V</a>
+    <div class="links">
+      <a href="#inicio" data-nav="inicio">Início</a>
+      <a href="#resumos" data-nav="resumos">Resumão</a>
+      <a href="#simulados" data-nav="simulados">Simulados</a>
+      <a href="#prova" data-nav="prova">Prova</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="v-inicio">
+    <header class="hero">
+      <h1>Verificação e Validação.<br><span>Aulas 10 a 15.</span></h1>
+      <p class="lead">Leia o resumo, faça o simulado e veja a explicação de cada resposta.</p>
+      <div class="row center">
+        <a class="btn" href="#simulados">Fazer simulado</a>
+        <a class="btn ghost" href="#prova">Como ele cobra</a>
+        <a class="btn ghost" href="#resumos">Ler o resumão</a>
+      </div>
+    </header>
+    <div class="grid" id="cards"></div>
+  </div>
+
+  <div id="v-resumos" hidden>
+    <h2>Resumão</h2>
+    <div class="seg" id="tabs" style="margin-top:16px"></div>
+    <p class="best local" hidden style="margin-top:12px"><a href="../08%20-%20Resumao%20P2/Resumao_P2.pdf">Abrir o resumão em PDF</a></p>
+
+<article data-aula="9">
+  <h2>Comece aqui: a matéria em uma história</h2>
+  <div class="ideia">Qualidade é <b>achar o problema cedo</b>, <b>registrar direito</b> e <b>medir para melhorar</b>.</div>
+  <section><h3>A cadeia que explica tudo (aula 02)</h3>
+    <div class="cadeia"><span>Erro humano</span><span>Defeito</span><span>Erro</span><span>Falha</span></div>
+    <div class="table"><table>
+      <tr><th>Termo</th><th>O que é</th><th>No exemplo do saque</th></tr>
+      <tr><td><b>Erro humano</b></td><td>Engano de uma pessoa</td><td>O dev se distrai</td></tr>
+      <tr><td><b>Defeito</b> (bug)</td><td>O engano gravado no artefato</td><td>Escreve <code>&lt;</code> no lugar de <code>&lt;=</code></td></tr>
+      <tr><td><b>Erro</b></td><td>Obtido diferente do esperado</td><td>Esperava <code>true</code>, veio <code>false</code></td></tr>
+      <tr><td><b>Falha</b></td><td>Resultado inaceitável que o usuário percebe</td><td>"Saque recusado" com saldo suficiente</td></tr>
+    </table></div>
+  </section>
+  <section><h3>O mapa das seis aulas</h3>
+    <div class="table"><table>
+      <tr><th>Aula</th><th>Pergunta que ela responde</th><th>Palavra-chave</th></tr>
+      <tr><td>10</td><td>Como testar objetos?</td><td>Estado</td></tr>
+      <tr><td>11</td><td>Quem cuida da qualidade?</td><td>Processo e produto</td></tr>
+      <tr><td>12</td><td>Como saber se um artefato é bom?</td><td>8 propriedades</td></tr>
+      <tr><td>13</td><td>Como revisar?</td><td>Técnicas estáticas</td></tr>
+      <tr><td>14</td><td>Achei um problema. E agora?</td><td>Ciclo de vida do defeito</td></tr>
+      <tr><td>15</td><td>Estamos melhorando?</td><td>Métricas</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Como dominar em três passadas</h3>
+    <ol>
+      <li><b>Visão geral:</b> leia só o quadro azul e o "Pense assim" de cada aula.</li>
+      <li><b>Aprofunde:</b> uma aula por vez. Responda o "Teste-se" em voz alta antes de abrir a resposta.</li>
+      <li><b>Prove:</b> leia a Folha final e faça o Simulado P2. Volte só nas aulas que errou.</li>
+    </ol>
+  </section>
+<section><h3>Base das primeiras aulas que continua valendo</h3>
+    <p>Estes termos vieram antes, mas aparecem dentro das aulas 10 a 15 e caíram na P1.</p>
+    <div class="table"><table>
+      <tr><th>Termo</th><th>Em palavras simples</th></tr>
+      <tr><td>Teste de software</td><td>Executar o programa com o objetivo de encontrar erros; se não achar, aumentar a confiança</td></tr>
+      <tr><td>Requisito ou elemento de teste</td><td>Responde "o que testar?". Pode ser estrutural (classe, serviço) ou comportamental (regra, funcionalidade)</td></tr>
+      <tr><td>Caso de teste</td><td>Entradas mais saídas esperadas para verificar um requisito de teste</td></tr>
+      <tr><td>Massa de dados</td><td>As linhas de valores de entrada e de saída esperada usadas nos casos</td></tr>
+      <tr><td>Oráculo</td><td>Quem diz, antes de executar, qual é a saída esperada</td></tr>
+      <tr><td>Suíte</td><td>Casos de teste agrupados por um critério</td></tr>
+      <tr><td>Script</td><td>O caso de teste traduzido em passos, manual ou automatizado</td></tr>
+      <tr><td>Equivalência</td><td>Dividir o domínio em classes válidas e inválidas e testar um representante de cada</td></tr>
+      <tr><td>Valor limite</td><td>Testar as fronteiras de uma faixa e os valores vizinhos</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Como as aulas se encaixam</h3>
+    <p>Imagine um time fazendo um aplicativo de banco. Ele programa com objetos e precisa testar a classe Conta, que guarda saldo (<b>aula 10</b>). Para ter qualidade não basta testar: é preciso cuidar do processo e conferir cada artefato (<b>aula 11</b>). Documentos e modelos não rodam, então são revisados segundo propriedades definidas (<b>aula 12</b>), usando técnicas como inspeção ou walkthrough (<b>aula 13</b>). Quando algo dá errado, o time registra e acompanha o defeito (<b>aula 14</b>). No fim de cada sprint, mede os resultados para decidir o que melhorar (<b>aula 15</b>). As lições voltam para os testes e checklists, e o ciclo recomeça.</p>
+  </section>
+</article>
+
+<article data-aula="10">
+  <h2>Aula 10: Teste orientado a objetos</h2>
+  <div class="ideia">Objeto tem <b>memória</b>. O resultado de um método depende do que aconteceu antes, então testamos <b>sequências de chamadas</b>.</div>
+  <p class="analogia"><b>Pense assim:</b> uma calculadora dá a mesma resposta para a mesma conta. Uma conta bancária pode aceitar ou recusar o mesmo saque, conforme o saldo que ficou das operações anteriores.</p>
+  <section><h3>O objetivo e o mito</h3>
+    <p>O objetivo é o de sempre: expor o maior número de falhas com tempo, esforço e recursos limitados. O mito é achar que muito reuso dispensa teste. Binder responde: cada reuso acontece em um novo contexto, então reteste é prudente.</p>
+  </section>
+  <section><h3>Os três pilares complicam o teste</h3>
+    <div class="table"><table>
+      <tr><th>Pilar</th><th>Problema</th><th>O que fazer</th></tr>
+      <tr><td><b>Encapsulamento</b></td><td>Esconde estados e resultados</td><td>Observar pelos métodos e testar estados e transições</td></tr>
+      <tr><td><b>Herança</b></td><td>Muda o contexto do método; mudar a superclasse pode quebrar filhas</td><td>Retestar o herdado na subclasse, mesmo sem nenhuma mudança</td></tr>
+      <tr><td><b>Polimorfismo</b></td><td>O mesmo método tem várias implementações</td><td>Testar cada uma em seu contexto</td></tr>
+    </table></div>
+  </section>
+  <section><h3>A pirâmide em OO</h3>
+    <div class="piramide">
+      <div><b>Topo:</b> inter classes ponta a ponta (processos, sistema)</div>
+      <div><b>Meio:</b> inter classes (integração entre 2 classes, features)</div>
+      <div><b>Base:</b> intra classe e, mais embaixo, intra método</div>
+    </div>
+  </section>
+  <section><h3>Três tipos de classe</h3>
+    <ul>
+      <li><b>Utilitária:</b> funções auxiliares, sem depender de estado (<code>Math</code>).</li>
+      <li><b>Entidade:</b> conceito do mundo real ou tabela, com dados e regras simples; pode ter estado (Conta, Turma).</li>
+      <li><b>Controladora:</b> orquestra a lógica de negócio e reage a eventos (serviço de conversão de moedas).</li>
+    </ul>
+  </section>
+  <section><h3>Estado, o coração da aula</h3>
+    <p><b>Retenção de estado:</b> o objeto guarda seus dados durante todo o ciclo de vida: 1 instanciação, N chamadas, 1 destruição.</p>
+    <div class="cadeia"><span>Credora (saldo ≥ 0)</span><span>sacar além do saldo</span><span>Devedora (saldo &lt; 0)</span><span>depositar até zerar a dívida</span><span>Credora</span></div>
+    <p>Há quatro transições: C→C, C→D, D→D e D→C. Getters não mudam o estado.</p>
+  </section>
+  <section><h3>Três formas de particionar uma classe</h3>
+    <div class="table"><table>
+      <tr><th>Por</th><th>Como fazer</th><th>Exemplo na Conta</th></tr>
+      <tr><td><b>Estados</b> (só se houver)</td><td>Estados → transições → sequências → critério → casos no padrão Arrange, Act, Assert</td><td>Passar por todas as 4 transições</td></tr>
+      <tr><td><b>Atributos</b></td><td>Escolher atributos chave e separar métodos que usam, modificam ou ignoram</td><td><code>saldo</code> importa; <code>numero</code> é só chave</td></tr>
+      <tr><td><b>Categorias de métodos</b></td><td>Inicialização, computação, ajuste (setters), consulta (getters), predicativos (boolean)</td><td><code>sacar</code> é computação; <code>getSaldo</code> é consulta</td></tr>
+    </table></div>
+    <p><b>Notação:</b> <code>ContaCorrente() – [sacar | depositar] n – fim</code>. O traço é "e", a barra é "ou", n é "várias vezes".</p>
+    <p><b>Dados:</b> equivalência e valor limite continuam valendo. Com saldo 500 e limite 1000, <code>sacar(1500)</code> é aceito e <code>sacar(1500.01)</code> é recusado.</p>
+  </section>
+  <section><h3>Unidade e integração</h3>
+    <ul>
+      <li><b>Classe Pilha:</b> <code>Pilha – [push – cheia] n</code> e <code>[pop – vazia] n – ~Pilha</code>. Em pares: push-cheia e pop-vazia.</li>
+      <li><b>Incremental:</b> duas classes por vez, partindo das que só colaboram até as que só pedem colaboração.</li>
+      <li><b>Ponta a ponta:</b> mensagens que produzem um cenário. <b>Threads:</b> mensagens que atendem uma entrada ou evento.</li>
+      <li><b>Fontes:</b> diagramas de sequência e de atividades. Teste o fluxo normal, as variações e as exceções.</li>
+    </ul>
+  </section>
+  <section><h3>Herança com exemplo: por que retestar</h3>
+    <pre class="cod"><code>class Conta {
+    protected double saldo;
+    public boolean sacar(double v) {
+        if (v &gt; 0 &amp;&amp; v &lt;= disponivel()) { saldo -= v; return true; }
+        return false;
+    }
+    protected double disponivel() { return saldo; }
+}
+
+class ContaEspecial extends Conta {
+    private double limite = 1000;
+    @Override
+    protected double disponivel() { return saldo + limite; }
+}</code></pre>
+    <p><code>ContaEspecial</code> não mexeu em <code>sacar</code>. Mesmo assim ele se comporta de outro jeito, porque chama <code>disponivel()</code>, que foi sobrescrito. Com saldo 0, o saque de 500 é recusado na <code>Conta</code> e aceito na <code>ContaEspecial</code>. O teste feito na superclasse não serve de garantia para a subclasse.</p>
+  </section>
+  <section><h3>Polimorfismo e encapsulamento com exemplo</h3>
+    <ul>
+      <li><b>Polimorfismo:</b> a interface <code>Frete</code> tem <code>calcular()</code>, implementado por <code>FreteNormal</code> e <code>FreteExpresso</code>. Cada implementação precisa dos próprios casos e saídas esperadas.</li>
+      <li><b>Encapsulamento:</b> o teste não lê o atributo privado <code>saldo</code>. Ele observa o efeito por <code>getSaldo()</code> ou <code>getEstado()</code> e coloca as assertivas ali.</li>
+    </ul>
+  </section>
+  <section><h3>A classe Conta do slide, corrigida</h3>
+    <pre class="cod"><code>public Conta(String numero, double saldoInicial,
+             double limiteCredito, LocalDate dataAbertura) { ... }
+
+public void depositar(double valor) {
+    if (valor &gt; 0) saldo += valor;
+}
+
+public boolean sacar(double valor) {
+    if (valor &gt; 0 &amp;&amp; valor &lt;= saldo + limiteCredito) {
+        saldo -= valor;
+        return true;
+    }
+    return false;
+}
+
+public String getEstado() {
+    return saldo &gt;= 0 ? "Estado: CREDORA" : "Estado: DEVEDORA";
+}</code></pre>
+    <p>O driver do slide apenas imprime. Um teste de verdade segue <b>Arrange</b> (preparar), <b>Act</b> (executar) e <b>Assert</b> (verificar):</p>
+    <pre class="cod"><code>@Test
+void saqueAlemDoSaldoDeixaDevedora() {
+    // Arrange
+    Conta c = new Conta("1-0", 500, 1000, LocalDate.now());
+    // Act
+    c.depositar(200);
+    boolean ok = c.sacar(850);
+    // Assert
+    assertTrue(ok);
+    assertEquals(-150, c.getSaldo(), 0.001);
+    assertEquals("Estado: DEVEDORA", c.getEstado());
+}</code></pre>
+  </section>
+  <section><h3>Sequências que mudam o estado, resolvidas</h3>
+    <p>Considerando limite de crédito 1000 (o slide não informa, e o resultado depende dele).</p>
+    <div class="table"><table>
+      <tr><th>Saldo inicial</th><th>1ª chamada</th><th>2ª chamada</th></tr>
+      <tr><td>0</td><td>depositar(1000): 1000, credora</td><td>sacar(1001): −1, devedora</td></tr>
+      <tr><td>−100</td><td>depositar(99): −1, devedora</td><td>depositar(10): 9, credora</td></tr>
+      <tr><td>1000</td><td>sacar(950): 50, credora</td><td>sacar(150): −100, devedora</td></tr>
+      <tr><td>0</td><td>sacar(100): −100, devedora</td><td>depositar(150): 50, credora</td></tr>
+    </table></div>
+    <p>A assertiva vai exatamente no ponto em que o estado deveria mudar.</p>
+  </section>
+  <section><h3>Particionamento por atributos, passo a passo</h3>
+    <ol>
+      <li>Escolha os atributos que determinam o comportamento. <code>saldo</code> e <code>limiteCredito</code> importam; <code>numero</code> é só uma chave.</li>
+      <li>Para <code>saldo</code>, separe os métodos. <b>Usam:</b> sacar, depositar, getSaldo, getEstado. <b>Modificam:</b> construtor, sacar, depositar. <b>Ignoram:</b> getNumero, getDataAbertura, getLimiteCredito.</li>
+      <li>Monte sequências com o comportamento padrão para cada atributo escolhido.</li>
+      <li>Gere os dados. Para <code>limiteCredito</code>: maior que 0 (válido), 0 (limite) e menor que 0 (inválido). A classe aceita limite negativo, e o teste revela esse defeito.</li>
+    </ol>
+    <p class="nota">Os slides citam setters que a classe Java não tem, e um deles cita Cadastrar, Abrir e Fechar. Use os métodos que aparecem na questão.</p>
+  </section>
+  <section><h3>Categorias de métodos da Conta</h3>
+    <div class="table"><table>
+      <tr><th>Categoria</th><th>Métodos</th></tr>
+      <tr><td>Inicialização e terminação</td><td>Conta(); Java não tem destrutor explícito</td></tr>
+      <tr><td>Computação</td><td>depositar, sacar</td></tr>
+      <tr><td>Ajuste de valores</td><td>Nenhum setter nesta classe</td></tr>
+      <tr><td>Consulta</td><td>Os quatro getters</td></tr>
+      <tr><td>Predicativos</td><td>Nenhum no slide; poderia haver isCredora()</td></tr>
+    </table></div>
+    <p>O objetivo é chamar cada método ao menos uma vez, ou em combinações adequadas, aumentando a cobertura da lógica.</p>
+  </section>
+  <section><h3>Integração no caixa eletrônico</h3>
+    <p>Pares a testar, na ordem incremental: <code>Banco → Validadora</code> e <code>Banco → Conta</code>; depois <code>ATM → Banco</code> e <code>InterfaceCaixa → Banco</code>; por fim <code>InterfaceATM → ATM</code>.</p>
+    <p><b>Cenário normal de depósito:</b> a interface lê o cartão, o ATM pede ao Banco a verificação da conta e da senha, o Banco consulta a Validadora, o cliente informa o valor, o ATM pede o depósito ao Banco, o Banco chama a Conta e a interface mostra o resultado.</p>
+    <p><b>Variações ponta a ponta:</b> dinheiro no caixa, cheque no caixa, depósito misto, dinheiro no caixa eletrônico e erro de cartão inválido.</p>
+  </section>
+  <div class="truque"><b>Para decorar:</b> particiona-se por <b>E-A-C</b> (Estado, Atributo, Categoria). Sobre herança: <b>herdou, retestou</b>.</div>
+  <section><h3>Pegadinhas</h3>
+    <div class="table pega"><table>
+      <tr><th>Certo</th><th>Falso</th></tr>
+      <tr><td>Intra método está na base</td><td>Está no topo</td></tr>
+      <tr><td>Método herdado deve ser retestado</td><td>Dispensa reteste</td></tr>
+      <tr><td>Particionar por estados exige que haja estado</td><td>Vale para qualquer classe</td></tr>
+      <tr><td>Devedora → Credora ocorre com depósito</td><td>Com saque (o diagrama do slide erra aqui)</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Teste-se</h3>
+    <details><summary>Por que testar objeto difere de testar uma função isolada?</summary><p>O objeto retém estado, e o resultado depende das chamadas anteriores.</p></details>
+    <details><summary>Quais são os passos do particionamento por estados?</summary><p>Estados, transições, sequências de métodos, critério e casos de teste.</p></details>
+    <details><summary>Conta com saldo 200 e limite 100: sacar(250) e depois sacar(60). Fim?</summary><p>O primeiro é aceito (saldo −50). O segundo é recusado, pois restam 50. Termina devedora.</p></details>
+    <details><summary>Que tipo de classe é Math?</summary><p>Utilitária.</p></details>
+  <details><summary>Qual é o mito sobre reuso, e a resposta de Binder?</summary><p>Mito: o alto reuso alivia a necessidade de testes. Resposta: cada reuso é em um novo contexto, então reteste é prudente.</p></details>
+    <details><summary>Que dificuldade o encapsulamento traz?</summary><p>Observar estados e resultados internos, por limitar a visibilidade.</p></details>
+    <details><summary>Quais métodos modificam o saldo?</summary><p>Construtor, sacar e depositar (e um setSaldo, se existir).</p></details>
+    <details><summary>O que a barra significa em [sacar | depositar] n?</summary><p>"Ou". O n indica várias chamadas.</p></details>
+    <details><summary>Qual a diferença entre ponta a ponta e threads na integração?</summary><p>Ponta a ponta integra as mensagens que produzem um cenário; threads, as que atendem uma dada entrada ou evento.</p></details>
+    <details><summary>Quais diagramas UML ajudam no teste inter classes?</summary><p>Os de sequência e de atividades.</p></details>
+  </section>
+</article>
+
+<article data-aula="11">
+  <h2>Aula 11: Controle e garantia da qualidade</h2>
+  <div class="ideia"><b>SQA</b> cuida do <b>processo</b>. <b>SQC</b> examina o <b>produto</b>. Análise estática <b>lê</b>; a dinâmica <b>executa</b>.</div>
+  <p class="analogia"><b>Pense assim:</b> em um restaurante, SQA avalia se a receita e a rotina da cozinha são boas. SQC confere o prato que saiu.</p>
+  <section><h3>Os conceitos</h3>
+    <div class="table"><table>
+      <tr><th></th><th>SQA (garantia)</th><th>SQC (controle)</th></tr>
+      <tr><td>Olha</td><td>Processos</td><td>Artefatos: documentos e executáveis</td></tr>
+      <tr><td>Definição</td><td>Define e avalia a adequação dos processos, gerando evidências de confiança</td><td>Examina artefatos para ver se estão em conformidade com os padrões</td></tr>
+    </table></div>
+    <ul>
+      <li>SQA <b>não</b> é sinônimo de teste, mas o teste é peça fundamental. SQM é a gestão de toda a qualidade.</li>
+      <li>Processo de software = ferramentas + métodos + técnicas + pessoas.</li>
+      <li>Artefatos <b>finais</b> são dinâmicos (executáveis). <b>Intermediários</b> são estáticos (planos, modelos, diagramas, especificações).</li>
+    </ul>
+  </section>
+  <section><h3>Estática contra dinâmica</h3>
+    <div class="table"><table>
+      <tr><th></th><th>Estática</th><th>Dinâmica</th></tr>
+      <tr><td>Executa?</td><td>Não</td><td>Sim, ao menos em parte</td></tr>
+      <tr><td>Objetivo</td><td>Detectar <b>defeitos</b></td><td>Expor <b>falhas</b></td></tr>
+      <tr><td>Foco</td><td>Estrutura e conformidade</td><td>Aspectos computacionais</td></tr>
+      <tr><td>Técnicas</td><td>Inspeção, revisão, walkthrough, peer review</td><td>Teste e simulação</td></tr>
+      <tr><td>Quando</td><td>Durante todo o processo</td><td>Quando há release ou executável</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Modelo V, como no slide</h3>
+    <div class="table"><table>
+      <tr><th>Lado que constrói (estático)</th><th>Lado que testa (dinâmico)</th></tr>
+      <tr><td>Requisitos não funcionais</td><td>Teste de sistema</td></tr>
+      <tr><td>Requisitos funcionais</td><td>Teste de aceitação</td></tr>
+      <tr><td>Arquitetura</td><td>Teste de integração</td></tr>
+      <tr><td>Código</td><td>Teste de unidade</td></tr>
+    </table></div>
+    <p class="nota">Em outras fontes, como o ISTQB, a aceitação aparece acima do sistema.</p>
+  </section>
+  <section><h3>Por que achar cedo</h3>
+    <ul>
+      <li>O teste expõe a falha. Depois ainda é preciso depurar, corrigir e <b>repetir os testes</b>.</li>
+      <li><b>Quanto mais tarde, mais caro.</b> O ponto mais caro é a operação (produção).</li>
+      <li><b>Amplificação:</b> um defeito passa à fase seguinte e pode gerar outros. Uma entidade errada no modelo vira atributos, classe e métodos errados.</li>
+      <li>Cerca de 60% dos bugs nascem em análise e design, e 40% na codificação.</li>
+      <li><b>Latência:</b> de defeito (defeito até o erro) e de erro (erro até a falha).</li>
+    </ul>
+    <p class="nota">O slide de latência troca "falha" e "defeito". A versão acima segue a aula 02; confirme com o professor.</p>
+  </section>
+  <section><h3>Quem revisa</h3>
+    <p>"Todo trabalho técnico precisa de revisões pela mesma razão que os lápis precisam de borrachas: errar é humano." Revisões envolvem <b>terceiros</b>, porque o autor olha por cima e não tem isenção.</p>
+  </section>
+  <section><h3>Exemplos práticos de SQA e de SQC</h3>
+    <div class="table"><table>
+      <tr><th>SQA, sobre o processo</th><th>SQC, sobre o artefato</th></tr>
+      <tr><td>Definir como e quando as revisões acontecem</td><td>Revisar o documento de requisitos</td></tr>
+      <tr><td>Avaliar se o processo do time é adequado</td><td>Inspecionar um diagrama de classes</td></tr>
+      <tr><td>Definir padrões a seguir</td><td>Verificar se o código segue os padrões</td></tr>
+      <tr><td>Reunir evidências de que o processo gera confiança</td><td>Executar testes em um release</td></tr>
+    </table></div>
+    <p>O engenheiro de software precisa entender o valor da qualidade, o custo da não qualidade, como aplicar isso no desenvolvimento e na manutenção e como gerenciar tudo.</p>
+  </section>
+  <section><h3>Custo de correção ao longo do tempo</h3>
+    <p>Valores aproximados lidos do gráfico de Boehm, para projetos grandes. O importante é a tendência.</p>
+    <div class="table"><table>
+      <tr><th>Fase em que se corrige</th><th>Custo relativo</th></tr>
+      <tr><td>Requisitos</td><td>cerca de 1 a 3</td></tr>
+      <tr><td>Design</td><td>cerca de 5</td></tr>
+      <tr><td>Código</td><td>cerca de 10</td></tr>
+      <tr><td>Teste de desenvolvimento</td><td>cerca de 20</td></tr>
+      <tr><td>Teste de aceitação</td><td>cerca de 50</td></tr>
+      <tr><td>Operação</td><td>100 ou mais</td></tr>
+    </table></div>
+    <p>Fica mais caro porque o ponto onde o defeito entrou está longe de onde a falha apareceu, e há mais trabalho: depurar, remover, repetir testes.</p>
+  </section>
+  <section><h3>Amplificação passo a passo (exemplo de Pressman, sem revisões)</h3>
+    <p>Em cada etapa há erros que <b>passam direto</b>, erros <b>amplificados</b> (um vira vários), erros <b>novos</b> e um percentual <b>detectado</b>.</p>
+    <div class="table"><table>
+      <tr><th>Etapa</th><th>Conta</th><th>Detecta</th><th>Saem</th></tr>
+      <tr><td>Projeto preliminar</td><td>10 novos</td><td>0%</td><td>10</td></tr>
+      <tr><td>Projeto detalhado</td><td>6 + (4 × 1,5) + 25 = 37</td><td>0%</td><td>37</td></tr>
+      <tr><td>Código e unidade</td><td>10 + (27 × 3) + 25 = 116</td><td>20%</td><td>cerca de 93 (a figura mostra 94)</td></tr>
+      <tr><td>Integração</td><td>94</td><td>50%</td><td>47</td></tr>
+      <tr><td>Validação</td><td>47</td><td>50%</td><td>cerca de 24</td></tr>
+      <tr><td>Sistema</td><td>24</td><td>50%</td><td>12 latentes</td></tr>
+    </table></div>
+    <p>Moral: dez erros no começo, somados aos novos, chegam a quase cem antes dos testes, e ainda sobram alguns escondidos no fim.</p>
+  </section>
+  <section><h3>Latência com exemplo</h3>
+    <p>Um defeito é escrito em março. Ele só é executado com o dado problemático em maio e produz um valor errado: o intervalo é a <b>latência de defeito</b>. Esse valor errado só aparece no relatório de junho: o intervalo é a <b>latência de erro</b>.</p>
+  </section>
+  <section><h3>Por que analisar antes de construir</h3>
+    <ul>
+      <li>A maioria dos produtos de análise e design é estática: modelos, diagramas, especificações. A exceção é o protótipo executável.</li>
+      <li>Como não executam, não podem ser testados dinamicamente. São avaliados por inspeções, revisões, peer reviews, walkthroughs ou pair programming.</li>
+      <li>Atividades estáticas localizam <b>diretamente</b> os defeitos, sem precisar depurar uma falha.</li>
+    </ul>
+  </section>
+  <div class="truque"><b>Para decorar:</b> S<b>Q A</b> <b>A</b>valia o processo; S<b>Q C</b> <b>C</b>onfere o produto. <b>E</b>stática acha <b>D</b>efeito; <b>D</b>inâmica mostra <b>F</b>alha.</div>
+  <section><h3>Pegadinhas</h3>
+    <div class="table pega"><table>
+      <tr><th>Certo</th><th>Falso</th></tr>
+      <tr><td>SQC examina artefatos</td><td>SQC define processos</td></tr>
+      <tr><td>Estática detecta defeitos</td><td>Estática expõe falhas</td></tr>
+      <tr><td>Conserta-se o defeito</td><td>Conserta-se a falha no código</td></tr>
+      <tr><td>Custo maior em produção</td><td>Custo maior na pré-produção</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Teste-se</h3>
+    <details><summary>Avaliar se o processo de revisão do time funciona é SQA ou SQC?</summary><p>SQA.</p></details>
+    <details><summary>Inspecionar um diagrama de classes é estático ou dinâmico? É SQA ou SQC?</summary><p>Estático, e é SQC, pois examina um artefato.</p></details>
+    <details><summary>O que é amplificação de defeitos?</summary><p>Um defeito passa para a etapa seguinte e parte deles gera mais defeitos.</p></details>
+  <details><summary>Processo de software é a soma de quê?</summary><p>Ferramentas, métodos, técnicas e pessoas.</p></details>
+    <details><summary>Quais artefatos são estáticos?</summary><p>Os intermediários: planos, modelos, especificações, diagramas e algoritmos em papel.</p></details>
+    <details><summary>Qual é a exceção entre os produtos de análise e design, que pode ser testada?</summary><p>O protótipo executável.</p></details>
+    <details><summary>No modelo V do slide, o que se liga ao código?</summary><p>O teste de unidade.</p></details>
+    <details><summary>Por que a correção tardia custa mais?</summary><p>O defeito foi inserido longe de onde a falha apareceu, pode ter sido amplificado e exige depuração e repetição dos testes.</p></details>
+  </section>
+</article>
+
+<article data-aula="12">
+  <h2>Aula 12: O valor das técnicas estáticas</h2>
+  <div class="ideia">Um bom artefato atende <b>8 propriedades</b>. A <b>revisão técnica</b> confere isso cedo, quando consertar é barato.</div>
+  <p class="analogia"><b>Pense assim:</b> o presidente da Velcro disse que a empresa inspecionava a qualidade em vez de fabricar com qualidade. Só testar no fim é inspecionar. Revisar durante o caminho é fabricar com qualidade.</p>
+  <section><h3>As 8 propriedades: 3 C, 2 Não, 3 A</h3>
+    <div class="table"><table>
+      <tr><th>Propriedade</th><th>Significa</th><th>Violação típica</th></tr>
+      <tr><td><b>Completude</b></td><td>Não falta nada necessário</td><td>Exceção da regra ficou fora do código</td></tr>
+      <tr><td><b>Correção</b></td><td>Descreve com precisão, na sintaxe e no significado</td><td>Requisito afirma uma regra falsa</td></tr>
+      <tr><td><b>Consistência</b></td><td>Nada conflita</td><td>Um requisito diz 7 dias, outro 14</td></tr>
+      <tr><td><b>Não ambiguidade</b></td><td>Uma só interpretação</td><td>"Responder rapidamente"</td></tr>
+      <tr><td><b>Não redundância</b></td><td>Sem cópias; usar referência</td><td>Mesma regra em três documentos</td></tr>
+      <tr><td><b>Ausência de informações estranhas</b></td><td>Nada fora de contexto</td><td>Requisito que impõe a tecnologia</td></tr>
+      <tr><td><b>Adequação a padrões</b></td><td>Segue normas, notação e convenções</td><td>Classe Java em minúscula</td></tr>
+      <tr><td><b>Adequação estética</b></td><td>Legível e bem apresentado</td><td>Diagrama confuso de ler</td></tr>
+    </table></div>
+    <p class="nota">Padrões e estética são casos particulares de incorreção. O slide de consistência esqueceu o "não": é o grau em que os modelos não têm conflitos.</p>
+  </section>
+  <section><h3>Revisão técnica</h3>
+    <ul>
+      <li><b>Revisão:</b> ler, inspecionar ou examinar um material para avaliá-lo.</li>
+      <li><b>Origem:</b> controle gerencial de progresso. Contar tarefas prontas não bastava; era preciso medir a qualidade.</li>
+      <li><b>Objetivo:</b> o item é útil e tem qualidade para quem vem depois; achar defeitos antes que sejam passados adiante e amplificados.</li>
+      <li><b>Quando:</b> desde o início. Custa menos, evita propagação e gera métricas.</li>
+      <li><b>Formal:</b> avaliação por escrito, com responsabilidade, por uma pessoa ou equipe. <b>Informal:</b> sem relatório, como no pair programming.</li>
+      <li><b>Planejar:</b> o que, quem, qual técnica, em quais checkpoints e qual resultado esperado. No ágil cabe ao time; no tradicional, ao gerente e ao engenheiro de qualidade.</li>
+    </ul>
+  </section>
+  <section><h3>Checkpoints</h3>
+    <div class="table"><table>
+      <tr><th>Revisão</th><th>Resultado esperado</th></tr>
+      <tr><td>Requisitos de sistema</td><td>Entender o que o sistema deve fazer</td></tr>
+      <tr><td>Requisitos do software</td><td>Aprovar a especificação e iniciar o projeto preliminar</td></tr>
+      <tr><td>Plano de teste</td><td>Aprovar a estratégia de teste</td></tr>
+      <tr><td>Projeto preliminar</td><td>Estabelecer a linha base e a abordagem</td></tr>
+      <tr><td>Projeto detalhado</td><td>Autorizar codificação e teste</td></tr>
+      <tr><td>Módulos</td><td>Liberar as unidades para as demais fases</td></tr>
+      <tr><td>Validação e aceitação</td><td>Encerrar o teste de sistema e aceitar o produto</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Yield e Capers Jones</h3>
+    <p class="formula">Yield = a / (a + b)</p>
+    <p><code>a</code>: defeitos achados antes da implantação ou do fim da fase. <code>b</code>: achados depois. Com 95 antes e 5 depois: 95 / 100 = <b>0,95</b>. Os melhores passam de 0,99.</p>
+    <div class="table"><table>
+      <tr><th>Práticas usadas</th><th>Pior</th><th>Média</th><th>Melhor</th></tr>
+      <tr><td>Nenhuma</td><td>30%</td><td>40%</td><td>50%</td></tr>
+      <tr><td>Só garantia da qualidade e testes</td><td>50%</td><td>65%</td><td>75%</td></tr>
+      <tr><td>Só inspeções de design e código</td><td>70%</td><td>85%</td><td>90%</td></tr>
+      <tr><td>Todas juntas</td><td>95%</td><td>99%</td><td>99,99%</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Sem boas revisões, o teste sofre</h3>
+    <ul>
+      <li>Redundância gera casos de teste redundantes; omissão deixa casos faltando.</li>
+      <li>Requisito errado gera saída esperada errada.</li>
+      <li>Ambiguidade faz perder tempo. Requisitos, escritos em língua natural, são a fonte mais comum de problemas.</li>
+    </ul>
+  </section>
+  <section><h3>Cada propriedade nos três tipos de artefato</h3>
+    <div class="table"><table>
+      <tr><th>Propriedade</th><th>Em requisitos</th><th>Em análise, design ou código</th></tr>
+      <tr><td>Completude</td><td>Falta um requisito ou uma seção</td><td>Conceito dos requisitos some dos diagramas; exceção não codificada</td></tr>
+      <tr><td>Correção</td><td>Fato ou regra não verdadeira</td><td>Representação errada do domínio ou uso inadequado da linguagem</td></tr>
+      <tr><td>Consistência</td><td>Duas descrições conflitantes do mesmo conceito</td><td>Um diagrama contradiz outro</td></tr>
+      <tr><td>Não ambiguidade</td><td>Termos diferentes para a mesma coisa, ou um termo com vários sentidos</td><td>Representação pouco clara</td></tr>
+      <tr><td>Não redundância</td><td>Regra repetida em vários documentos</td><td>Conceito repetido em vez de referenciado (include ou extend)</td></tr>
+      <tr><td>Sem informações estranhas</td><td>Informação inútil, ou requisito que define a tecnologia</td><td>Classe PedidoDeCompra em um sistema acadêmico</td></tr>
+      <tr><td>Padrões</td><td>Norma de documentação ignorada</td><td>Mau uso de padrões de arquitetura e de projeto; nomes fora da convenção Java</td></tr>
+      <tr><td>Estética</td><td>Texto mal organizado</td><td>Modelo difícil de ler</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Exercício: qual propriedade foi violada?</h3>
+    <details><summary>"O cliente pode ser chamado de usuário, comprador ou conta."</summary><p>Não ambiguidade: vários termos para a mesma coisa.</p></details>
+    <details><summary>A seção de regras de negócio ficou em branco.</summary><p>Completude.</p></details>
+    <details><summary>O diagrama de classes diz que um pedido tem um item; o MER diz que tem vários.</summary><p>Consistência.</p></details>
+    <details><summary>"O sistema deve emitir boletos usando MongoDB."</summary><p>Ausência de informações estranhas: o requisito funcional impõe a tecnologia.</p></details>
+    <details><summary>Uma constante Java declarada como <code>taxaMaxima</code>.</summary><p>Adequação a padrões e convenções.</p></details>
+  </section>
+  <section><h3>O gráfico de Jones: onde os defeitos são descobertos</h3>
+    <div class="table"><table>
+      <tr><th>Sem revisões formais</th><th>Com revisões formais</th></tr>
+      <tr><td>Defeitos entram em todas as fases, mas a descoberta se acumula nos testes e na manutenção: a "zona do caos"</td><td>Cada defeito é descoberto perto da fase em que entrou</td></tr>
+    </table></div>
+    <p>O foco das revisões é <b>remover defeitos</b>, melhorar o produto final, eliminar a causa raiz e parar a propagação.</p>
+  </section>
+  <section><h3>Efeitos de revisões ruins sobre o teste, completos</h3>
+    <ul>
+      <li>Propagação de defeitos.</li>
+      <li>Casos de teste redundantes para requisitos redundantes.</li>
+      <li>Casos importantes ausentes por causa de omissões.</li>
+      <li>Saídas esperadas erradas por falta de correção.</li>
+      <li>Casos e massa mal projetados por requisitos ou diagramas ruins.</li>
+      <li>Tempo perdido resolvendo ambiguidades e informações estranhas.</li>
+      <li>Dificuldade de extrair dados quando o documento tem baixa testabilidade.</li>
+      <li>Dificuldade de entender um documento com linguagem inadequada.</li>
+    </ul>
+  </section>
+  <section><h3>Por que requisitos dão tanto problema</h3>
+    <p>Software é feito em equipe, com ruído e mal-entendidos. Os primeiros requisitos são escritos em língua natural, por pessoas muitas vezes sem treinamento, e validados por usuários que conhecem pouco de desenvolvimento. Porém a especificação precisa ser precisa, completa e sem ambiguidade. Um defeito que nasce ali e chega às fases finais custa muito caro.</p>
+  </section>
+  <div class="truque"><b>Para decorar:</b> <b>3 C</b> (Completude, Correção, Consistência), <b>2 Não</b> (ambiguidade, redundância), <b>3 A</b> (Ausência de estranhos, Adequação a padrões, Adequação estética).</div>
+  <section><h3>Pegadinhas</h3>
+    <div class="table pega"><table>
+      <tr><th>Certo</th><th>Falso</th></tr>
+      <tr><td>Revisões descobrem defeitos</td><td>Revisões expõem falhas</td></tr>
+      <tr><td>Completude é não faltar</td><td>É não conflitar (isso é consistência)</td></tr>
+      <tr><td>Aplicar desde o início</td><td>Só quando houver executável</td></tr>
+      <tr><td>Só inspeções (85%) superam só testes e QA (65%)</td><td>O contrário</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Teste-se</h3>
+    <details><summary>Quais são as 8 propriedades?</summary><p>Completude, correção, consistência, não ambiguidade, não redundância, ausência de informações estranhas, adequação a padrões e adequação estética.</p></details>
+    <details><summary>57 defeitos antes e 3 depois. Yield?</summary><p>57 / 60 = 0,95.</p></details>
+    <details><summary>O que diferencia revisão formal de informal?</summary><p>A formal tem avaliação por escrito e responsabilidade pela qualidade; a informal não produz relatório.</p></details>
+  <details><summary>Como surgiram as revisões técnicas?</summary><p>Da revisão de progresso gerencial: contar tarefas não bastava, era preciso avaliar a qualidade.</p></details>
+    <details><summary>Quando aplicar revisões, e por quê?</summary><p>Desde as primeiras fases: custo menor, sem propagação e com métricas para a gestão.</p></details>
+    <details><summary>Ambiguidade é caso particular de quê?</summary><p>De imprecisão.</p></details>
+    <details><summary>180 defeitos antes da implantação e 20 depois. Yield?</summary><p>180 / 200 = 0,90.</p></details>
+    <details><summary>Qual resultado se espera da revisão do plano de teste?</summary><p>Aprovar a estratégia de teste.</p></details>
+  </section>
+</article>
+
+<article data-aula="13">
+  <h2>Aula 13: As técnicas estáticas</h2>
+  <div class="ideia">Há várias formas de revisar. Muda <b>quem participa</b>, o quanto é <b>formal</b> e como as pessoas se <b>preparam</b>.</div>
+  <p class="analogia"><b>Pense assim:</b> reler o próprio trabalho é teste de mesa. Pedir a um colega é peer review. Apresentar para o grupo é walkthrough. Uma banca com regras e checklist é RTF.</p>
+  <section><h3>Por que só testar não basta</h3>
+    <ul>
+      <li>Se o dev entendeu errado, o código e o teste repetem o engano.</li>
+      <li>É difícil cobrir tudo, principalmente erros e exceções raras.</li>
+      <li>Teste não avalia legibilidade, estrutura nem capacidade de evolução.</li>
+    </ul>
+    <p>Revisões <b>complementam</b> os testes.</p>
+  </section>
+  <section><h3>As técnicas lado a lado</h3>
+    <div class="table"><table>
+      <tr><th>Técnica</th><th>Frase que a identifica</th><th>Detalhes</th></tr>
+      <tr><td><b>Teste de mesa</b></td><td>Ler e revisar o item</td><td>Compartilhar com outros, pois o autor olha por cima</td></tr>
+      <tr><td><b>RTF</b></td><td>Reunião altamente estruturada</td><td>Papéis, preparação, checklist, tempo marcado</td></tr>
+      <tr><td><b>Peer review</b></td><td>Um colega revisa</td><td>Erros e melhorias, pontos fortes e fracos; menos burocrática; KPA do CMM nível 3</td></tr>
+      <tr><td><b>Walkthrough</b></td><td>Percorrer passo a passo com entradas fictícias</td><td>A preleção substitui a preparação prévia</td></tr>
+      <tr><td><b>Pair programming</b></td><td>Dois produzem juntos</td><td>Controlador escreve, navegador analisa; trocam de papel; vem do XP</td></tr>
+      <tr><td><b>Prova de correção</b></td><td>Matemática formal</td><td>Custo alto; ainda exige validação; Cleanroom</td></tr>
+    </table></div>
+  </section>
+  <section><h3>RTF em detalhe</h3>
+    <p><b>Objetivos:</b> achar erros, verificar requisitos, garantir padrões, uniformizar o desenvolvimento e tornar projetos administráveis.</p>
+    <div class="cadeia"><span>Planejamento</span><span>Visão geral</span><span>Preparação</span><span>Sessão</span><span>Correção</span><span>Follow-up</span></div>
+    <ul>
+      <li>3 a 5 pessoas, preparadas, foco restrito, tempo estipulado.</li>
+      <li>Papéis: moderador, programador, projetista e testador.</li>
+      <li>Sessão: <b>encontrar defeitos, sem corrigi-los</b>; 90 a 120 minutos; 120 linhas por hora.</li>
+      <li>Produto: <b>lista de defeitos</b>. Gera relatório e refina o checklist.</li>
+      <li>O autor não defende o produto e não há caça às bruxas.</li>
+      <li>Checklist de código: inicialização, declaração, computação, condições, laços e interfaces.</li>
+    </ul>
+  </section>
+  <section><h3>Walkthrough</h3>
+    <ul>
+      <li>Etapas: formar a equipe, escolher itens, preleção do desenvolvedor, relator anota.</li>
+      <li><b>Vantagem:</b> trata muito material rapidamente e serve para grupos grandes.</li>
+      <li><b>Riscos:</b> tédio para uns, ritmo rápido para outros, e a qualidade da apresentação pode enganar.</li>
+    </ul>
+  </section>
+  <section><h3>Revisão de código hoje</h3>
+    <ul>
+      <li>Nasceu como inspeção de programa nos anos 1970, com 4 a 6 pessoas. O comum virou um único revisor.</li>
+      <li>Cerca de 1 hora para 200 a 400 linhas, com checklist.</li>
+      <li>Benefícios: espalha conhecimento, melhora legibilidade e manutenção, confere padrões.</li>
+      <li>Problemas: gargalo, fadiga, inconsistência e planejamento. A IA faz a primeira triagem; o sensível continua com humanos.</li>
+    </ul>
+  </section>
+  <section><h3>Os 7 pecados</h3>
+    <div class="table"><table>
+      <tr><th>Pessoas</th><td>Não entendem o processo; não se preparam; são as pessoas erradas</td></tr>
+      <tr><th>Reunião</th><td>Não é planejada; desvia para resolver o problema</td></tr>
+      <tr><th>Foco</th><td>Critica o autor em vez do produto; olha estilo em vez de conteúdo</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Checklist de código, com um exemplo de cada erro</h3>
+    <div class="table"><table>
+      <tr><th>Tipo de erro</th><th>Exemplo</th><th>O que está errado</th></tr>
+      <tr><td>Inicialização</td><td><code>int soma; soma += x;</code></td><td>Variável usada sem valor inicial</td></tr>
+      <tr><td>Declaração</td><td><code>float saldo;</code></td><td>Tipo inadequado para dinheiro</td></tr>
+      <tr><td>Computação</td><td><code>media = soma / n;</code></td><td>Divisão por zero se n for 0; atenção a overflow</td></tr>
+      <tr><td>Condição</td><td><code>if (idade &gt; 18)</code></td><td>A regra pedia <code>&gt;=</code></td></tr>
+      <tr><td>Laço</td><td><code>for (i = 0; i &lt; n-1; i++)</code></td><td>Executa uma vez a menos</td></tr>
+      <tr><td>Interface</td><td><code>transferir(destino, origem, v)</code></td><td>Ordem dos parâmetros trocada</td></tr>
+    </table></div>
+    <p>Outros checklists: planos e procedimentos de teste, documentação, normas e padrões, modelos de análise e projeto e modelos de banco de dados. A lista de erros achados serve para melhorar o checklist e para marcar as partes propensas a erro.</p>
+  </section>
+  <section><h3>O que acontece em cada etapa da inspeção</h3>
+    <div class="table"><table>
+      <tr><th>Etapa</th><th>O que se faz</th></tr>
+      <tr><td>Planejamento</td><td>Montar o grupo de revisão</td></tr>
+      <tr><td>Visão geral</td><td>Colocar os revisores a par do projeto</td></tr>
+      <tr><td>Preparação</td><td>Cada um lê e anota o material antes</td></tr>
+      <tr><td>Sessão</td><td>Achar defeitos com o checklist e gerar a lista</td></tr>
+      <tr><td>Correção</td><td>Estimar o tempo e corrigir</td></tr>
+      <tr><td>Follow-up</td><td>Decidir se haverá nova reunião</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Cuidados do walkthrough, completos</h3>
+    <ul>
+      <li>Quem já conhece o material pode se entediar; quem está menos preparado pode não acompanhar.</li>
+      <li>Entender o produto com um apresentador não garante que ele será entendido sem o apresentador.</li>
+      <li>Uma apresentação ruim pode fazer o grupo rejeitar um item bom. É preciso separar a apresentação do material.</li>
+      <li>Tudo piora quando se avança rápido e não há como estudar o material.</li>
+      <li>Com mais de 7 participantes, a preleção pode ser trocada por absorção de tópicos, com relatórios por área ou etapa.</li>
+    </ul>
+  </section>
+  <section><h3>Peer review e pair programming a fundo</h3>
+    <ul>
+      <li><b>Peer review</b> também pode revisar diretrizes, procedimentos, documentação e material de treinamento. Ao entender melhor os artefatos e processos, o time previne defeitos e acha melhorias.</li>
+      <li><b>Pair programming</b> é uma revisão por pares mais radical, porque acontece durante a produção. Busca reduzir quase a zero o tempo entre cometer o erro e percebê-lo, e espalha padrões, linguagem e cultura.</li>
+    </ul>
+  </section>
+  <section><h3>IA nas revisões</h3>
+    <div class="table"><table>
+      <tr><th>Problema tradicional</th><th>Com IA no fluxo ágil</th></tr>
+      <tr><td>Pull requests parados esperando alguém sênior</td><td>A IA analisa assim que o PR é aberto</td></tr>
+      <tr><td>Fadiga com estilo e erros simples</td><td>Humanos focam arquitetura, regras e manutenção</td></tr>
+      <tr><td>Vai e vem demorado</td><td>O autor corrige em minutos</td></tr>
+    </table></div>
+    <p>Materiais sensíveis continuam exigindo olhos humanos.</p>
+  </section>
+  <section><h3>Cada pecado com um exemplo</h3>
+    <ol>
+      <li><b>Não entender o processo:</b> ninguém sabe o que entregar ao fim.</li>
+      <li><b>Criticar o autor:</b> "você sempre erra", em vez de "esta condição está errada".</li>
+      <li><b>Não planejar:</b> reunião marcada de última hora.</li>
+      <li><b>Desviar para a solução:</b> uma hora discutindo como corrigir um único item.</li>
+      <li><b>Não se preparar:</b> ler o material pela primeira vez na reunião.</li>
+      <li><b>Pessoas erradas:</b> falta quem conhece o assunto.</li>
+      <li><b>Focar no estilo:</b> discutir espaços e ignorar um erro de lógica.</li>
+    </ol>
+  </section>
+  <div class="truque"><b>Para decorar as etapas:</b> "<b>P</b>edro <b>V</b>iu <b>P</b>aula <b>S</b>air <b>C</b>om <b>F</b>ome": Planejamento, Visão geral, Preparação, Sessão, Correção, Follow-up.</div>
+  <section><h3>Pegadinhas</h3>
+    <div class="table pega"><table>
+      <tr><th>Certo</th><th>Falso</th></tr>
+      <tr><td>A sessão encontra defeitos</td><td>A sessão corrige defeitos</td></tr>
+      <tr><td>Walkthrough usa preleção</td><td>RTF usa preleção no lugar da preparação</td></tr>
+      <tr><td>Pares trocam e não são fixos</td><td>Pares fixos</td></tr>
+      <tr><td>RTF: 3 a 5 pessoas</td><td>Quanto mais gente, melhor</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Teste-se</h3>
+    <details><summary>Qual o produto final da sessão de inspeção?</summary><p>A lista de defeitos encontrados.</p></details>
+    <details><summary>Qual técnica é a mais barata em preparação para um grupo grande?</summary><p>Walkthrough, pois a preleção substitui a preparação.</p></details>
+    <details><summary>Cite três pecados das revisões.</summary><p>Por exemplo: não planejar, criticar o autor e desviar para a solução.</p></details>
+  <details><summary>Quais são os 5 objetivos da RTF?</summary><p>Achar erros, verificar requisitos, garantir padrões, obter desenvolvimento uniforme e tornar projetos administráveis.</p></details>
+    <details><summary>Quais os papéis na sessão?</summary><p>Moderador, programador, projetista e testador.</p></details>
+    <details><summary>Quem escreve e quem analisa no pair programming?</summary><p>O controlador escreve; o observador ou navegador analisa. Eles trocam com frequência.</p></details>
+    <details><summary>Onde o walkthrough pode ser a única opção razoável?</summary><p>Com muitos participantes, quando não dá para preparar todos.</p></details>
+    <details><summary>Por que a prova de correção é pouco usada?</summary><p>Custo alto, e a validação continua sendo exigida.</p></details>
+  </section>
+</article>
+
+<article data-aula="14">
+  <h2>Aula 14: Falhas e defeitos, do reporte ao encerramento</h2>
+  <div class="ideia">O teste mostra a <b>falha</b>. Você investiga, abre o <b>defeito</b> e o acompanha até <b>encerrar</b>.</div>
+  <p class="analogia"><b>Pense assim:</b> no hospital, o sintoma é a falha, o diagnóstico é o defeito e o prontuário é a ferramenta de acompanhamento.</p>
+  <section><h3>Como reportar</h3>
+    <ul>
+      <li>Teste expõe falhas; revisão e inspeção apontam o defeito direto.</li>
+      <li>Ligue a falha ao <b>caso de teste e à massa</b>, dê detalhes para <b>reproduzir</b> e anexe <b>evidência</b>.</li>
+      <li>Abra logo. O acompanhamento é feito sobre os <b>defeitos</b>, idealmente todo dia.</li>
+      <li><b>Campos:</b> ID; falha e evidências; datas (abertura, início e fim da correção, reincidência, encerramento); caso, massa e script; descrição; severidade, causa e prioridade; status; responsável.</li>
+    </ul>
+  </section>
+  <section><h3>Ciclo de vida</h3>
+    <div class="cadeia"><span>Novo</span><span>Pendente</span><span>Corrigido</span><span>Revisado / retestado</span><span>Encerrado</span></div>
+    <p>Reprovou no reteste: volta a Pendente. Voltou depois de encerrado: <b>Recorrente</b>, que também é um tipo de "Aberto".</p>
+    <p class="nota">O slide chama o estado final de "Corrigido". Usamos "Encerrado" para não confundir com o outro.</p>
+  </section>
+  <section><h3>Três classificações que se confundem</h3>
+    <div class="table"><table>
+      <tr><th>Classificação</th><th>Pergunta</th><th>Valores</th></tr>
+      <tr><td><b>Severidade</b></td><td>Qual o estrago?</td><td>Interruptor do projeto, crítico, não crítico, estético</td></tr>
+      <tr><td><b>Prioridade</b></td><td>Quando corrigir?</td><td>Alta (imediata), média (o quanto antes), baixa (depois das outras)</td></tr>
+      <tr><td><b>Causa</b></td><td>Que erro humano gerou?</td><td>Teste, codificação, dados, modelagem, requisitos</td></tr>
+    </table></div>
+    <p>Nome da empresa errado na tela inicial: severidade baixa e prioridade alta.</p>
+  </section>
+  <section><h3>As curvas esperadas</h3>
+    <div class="curvas">
+      <figure><svg viewBox="0 0 200 110" role="img" aria-label="Curva acumulada que sobe rápido e estabiliza"><path d="M20 10V90H190" fill="none" stroke="#6e6e73"/><path d="M20 90C50 40 90 24 190 20" fill="none" stroke="#0071e3" stroke-width="3"/></svg><figcaption><b>Acumulada:</b> sobe rápido e estabiliza</figcaption></figure>
+      <figure><svg viewBox="0 0 200 110" role="img" aria-label="Curva por sprint em forma de parábola"><path d="M20 10V90H190" fill="none" stroke="#6e6e73"/><path d="M20 90C60 0 140 0 188 88" fill="none" stroke="#0071e3" stroke-width="3"/></svg><figcaption><b>Por sprint:</b> parábola, sobe e desce</figcaption></figure>
+    </div>
+    <p>Defeitos novos caindo pode significar <b>equipe errando menos</b> ou <b>teste e revisão perdendo eficácia</b>. Investigue.</p>
+  </section>
+  <section><h3>Gap: o que falta corrigir</h3>
+    <p class="formula">Gap = abertos acumulados − corrigidos acumulados</p>
+    <div class="table"><table>
+      <tr><th>Sprint</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>Novos</td><td>1</td><td>3</td><td>4</td><td>2</td><td>0</td></tr>
+      <tr><td>Corrigidos</td><td>0</td><td>1</td><td>2</td><td>4</td><td>2</td></tr>
+      <tr><td><b>Gap</b></td><td>1</td><td>3</td><td>5</td><td>3</td><td>1</td></tr>
+    </table></div>
+    <p><b>Subindo:</b> faltam recursos ou prioridade. <b>Caindo:</b> restam menos defeitos. Latência alta sugere dificuldade de correção ou falta de tempo.</p>
+    <p class="nota">No gráfico do slide, a seta do sprint 4 sugere gap 6. O correto é 3.</p>
+  </section>
+  <section><h3>Aprender com os dados</h3>
+    <p>Muitos interruptores ou críticos: investigue a origem. Documente vícios do time, erros de teste, novos tipos de defeito e relações de causa e efeito. Isso realimenta a estratégia de teste e os checklists.</p>
+  </section>
+  <section><h3>Um reporte completo de exemplo</h3>
+    <div class="table"><table>
+      <tr><th>Campo</th><th>Conteúdo (dados fictícios)</th></tr>
+      <tr><td>ID</td><td>BUG-042</td></tr>
+      <tr><td>Falha e evidência</td><td>Saque válido recusado; captura de tela anexa</td></tr>
+      <tr><td>Caso, massa e script</td><td>CT-017; saldo 500, limite 1000, saque 1500; roteiro de saque</td></tr>
+      <tr><td>Datas</td><td>Abertura 10/03; início 11/03; fim 12/03; encerramento 13/03</td></tr>
+      <tr><td>Descrição</td><td>Condição usa menor em vez de menor ou igual</td></tr>
+      <tr><td>Severidade, causa, prioridade</td><td>Crítico; erro de codificação; alta</td></tr>
+      <tr><td>Status e responsável</td><td>Encerrado; pessoa da equipe de desenvolvimento</td></tr>
+    </table></div>
+    <p>Neste exemplo a idade do defeito é de 3 dias (abertura até encerramento).</p>
+  </section>
+  <section><h3>Falha e defeito nem sempre são um para um</h3>
+    <p>A relação pode ser 1:1, 1:N ou N:1: uma falha pode vir de vários defeitos, e um defeito pode causar várias falhas. Por isso se analisa a falha antes de abrir e acompanhar os defeitos.</p>
+  </section>
+  <section><h3>Classificações com exemplos</h3>
+    <div class="table"><table>
+      <tr><th>Severidade</th><th>Exemplo</th></tr>
+      <tr><td>Interruptor</td><td>O sistema não abre e o teste não pode continuar</td></tr>
+      <tr><td>Crítico</td><td>Juros calculados errado</td></tr>
+      <tr><td>Não crítico</td><td>Um filtro não é lembrado na próxima visita</td></tr>
+      <tr><td>Estético</td><td>Ícone desalinhado</td></tr>
+    </table></div>
+    <div class="table"><table>
+      <tr><th>Causa</th><th>Exemplo</th></tr>
+      <tr><td>Erro de teste</td><td>Saída esperada calculada errado; corrige o caso e testa de novo</td></tr>
+      <tr><td>Codificação</td><td>Inicialização, condição, laço ou interface errada</td></tr>
+      <tr><td>Dados</td><td>Tipo inteiro usado para valor com centavos</td></tr>
+      <tr><td>Modelagem</td><td>Relacionamento 1:1 que deveria ser 1:N</td></tr>
+      <tr><td>Requisitos</td><td>Regra escrita errado no documento</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Métricas que saem do acompanhamento</h3>
+    <ul>
+      <li><b>Execução:</b> TCTNE / TCTE, TCTRF / TCTE e TF / TCTE.</li>
+      <li><b>Idade do defeito:</b> tempo entre abrir e encerrar.</li>
+      <li><b>MTTR:</b> tempo médio para corrigir, geral ou por categoria.</li>
+      <li><b>Densidade:</b> defeitos por KLOC, no sistema, módulo, componente ou serviço. No gráfico do slide, é maior em módulos muito simples e muito complexos.</li>
+    </ul>
+  </section>
+  <section><h3>Calculando o gap do zero</h3>
+    <ol>
+      <li>Some os defeitos abertos até o sprint desejado.</li>
+      <li>Some os corrigidos até o mesmo sprint.</li>
+      <li>Subtraia.</li>
+    </ol>
+    <p>Exemplo: abertos 6, 10, 9 e corrigidos 2, 5, 7. No sprint 1: 6 − 2 = 4. No 2: 16 − 7 = 9. No 3: 25 − 14 = 11. O gap está crescendo, sinal de falta de recursos ou de prioridade.</p>
+    <p>O gap pode ser visto por severidade ou por causa. A latência aceitável não precisa ser igual para todo tipo de bug.</p>
+  </section>
+  <div class="truque"><b>Para decorar:</b> <b>S</b>everidade é o <b>s</b>tr<b>a</b>go; <b>P</b>rioridade é o <b>p</b>razo.</div>
+  <section><h3>Pegadinhas</h3>
+    <div class="table pega"><table>
+      <tr><th>Certo</th><th>Falso</th></tr>
+      <tr><td>O acompanhamento é sobre defeitos</td><td>Sobre falhas</td></tr>
+      <tr><td>Acumulada estabiliza</td><td>A por sprint estabiliza crescendo</td></tr>
+      <tr><td>Gap crescente indica falta de recursos ou prioridade</td><td>Indica melhora</td></tr>
+      <tr><td>Erro na saída esperada é erro de teste</td><td>Erro de codificação</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Teste-se</h3>
+    <details><summary>O que anexar ao reportar uma falha?</summary><p>Evidência, caso de teste, massa de dados e passos para reproduzir.</p></details>
+    <details><summary>Abertos 5, 8, 4 e corrigidos 2, 5, 7. Gap final?</summary><p>17 − 14 = 3.</p></details>
+    <details><summary>Programa usa &gt; em vez de &gt;=. Qual a causa?</summary><p>Erro de codificação.</p></details>
+  <details><summary>Quais datas registrar em um defeito?</summary><p>Abertura, início da correção, fim da correção, reincidência (se houver) e encerramento.</p></details>
+    <details><summary>Severidade e prioridade são a mesma coisa?</summary><p>Não. Severidade é o impacto; prioridade é a urgência.</p></details>
+    <details><summary>Um defeito reprovado no reteste vai para onde?</summary><p>Volta para Pendente, dentro de Em correção.</p></details>
+    <details><summary>O que investigar se há muitos defeitos críticos?</summary><p>A origem: revisões e inspeções, testes e processos de desenvolvimento, análise e design.</p></details>
+    <details><summary>Qual a periodicidade ideal do acompanhamento?</summary><p>Diária, ou menor se possível.</p></details>
+  </section>
+</article>
+
+<article data-aula="15">
+  <h2>Aula 15: Métricas de teste</h2>
+  <div class="ideia"><b>Medida</b> é o número. <b>Métrica</b> é a conta. <b>Indicador</b> é a conta usada para decidir.</div>
+  <p class="analogia"><b>Pense assim:</b> 120 km em 1,5 h são medidas. Dividir um pelo outro (80 km/h) é a métrica. Comparar com o limite da via é o indicador.</p>
+  <section><h3>Definições</h3>
+    <ul>
+      <li><b>Métrica:</b> o grau em que um sistema ou processo tem uma propriedade; é uma <b>função</b>.</li>
+      <li><b>Medida:</b> o <b>resultado</b> obtido. Na prática, os termos são usados como sinônimos.</li>
+      <li><b>Indicador</b> (complemento): métrica comparada a uma meta.</li>
+      <li>"Você não controla aquilo que não pode medir." (DeMarco)</li>
+      <li><b>Famílias:</b> execução e progresso, eficácia e eficiência, custo, defeitos; também cobertura, automação e situação do teste.</li>
+    </ul>
+  </section>
+  <section><h3>Decifre as siglas</h3>
+    <p><b>TC</b> = casos de teste. <b>E</b> = executados. <b>NE</b> = não executados. <b>RF</b> = revelaram falhas. <b>TF</b> = total de falhas. <b>TGT</b> = gasto com teste. <b>TCB</b> = tempo de correção do bug. <b>TGCB</b> = gasto com correção. <b>TBC</b> = bugs corrigidos.</p>
+  </section>
+  <section><h3>Um exemplo resolve todas as fórmulas</h3>
+    <p>Dados: 100 casos projetados, 80 executados, 16 revelaram falhas, 20 falhas, R$ 4.000 em teste, 10 bugs corrigidos em 50 horas por R$ 3.000, 25 defeitos dos quais 3 reabertos.</p>
+    <div class="table"><table>
+      <tr><th>Métrica</th><th>Fórmula</th><th>Resultado</th></tr>
+      <tr><td>Conclusão dos testes</td><td>TCTE / TCT</td><td>80 / 100 = 80%</td></tr>
+      <tr><td>Razão de execução</td><td>TCTNE / TCTE</td><td>20 / 80 = 0,25</td></tr>
+      <tr><td>Efetividade dos casos</td><td>TCTRF / TCTE</td><td>16 / 80 = 20%</td></tr>
+      <tr><td>Eficácia dos testes</td><td>TF / TCTE</td><td>20 / 80 = 0,25</td></tr>
+      <tr><td>Custo para expor falha</td><td>TGT / TF</td><td>4.000 / 20 = R$ 200</td></tr>
+      <tr><td>Custo para corrigir bug</td><td>∑TGCB / TBC</td><td>3.000 / 10 = R$ 300</td></tr>
+      <tr><td>MTTR (tempo médio de reparo)</td><td>∑TCB / TBC</td><td>50 / 10 = 5 h</td></tr>
+      <tr><td>Retrabalho</td><td>Reabertos / total</td><td>3 / 25 = 12%</td></tr>
+      <tr><td>Densidade de defeitos (25 em 5 KLOC)</td><td>Defeitos / KLOC</td><td>25 / 5 = 5</td></tr>
+    </table></div>
+    <p><b>Outras:</b> idade do defeito (abertura até encerramento), razão por severidade ou por causa (do grupo / total) e gap. A densidade tipicamente não deveria passar de 10 por KLOC e é maior em módulos muito simples ou muito complexos.</p>
+  </section>
+  <section><h3>Analisar</h3>
+    <ul>
+      <li>Por severidade, para achar a <b>parte da arquitetura</b> propensa a erros (classe, módulo, API, front, back).</li>
+      <li>Por <b>causa-raiz</b>: revisão fraca, teste mal projetado, problema de desenvolvimento ou de design.</li>
+    </ul>
+  </section>
+  <section><h3>De onde vem a ideia de medir</h3>
+    <ul>
+      <li><b>Medir</b> é avaliar uma grandeza comparando com outra da mesma espécie, tomada como unidade.</li>
+      <li>A medição registra efeitos passados para prever quantitativamente o futuro.</li>
+      <li>Para o BPM CBOK, medida é a quantificação de dados com padrão e qualidade aceitáveis, e métrica é uma extrapolação de medidas que leva a conclusões.</li>
+      <li>Exemplos de medidas: tempo excedido em uma tarefa, tarefas reabertas no sprint, horas extras no sprint.</li>
+      <li>"O único fracasso imperdoável é a incapacidade de aprender com os erros do passado." (DeMarco)</li>
+    </ul>
+  </section>
+  <section><h3>O que cada fórmula responde</h3>
+    <div class="table"><table>
+      <tr><th>Pergunta</th><th>Métrica</th><th>Como ler</th></tr>
+      <tr><td>Quanto do planejado já rodou?</td><td>Conclusão: TCTE / TCT</td><td>Mais perto de 100%, mais adiantado</td></tr>
+      <tr><td>Quanto falta em relação ao feito?</td><td>TCTNE / TCTE</td><td>Quanto menor, melhor o progresso</td></tr>
+      <tr><td>Que parte dos casos encontrou problema?</td><td>Efetividade: TCTRF / TCTE</td><td>Mostra a capacidade dos casos de revelar falhas</td></tr>
+      <tr><td>Quantas falhas por caso executado?</td><td>Eficácia: TF / TCTE</td><td>Um caso pode revelar mais de uma</td></tr>
+      <tr><td>Quanto custa achar uma falha?</td><td>TGT / TF</td><td>Custo por falha exposta</td></tr>
+      <tr><td>Quanto custa corrigir um bug?</td><td>∑TGCB / TBC</td><td>Custo médio</td></tr>
+      <tr><td>Quanto demora corrigir?</td><td>MTTR: ∑TCB / TBC</td><td>Geral e por tipo de bug</td></tr>
+      <tr><td>As correções estão segurando?</td><td>Reabertos / total</td><td>Alto indica correção fraca</td></tr>
+      <tr><td>Onde se concentram os problemas?</td><td>Densidade e razões por severidade e causa</td><td>Aponta módulos e origens</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Exercício completo para resolver</h3>
+    <p>Projeto com 150 casos projetados e 120 executados; 18 casos revelaram falhas, num total de 30 falhas; R$ 9.000 gastos em teste; 20 bugs corrigidos em 90 horas por R$ 5.000; 40 defeitos, dos quais 6 reabertos e 10 interruptores; 8 KLOC.</p>
+    <details><summary>TCTNE, conclusão e razão de execução</summary><p>TCTNE = 30. Conclusão = 120/150 = 80%. Razão = 30/120 = 0,25.</p></details>
+    <details><summary>Efetividade e eficácia</summary><p>Efetividade = 18/120 = 15%. Eficácia = 30/120 = 0,25.</p></details>
+    <details><summary>Custos e MTTR</summary><p>Expor falha = 9.000/30 = R$ 300. Corrigir bug = 5.000/20 = R$ 250. MTTR = 90/20 = 4,5 horas.</p></details>
+    <details><summary>Retrabalho, densidade e razão de interruptores</summary><p>Retrabalho = 6/40 = 15%. Densidade = 40/8 = 5 por KLOC. Interruptores = 10/40 = 25%.</p></details>
+    <details><summary>O que os números sugerem?</summary><p>Um quarto dos defeitos interrompe o projeto: investigar arquitetura e causa raiz. A densidade está abaixo da referência de 10.</p></details>
+  </section>
+  <section><h3>Interpretando as curvas</h3>
+    <ul>
+      <li>Esperado: acumulada cresce rápido no início e estabiliza; por sprint tem forma de parábola. Curva diferente pede investigação.</li>
+      <li>Recortes possíveis: total, severidade e tipo de erro humano.</li>
+      <li>Documente as lições aprendidas e use-as para ajustar estratégia de teste, checklists e procedimentos de revisão.</li>
+    </ul>
+  </section>
+  <div class="truque"><b>Para decorar:</b> coisa de <b>teste</b> divide por <b>executados</b>. Coisa de <b>correção</b> divide por <b>bugs corrigidos</b>. Gasto para <b>expor</b> divide por <b>falhas</b>.</div>
+  <section><h3>Pegadinhas</h3>
+    <div class="table pega"><table>
+      <tr><th>Certo</th><th>Falso</th></tr>
+      <tr><td>Métrica é a função; medida, o resultado</td><td>O contrário</td></tr>
+      <tr><td>Efetividade conta casos que revelaram falha (máximo 1)</td><td>Conta o total de falhas</td></tr>
+      <tr><td>Eficácia conta falhas (pode passar de 1)</td><td>Nunca passa de 1</td></tr>
+      <tr><td>Retrabalho = reabertos / total</td><td>Total / reabertos</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Teste-se</h3>
+    <details><summary>60 executados, 9 revelaram falhas, 12 falhas. Efetividade e eficácia?</summary><p>9/60 = 15% e 12/60 = 0,20.</p></details>
+    <details><summary>Bugs corrigidos em 2, 4, 6 e 8 horas. MTTR?</summary><p>20 / 4 = 5 h.</p></details>
+    <details><summary>14 defeitos em 2 KLOC. Densidade?</summary><p>7 defeitos por KLOC.</p></details>
+  <details><summary>O que é uma medida típica de software?</summary><p>Defeitos de um componente em relação ao número de KLOC.</p></details>
+    <details><summary>Quais são os tipos principais de métricas de teste?</summary><p>Execução e progresso, eficácia e eficiência, custos, e as vindas da análise de defeitos.</p></details>
+    <details><summary>Como calcular a razão de defeitos por tipo de erro humano?</summary><p>Defeitos daquele tipo divididos pelo total de defeitos.</p></details>
+    <details><summary>Muitos defeitos críticos: sob quais duas perspectivas analisar?</summary><p>Arquitetura (onde estão) e causa raiz (que erro os gerou).</p></details>
+  </section>
+</article>
+
+<article data-aula="16">
+  <h2>Folha final: leia antes da prova</h2>
+  <div class="cadeia"><span>Erro humano</span><span>Defeito</span><span>Erro</span><span>Falha</span></div>
+  <section><h3>Pares que ele pode trocar</h3>
+    <div class="table"><table>
+      <tr><th>Assunto</th><th>Um lado</th><th>Outro lado</th></tr>
+      <tr><td>Qualidade</td><td>SQA: processo</td><td>SQC: produto</td></tr>
+      <tr><td>Análise</td><td>Estática: defeito, sem executar</td><td>Dinâmica: falha, executando</td></tr>
+      <tr><td>Artefato</td><td>Intermediário: estático</td><td>Final: dinâmico</td></tr>
+      <tr><td>Propriedade</td><td>Completude: não falta</td><td>Consistência: não conflita</td></tr>
+      <tr><td>Propriedade</td><td>Ambiguidade: várias leituras</td><td>Redundância: repetição</td></tr>
+      <tr><td>Revisão</td><td>RTF: preparação prévia</td><td>Walkthrough: preleção</td></tr>
+      <tr><td>Revisão</td><td>Peer review: um colega depois</td><td>Pair: ao mesmo tempo</td></tr>
+      <tr><td>Defeito</td><td>Severidade: impacto</td><td>Prioridade: urgência</td></tr>
+      <tr><td>Curva</td><td>Acumulada: estabiliza</td><td>Por sprint: parábola</td></tr>
+      <tr><td>Métrica</td><td>Efetividade: TCTRF / TCTE</td><td>Eficácia: TF / TCTE</td></tr>
+      <tr><td>OO</td><td>Intra: dentro do método ou classe</td><td>Inter: entre classes</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Números</h3>
+    <div class="table"><table>
+      <tr><td>RTF</td><td>3 a 5 pessoas; sessão de 90 a 120 min; 120 linhas por hora</td></tr>
+      <tr><td>Revisão de código</td><td>Cerca de 1 h; 200 a 400 linhas</td></tr>
+      <tr><td>Inspeções dos anos 1970</td><td>4 a 6 pessoas</td></tr>
+      <tr><td>Origem dos bugs</td><td>60% análise e design; 40% codificação</td></tr>
+      <tr><td>Remoção média (Jones)</td><td>40% nada; 65% QA e testes; 85% inspeções; 99% tudo</td></tr>
+      <tr><td>Densidade</td><td>Tipicamente até 10 por KLOC</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Listas</h3>
+    <ul>
+      <li><b>8 propriedades:</b> 3 C, 2 Não, 3 A.</li>
+      <li><b>6 etapas da inspeção:</b> Pedro Viu Paula Sair Com Fome.</li>
+      <li><b>3 particionamentos OO:</b> estados, atributos, categorias.</li>
+      <li><b>5 categorias de métodos:</b> inicialização, computação, ajuste, consulta, predicativo.</li>
+      <li><b>7 pecados:</b> 3 de pessoas, 2 de reunião, 2 de foco.</li>
+    </ul>
+  </section>
+  <section><h3>Frases e donos</h3>
+    <div class="table"><table>
+      <tr><td>"Cada reuso é aplicado em um novo contexto, logo reteste é prudente"</td><td>Binder, aula 10</td></tr>
+      <tr><td>"Revisões... como lápis precisam de borrachas"</td><td>Freedman e Weinberg, aula 11</td></tr>
+      <tr><td>"Inspecionando a qualidade, e não manufaturando com qualidade"</td><td>Krantz (Velcro), aula 12</td></tr>
+      <tr><td>"Você não controla aquilo que não pode medir"</td><td>DeMarco, aula 15</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Roteiro para questão de thread</h3>
+    <ol>
+      <li>Ache o nó inicial e siga <b>uma seta por vez</b>.</li>
+      <li>Cada laço repete o número do nó.</li>
+      <li>Confira a <b>condição</b> entre colchetes antes de usar a seta.</li>
+      <li>Ao descrever, diga evento, condição e ação.</li>
+      <li>Para valor limite, procure um <b>número com fronteira</b>. Botão não tem partição.</li>
+    </ol>
+  </section>
+<section><h3>Glossário rápido de A a Z</h3>
+    <div class="table"><table>
+      <tr><td>Amplificação</td><td>Um defeito gera outros nas fases seguintes</td></tr>
+      <tr><td>Artefato</td><td>Qualquer item produzido: documento, modelo, código</td></tr>
+      <tr><td>Checklist</td><td>Lista de verificação usada na revisão</td></tr>
+      <tr><td>Defeito</td><td>Imperfeição em um artefato</td></tr>
+      <tr><td>Estado</td><td>Situação de um objeto ou defeito que muda por eventos</td></tr>
+      <tr><td>Falha</td><td>Resultado inaceitável percebido na execução</td></tr>
+      <tr><td>Gap</td><td>Abertos menos corrigidos</td></tr>
+      <tr><td>Herança estrita</td><td>Subclasse herda o método sem modificar</td></tr>
+      <tr><td>Indicador</td><td>Métrica comparada a uma meta</td></tr>
+      <tr><td>KLOC</td><td>Mil linhas de código</td></tr>
+      <tr><td>Latência</td><td>Tempo escondido entre causa e manifestação</td></tr>
+      <tr><td>MTTR</td><td>Tempo médio de reparo</td></tr>
+      <tr><td>Overlook</td><td>O autor olhar por cima o próprio material</td></tr>
+      <tr><td>Retrabalho</td><td>Proporção de defeitos reabertos</td></tr>
+      <tr><td>RTF</td><td>Revisão técnica formal</td></tr>
+      <tr><td>Thread</td><td>Sequência de transições de ponta a ponta</td></tr>
+      <tr><td>Tracking</td><td>Acompanhamento do ciclo de vida do defeito</td></tr>
+      <tr><td>Yield</td><td>Parte dos defeitos removida antes de passar adiante</td></tr>
+    </table></div>
+  </section>
+  <section><h3>Todas as fórmulas</h3>
+    <div class="table"><table>
+      <tr><td>TCT</td><td>TCTE + TCTNE</td></tr>
+      <tr><td>Conclusão e razão</td><td>TCTE / TCT e TCTNE / TCTE</td></tr>
+      <tr><td>Efetividade e eficácia</td><td>TCTRF / TCTE e TF / TCTE</td></tr>
+      <tr><td>Custos</td><td>TGT / TF e ∑TGCB / TBC</td></tr>
+      <tr><td>MTTR</td><td>∑TCB / TBC</td></tr>
+      <tr><td>Retrabalho</td><td>Reabertos / total</td></tr>
+      <tr><td>Razões</td><td>Por severidade ou causa / total</td></tr>
+      <tr><td>Densidade</td><td>Defeitos / KLOC</td></tr>
+      <tr><td>Gap</td><td>Abertos acumulados − corrigidos acumulados</td></tr>
+      <tr><td>Yield</td><td>a / (a + b)</td></tr>
+    </table></div>
+  </section>
+</article>
+
+    <div class="row" style="margin-top:32px"><button class="btn" id="goQuiz">Fazer simulado desta aula</button></div>
+  </div>
+
+  <div id="v-simulados" hidden><div class="quiz" id="quiz"></div></div>
+  <div id="v-prova" hidden>
+    <h2>Como ele cobra</h2>
+    <p class="lead" style="margin-top:8px">Análise de uma P1 corrigida, das aulas 01 a 09.</p>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-exame="p2s">Simulado P2</button>
+      <button class="btn ghost" data-exame="p2">P2 com sorteio</button>
+      <button class="btn ghost" data-exame="p1">Refazer a P1</button>
+    </div>
+    <p class="best local" hidden style="margin-top:12px">Para imprimir: <a href="../07%20-%20Simulado%20P2/Simulado_P2.pdf">Simulado P2 em PDF</a> e <a href="../07%20-%20Simulado%20P2/Simulado_P2_Gabarito.pdf">gabarito</a>.</p>
+    <article>
+      <section><h3>Estrutura da prova (10 pontos)</h3>
+        <div class="table"><table>
+          <tr><th>Formato</th><th>Pontos</th></tr>
+          <tr><td>Afirmações I, II e III (duas questões)</td><td>2,0</td></tr>
+          <tr><td>Completar lacunas</td><td>1,0</td></tr>
+          <tr><td>Asserções ligadas por "POR ISSO"</td><td>1,0</td></tr>
+          <tr><td>Associar conceito e definição, com sobras e desconto por erro</td><td>2,0</td></tr>
+          <tr><td>Aplicação em um cenário: threads, particionamento e valor limite</td><td>4,0</td></tr>
+        </table></div>
+      </section>
+      <section><h3>Padrões das questões</h3>
+        <ol>
+          <li><b>Frase do slide com uma palavra trocada.</b> "Consertar o <i>defeito</i>" virou "consertar a <i>falha</i>". "Base" virou "ponta". "Produção" virou "pré-produção".</li>
+          <li><b>Frase de efeito vira enunciado.</b> "Se não existirem expectativas, não existirão surpresas" está na aula 03.</li>
+          <li><b>O que o slide manda memorizar cai.</b> A aula 07 pede para memorizar <i>asserts</i>, e o termo apareceu em duas questões.</li>
+          <li><b>Definição quase literal.</b> A associação copia o texto dos slides.</li>
+          <li><b>Leitura atenta do diagrama.</b> Cada nó e cada condição contam na thread.</li>
+          <li><b>Justificativa pelo critério da técnica.</b> Fale em campo digitável, classe válida e faixa de valores. A aparência da tela não justifica.</li>
+        </ol>
+      </section>
+      <section><h3>Na hora de responder</h3>
+        <ul>
+          <li>Uma afirmação só é verdadeira se todas as palavras estiverem certas. Sublinhe defeito, falha, erro, base, topo.</li>
+          <li>Na associação, cada erro desconta um acerto. Marque só quando achar mais provável acertar do que errar.</li>
+          <li>Na thread, percorra o diagrama transição por transição, sem pular telas intermediárias.</li>
+          <li>Botões geram eventos. Particionamento e valor limite se aplicam a dados de entrada.</li>
+        </ul>
+      </section>
+      <section><h3>Gabarito comentado da P1</h3>
+        <div class="table"><table>
+          <tr><th>Questão</th><th>Aulas</th><th>Resposta</th></tr>
+          <tr><td>1. Expectativas e oráculo</td><td>03, 07</td><td>e: as três são verdadeiras</td></tr>
+          <tr><td>2. Lacunas</td><td>03</td><td>d: elementos de teste, saída esperada, oráculo</td></tr>
+          <tr><td>3. Custo de correção</td><td>02</td><td>e: as duas são falsas</td></tr>
+          <tr><td>4. Pirâmide do teste</td><td>03, 07, 09</td><td>c: II e III (veja o aviso)</td></tr>
+          <tr><td>Associação</td><td>02, 03</td><td>Erro computacional: diferença entre obtido e esperado. Teste: executar para encontrar erros</td></tr>
+          <tr><td>Thread 1-1-3-3-3-4</td><td>08</td><td>Marcar apenas ida, buscar, dois eventos no nó 3, pagar</td></tr>
+          <tr><td>Ir para o débito</td><td>08</td><td>Clique na opção débito</td></tr>
+          <tr><td>Thread E2E com PIX</td><td>08, 09</td><td><code>1-1-3-3-3-3-4-6-6-6-7</code></td></tr>
+          <tr><td>Particionamento de equivalência</td><td>05a</td><td>Cartão, código de segurança, parcelas e nome</td></tr>
+          <tr><td>Partição limite</td><td>05a</td><td>Número de parcelas, faixa de 1 a 6</td></tr>
+        </table></div>
+      </section>
+      <section class="alert"><h3>Aviso sobre a questão 4</h3>
+        <p>Na prova fotografada, a correção parece marcar a alternativa d (I e III). A afirmação I põe os testes unitários na ponta da pirâmide, e os slides os põem na base. Pelos slides, a resposta é c. Vale pedir revisão ao professor.</p>
+      </section>
+      <section><h3>Definições para saber quase de cor</h3>
+        <div class="table"><table>
+          <tr><th>Termo</th><th>Definição dos slides</th></tr>
+          <tr><td>Erro computacional</td><td>Diferença entre o valor obtido e o valor esperado</td></tr>
+          <tr><td>Erro humano</td><td>Atividade humana executada de forma equivocada, que resultará incorretamente</td></tr>
+          <tr><td>Defeito</td><td>Imperfeição em um artefato; representação do erro humano</td></tr>
+          <tr><td>Falha</td><td>Resultado fora dos limites aceitáveis, perceptível pelo usuário, obtido na execução</td></tr>
+          <tr><td>Teste de software</td><td>Executar um programa com o objetivo de encontrar erros; falhando nisso, aumentar a confiança</td></tr>
+          <tr><td>Caso de teste</td><td>Entradas e saídas esperadas para verificar um objeto (requisito de teste)</td></tr>
+          <tr><td>Oráculo</td><td>Aponta, adiantadamente, a saída esperada</td></tr>
+          <tr><td>Suíte</td><td>Agrupamento de casos de teste por critérios do planejamento</td></tr>
+          <tr><td>Script</td><td>Caso de teste traduzido em uma sequência de passos</td></tr>
+        </table></div>
+      </section>
+      <section><h3>Aposta para a P2</h3>
+        <p>Isto é uma previsão a partir do estilo da P1. O professor pode cobrar de outro jeito.</p>
+        <div class="table"><table>
+          <tr><th>Frase de efeito</th><th>Aula</th></tr>
+          <tr><td>"Cada reuso é aplicado em um novo contexto, logo reteste é prudente" (Binder)</td><td>10</td></tr>
+          <tr><td>"Todo trabalho técnico precisa de revisões pela mesma razão que os lápis precisam de borrachas"</td><td>11</td></tr>
+          <tr><td>"Estávamos inspecionando a qualidade do produto, e não manufaturando o produto com qualidade"</td><td>12</td></tr>
+          <tr><td>"Você não controla aquilo que não pode medir" (DeMarco)</td><td>15</td></tr>
+        </table></div>
+        <div class="table"><table>
+          <tr><th>O certo</th><th>Troca provável</th></tr>
+          <tr><td>Atividades estáticas detectam <b>defeitos</b></td><td>falhas</td></tr>
+          <tr><td>SQA avalia <b>processos</b></td><td>artefatos</td></tr>
+          <tr><td>A inspeção encontra defeitos <b>sem corrigi-los</b></td><td>e os corrige</td></tr>
+          <tr><td>No <b>walkthrough</b>, a preleção substitui a preparação</td><td>na RTF</td></tr>
+          <tr><td>O acompanhamento é feito sobre <b>defeitos</b></td><td>falhas</td></tr>
+          <tr><td>Método herdado sem mudança <b>deve</b> ser retestado</td><td>dispensa reteste</td></tr>
+          <tr><td>Curva <b>acumulada</b> estabiliza; <b>por sprint</b> é parábola</td><td>curvas invertidas</td></tr>
+          <tr><td>Retrabalho = <b>reabertos / total</b></td><td>total / reabertos</td></tr>
+        </table></div>
+        <p>Aplicação provável: diagramas de estados (aulas 10 e 14), cálculo de métricas e gap (aula 15) e análise de uma curva de defeitos.</p>
+      </section>
+    </article>
+  </div>
+
+  <div id="v-exame" hidden><div class="paper" id="folha"></div></div>
+</main>
+
+<footer><div class="wrap">Material de estudo baseado nos slides das aulas e em uma P1 corrigida. Onde há correção ou complemento, confirme com o professor o que vale na prova.</div></footer>
+
+<script>
+const AULAS = {
+  10:["Teste orientado a objetos","Estados, particionamentos e integração entre classes."],
+  11:["Controle e garantia","SQA, SQC, análise estática e dinâmica."],
+  12:["Valor das técnicas estáticas","Propriedades dos artefatos, revisões e Yield."],
+  13:["Técnicas estáticas","RTF, peer review, walkthrough e pair programming."],
+  14:["Falhas e defeitos","Reporte, ciclo de vida, severidade e prioridade."],
+  15:["Métricas de teste","Fórmulas, curvas de defeitos e gap."]
+};
+// Em cada questão, a primeira alternativa é a correta; a ordem é embaralhada ao exibir.
+const Q = [
+[10,"Um método é herdado da superclasse sem nenhuma modificação. O que fazer?",["Retestar no contexto da subclasse","Considerar testado, pois passou na superclasse","Retestar só se a superclasse for abstrata","Trocar o teste por uma revisão de código"],"A herança cria um novo contexto para o método, mesmo sem sobrescrita."],
+[10,"Uma Conta com saldo 200 e limite 100 executa sacar(250) e depois sacar(60). Como termina?",["Saldo −50, devedora","Saldo −110, devedora","Saldo 140, credora","Saldo 200, credora"],"250 ≤ 300, então o primeiro saque é aceito. Sobram 50 disponíveis, e o saque de 60 é recusado."],
+[10,"No particionamento por categorias de métodos, getSaldo() é um método de:",["Consulta","Computação","Predicado","Inicialização"],"Getters são métodos de consulta."],
+[10,"O que faz objetos exigirem testes com sequências de chamadas, diferente de funções isoladas?",["A retenção de estado entre chamadas","A sobrecarga de construtores","A compilação em bytecode","A visibilidade pública dos métodos"],"O objeto lembra o que aconteceu antes, e o resultado de uma chamada depende das anteriores."],
+[10,"Testar a chamada de um método da classe Conta feita pela classe Banco é um teste:",["Inter classes","Intra método","Intra classe","De aceitação"],"Duas classes colaborando caracterizam integração entre classes."],
+[10,"Qual é a ordem do particionamento por estados?",["Estados, transições, sequências de métodos e casos de teste","Casos de teste, estados, transições e sequências","Sequências, casos de teste, estados e transições","Transições, casos de teste, sequências e estados"],"Primeiro se modela o comportamento; depois as sequências viram casos de teste."],
+[10,"O que leva uma Conta do estado Devedora ao estado Credora?",["Um depósito que deixa o saldo maior ou igual a zero","Um saque que deixa o saldo maior ou igual a zero","Uma consulta ao saldo","Um saque que usa o limite de crédito"],"Saques só diminuem o saldo. O diagrama do slide rotula essa transição como Sacar, o que é um erro."],
+[10,"Com saldo 500 e limite 1000, qual valor de saque testa o primeiro ponto acima da fronteira?",["1500,01","1500,00","1000,01","500,01"],"O saque é aceito até saldo + limite, ou seja, 1500."],
+
+[11,"Qual é uma atividade de SQA, e não de SQC?",["Avaliar se o processo de revisão do time é adequado","Executar o teste de um release","Inspecionar um diagrama de classes","Revisar o documento de requisitos"],"SQA olha o processo. SQC examina artefatos."],
+[11,"O Controle de Qualidade de Software (SQC) consiste em:",["Examinar artefatos do projeto para verificar a conformidade","Definir e avaliar a adequação dos processos","Contratar e treinar a equipe de qualidade","Medir apenas o custo do projeto"],"É a definição do SWEBOK citada no slide."],
+[11,"Sobre a análise estática, é correto afirmar que ela:",["Detecta defeitos sem executar o produto","Expõe falhas executando o produto","Só pode começar depois da codificação","Exige um release ou executável"],"Por não exigir execução, pode ser aplicada durante todo o processo."],
+[11,"O objetivo principal das atividades dinâmicas é:",["Expor falhas","Apontar diretamente a linha com defeito","Avaliar a estética dos modelos","Substituir as inspeções"],"A falha exposta ainda precisa ser analisada para localizar o defeito."],
+[11,"Entram 10 erros em uma etapa: 4 passam direto e 6 são amplificados em 1:3. Surgem 20 novos e a detecção é de 50%. Quantos passam adiante?",["21","42","15","28"],"4 + (6 × 3) + 20 = 42. Com 50% detectados, passam 21."],
+[11,"Por que o autor não é a pessoa indicada para revisar o próprio material?",["Tende a olhar por cima e não tem a isenção necessária","Não conhece o material o suficiente","Está proibido de reler o que produziu","Custa mais caro que um revisor"],"Quem conhece demais o material deixa passar problemas."],
+[11,"Qual sequência segue os conceitos da aula 02?",["Erro humano → defeito → erro → falha","Falha → defeito → erro humano → erro","Defeito → erro humano → falha → erro","Erro humano → falha → erro → defeito"],"O engano gera um defeito no artefato; ao ser executado, ele produz um erro, percebido como falha."],
+[11,"Latência de erro é o tempo entre:",["O erro computacional e a manifestação da falha","O defeito e a sua correção","A falha e a abertura do reporte","O requisito e a codificação"],"Definição coerente com a aula 02. O slide da aula 11 troca os termos; confirme com o professor."],
+
+[12,"\"O sistema deve responder rapidamente\" viola principalmente:",["Não ambiguidade","Completude","Não redundância","Adequação estética"],"\"Rapidamente\" permite interpretações diferentes."],
+[12,"O RF03 diz que o empréstimo dura 7 dias e o RF11 diz 14. O problema é de:",["Consistência","Completude","Não redundância","Informação estranha"],"Duas partes do documento entram em conflito."],
+[12,"Um requisito funcional determina, no próprio texto, a tecnologia que deve implementá-lo. Isso fere:",["A ausência de informações estranhas","A completude","A consistência","A não redundância"],"A tecnologia está fora do lugar em um requisito funcional."],
+[12,"Uma exceção de uma regra de negócio ficou fora do código. A falha é de:",["Completude","Estética","Não ambiguidade","Não redundância"],"Falta uma informação necessária."],
+[12,"A mesma regra de negócio foi copiada em três documentos. O recomendado é:",["Descrevê-la uma vez e referenciá-la","Reescrevê-la com palavras diferentes em cada um","Mantê-la copiada para facilitar a leitura","Removê-la de todos os documentos"],"Referência em vez de cópia evita redundância."],
+[12,"Foram achados 57 defeitos antes da implantação e 3 em produção. Qual é o Yield?",["0,95","0,05","0,99","0,90"],"57 / (57 + 3) = 0,95."],
+[12,"Na tabela de Capers Jones, qual a eficiência média usando só inspeções de design e código?",["85%","40%","65%","99%"],"Só inspeções (85%) superam só garantia da qualidade e testes (65%)."],
+[12,"Comparar revisões técnicas a \"manufaturar com qualidade\" significa:",["Construir qualidade durante todo o processo","Inspecionar o produto apenas no final","Eliminar a necessidade de testes","Medir o progresso contando tarefas"],"Inspecionar só no fim equivale a depender apenas do teste."],
+
+[13,"Qual é o objetivo da sessão de inspeção?",["Encontrar defeitos, sem corrigi-los","Encontrar e corrigir os defeitos","Avaliar o desempenho do autor","Treinar a equipe na linguagem"],"A correção acontece depois da sessão."],
+[13,"Em qual técnica a preleção do autor substitui a preparação prévia?",["Walkthrough","Revisão técnica formal","Peer review","Pair programming"],"No walkthrough o apresentador conduz o grupo pelo material."],
+[13,"Qual é um dos sete pecados capitais das revisões?",["A reunião desviar para a solução do problema","Os revisores usarem um checklist","A reunião ter tempo estipulado","O foco da revisão ser restrito"],"As outras três são boas práticas."],
+[13,"Quantas pessoas as restrições da RTF recomendam?",["De 3 a 5","De 1 a 2","De 7 a 10","Mais de 12"],"Grupos pequenos evitam muita polêmica."],
+[13,"Quais são os papéis no pair programming?",["Controlador e navegador","Moderador e relator","Autor e auditor","Gerente e testador"],"Um escreve, o outro analisa, e eles trocam com frequência."],
+[13,"Qual é a ordem das etapas da inspeção?",["Planejamento, visão geral, preparação, sessão, correção e follow-up","Visão geral, sessão, planejamento, preparação, correção e follow-up","Planejamento, sessão, preparação, visão geral, follow-up e correção","Preparação, planejamento, visão geral, correção, sessão e follow-up"],"Os revisores só entram na sessão depois de se prepararem."],
+[13,"Para uma revisão de código, o ritmo indicado é de cerca de:",["1 hora para 200 a 400 linhas","8 horas para 5.000 linhas","15 minutos para 1.000 linhas","1 hora para 20 linhas"],"A inspeção formal usa outro número: 120 linhas por hora."],
+[13,"Segundo a aula, qual o papel da IA nas revisões?",["Primeira linha de defesa, com humanos nos itens sensíveis","Substituir todos os revisores humanos","Atuar somente depois da implantação","Decidir sozinha a arquitetura"],"Com o básico filtrado, as pessoas focam em arquitetura e regras de negócio."],
+
+[14,"O nome da empresa está errado na tela inicial, na véspera do lançamento. Como classificar?",["Severidade baixa e prioridade alta","Severidade alta e prioridade baixa","Severidade alta e prioridade alta","Severidade baixa e prioridade baixa"],"O impacto técnico é pequeno, mas a correção é urgente."],
+[14,"Um defeito já corrigido reaparece. Seu status passa a ser:",["Recorrente","Novo","Revisado/Retestado","Corrigido"],"Ele volta a ficar aberto como recorrente."],
+[14,"Um caso de teste acusou falha porque a saída esperada estava errada. A causa é:",["Erro de teste","Erro de codificação","Erro de dados","Erro de requisito"],"Corrige-se o caso de teste e executa-se de novo."],
+[14,"O programa usa > onde deveria usar >=. A causa é:",["Erro de codificação","Erro de teste","Erro de dados","Erro de requisito"],"Condições erradas são erros de codificação."],
+[14,"O que um bom reporte de falha precisa permitir?",["Reproduzir a falha, com caso de teste, dados e evidência","Identificar quem deve ser culpado","Estimar o custo total do projeto","Dispensar a análise do defeito"],"Sem reprodução e evidência, o desenvolvedor perde tempo."],
+[14,"O acompanhamento (tracking) deve ser feito sobre:",["Os defeitos","As falhas, sem buscar a causa","Os testadores","Os casos de teste aprovados"],"A falha é analisada para chegar ao defeito, que é acompanhado."],
+[14,"Qual é a periodicidade ideal de monitoramento?",["Diária, ou menor se possível","Mensal","A cada release principal","Somente no fim do projeto"],"Acompanhar de perto evita acúmulo."],
+[14,"Diferente do teste, as revisões e inspeções apontam diretamente:",["O defeito no artefato","A falha em execução","A latência do erro","O tempo de resposta"],"Como não executam o produto, localizam o próprio defeito."],
+
+[15,"Foram projetados 80 casos de teste e 60 executados. Qual a conclusão dos testes?",["75%","25%","33%","133%"],"TCTE / TCT = 60 / 80."],
+[15,"Em 60 casos executados, 9 revelaram falhas. Qual a efetividade dos casos de teste?",["15%","20%","11%","85%"],"TCTRF / TCTE = 9 / 60."],
+[15,"Em 60 casos executados foram expostas 12 falhas. Qual a eficácia dos testes (TF / TCTE)?",["0,20","0,15","5,00","0,80"],"12 / 60 = 0,20."],
+[15,"Nos sprints 1 a 3 abriram-se 5, 8 e 4 defeitos e corrigiram-se 2, 5 e 7. Qual o gap ao fim do sprint 3?",["3","0","6","17"],"Abertos acumulados (17) menos corrigidos acumulados (14)."],
+[15,"Um componente tem 14 defeitos em 2 KLOC. Qual a densidade?",["7 defeitos/KLOC","28 defeitos/KLOC","0,14 defeito/KLOC","12 defeitos/KLOC"],"14 / 2 = 7."],
+[15,"Quatro bugs foram corrigidos em 2, 4, 6 e 8 horas. Qual o MTTR?",["5 horas","20 horas","4 horas","8 horas"],"(2 + 4 + 6 + 8) / 4 = 5."],
+[15,"Como se calcula o retrabalho?",["Defeitos reabertos / total de defeitos","Total de defeitos / defeitos reabertos","Defeitos abertos − defeitos fechados","Defeitos / KLOC"],"Mede a proporção de defeitos que voltaram."],
+[15,"O número de defeitos novos cai a cada sprint. O que concluir?",["Investigar: a equipe pode errar menos ou o controle pode ter perdido eficácia","O software está sem defeitos","A equipe com certeza melhorou","Faltam recursos para corrigir os defeitos"],"A mesma curva admite as duas leituras."],
+[15,"Qual a diferença entre métrica e medida?",["A métrica é a função e a medida é o resultado obtido","A medida é a função e a métrica é o número bruto","São sempre idênticas por definição","A métrica só serve para custos"],"Na prática os termos são usados como sinônimos, mas o slide faz essa distinção."]
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY = "vv-simulados";
+let historico = [];
+try { const h = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(h)) historico = h; } catch (e) {}
+const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(historico)); } catch (e) {} };
+
+let modo = "estudo", S = null, aulaAtual = 9, relogio = null;
+
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const daAula = n => Q.filter(q => q[0]===n);
+const porAula = k => shuffle(Object.keys(AULAS).flatMap(n => shuffle(daAula(+n)).slice(0,k)));
+const tempo = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+
+function iniciar(tipo, lista){
+  let qs, nome;
+  if (tipo==="rapido"){ qs=porAula(2); nome="Rápido"; }
+  else if (tipo==="completo"){ qs=porAula(4); nome="Completo"; }
+  else if (tipo==="todas"){ qs=shuffle(Q); nome="Todas as questões"; }
+  else if (tipo==="erros"){ qs=shuffle(lista); nome="Revisão dos erros"; }
+  else { const n=+tipo.split("-")[1]; qs=shuffle(daAula(n)); nome="Aula "+n; }
+  S = { tipo, nome, modo, i:0, inicio:Date.now(), fim:null, soErros:false, avisou:false,
+        itens: qs.map(q => ({ q, ops:shuffle(q[2].map((t,k)=>({t,ok:k===0}))), r:null })) };
+  clearInterval(relogio);
+  relogio = setInterval(() => { const t=$("#timer"); if (t && S && !S.fim) t.textContent=tempo(Date.now()-S.inicio); }, 1000);
+  render(); window.scrollTo(0,0);
+}
+
+const acertou = it => it.r!==null && it.ops[it.r].ok;
+
+function finalizar(){
+  S.fim = Date.now(); clearInterval(relogio);
+  const ok = S.itens.filter(acertou).length;
+  historico.unshift({ tipo:S.tipo, nome:S.nome, modo:S.modo, ok, total:S.itens.length, data:Date.now(), dur:S.fim-S.inicio });
+  historico = historico.slice(0,20); salvar(); cards(); render(); window.scrollTo(0,0);
+}
+
+function opcoes(it, revelar){
+  return it.ops.map((o,k) => {
+    let cls="", marca="";
+    if (revelar && o.ok){ cls="ok"; marca="Correta"; }
+    else if (revelar && it.r===k){ cls="bad"; marca="Sua resposta"; }
+    return `<button class="opt ${cls}" data-op="${k}" aria-pressed="${!revelar && it.r===k}" ${revelar?"disabled":""}><b>${"ABCD"[k]}</b><span>${esc(o.t)}</span><small>${marca}</small></button>`;
+  }).join("");
+}
+
+function telaInicial(){
+  const modos = [["estudo","Estudo"],["prova","Prova"]].map(([v,t]) => `<button data-modo="${v}" aria-pressed="${modo===v}">${t}</button>`).join("");
+  const tipos = [["rapido","Rápido","2 questões de cada aula",12],["completo","Completo","4 questões de cada aula",24],["todas","Todas as questões","O banco inteiro",Q.length]]
+    .map(([id,t,d,n]) => `<div class="card"><span class="n">${n} questões</span><h3>${t}</h3><p>${d}</p><div class="row"><button class="btn small" data-start="${id}">Começar</button></div></div>`).join("");
+  const aulas = Object.keys(AULAS).map(n => `<button class="btn ghost small" data-start="aula-${n}">Aula ${n}</button>`).join("");
+  const hist = historico.length ? `<div class="section"><h3>Últimos resultados</h3><div class="table"><table><tr><th>Simulado</th><th>Acertos</th><th>Tempo</th><th>Data</th></tr>${
+    historico.slice(0,8).map(h => `<tr><td>${esc(h.nome)} (${h.modo==="prova"?"prova":"estudo"})</td><td>${(+h.ok).toLocaleString("pt-BR")}/${+h.total}</td><td>${tempo(h.dur)}</td><td>${new Date(h.data).toLocaleDateString("pt-BR")}</td></tr>`).join("")
+  }</table></div><div class="row"><button class="btn ghost small" id="limpar">Limpar histórico</button></div></div>` : "";
+  return `<h2>Simulados</h2>
+    <div><div class="seg" role="group" aria-label="Modo">${modos}</div>
+    <p class="best" style="margin-top:8px">${modo==="estudo"?"Estudo: a explicação aparece logo após cada resposta.":"Prova: o gabarito aparece só no final, e você pode voltar às questões."}</p></div>
+    <div class="alert"><h3>No formato da prova dele</h3><p>10 pontos, com os tipos de questão que apareceram na P1.</p><div class="row" style="margin-top:12px"><button class="btn small" data-exame="p2s">Simulado P2</button><button class="btn ghost small" data-exame="p2">P2 com sorteio</button><button class="btn ghost small" data-exame="p1">Refazer a P1</button></div></div>
+    <div class="grid">${tipos}</div>
+    <div class="section" style="margin-top:12px"><h3>Por aula</h3><div class="row">${aulas}</div></div>${hist}`;
+}
+
+function telaQuestao(){
+  const it=S.itens[S.i], n=S.itens.length, prova=S.modo==="prova";
+  const revelar = !prova && it.r!==null, ultima = S.i===n-1;
+  const brancos = S.itens.filter(x=>x.r===null).length;
+  let acoes;
+  if (prova){
+    acoes = `<button class="btn ghost" id="ant" ${S.i===0?"disabled":""}>Anterior</button>
+      ${ultima?"":'<button class="btn" id="prox">Próxima</button>'}
+      <button class="btn ${ultima?"":"ghost"}" id="fim">${S.avisou&&brancos?`Finalizar com ${brancos} em branco`:"Finalizar prova"}</button>`;
+  } else {
+    acoes = `<button class="btn" id="${ultima?"fim":"prox"}" ${it.r===null?"disabled":""}>${ultima?"Ver resultado":"Próxima"}</button>`;
+  }
+  return `<div class="top"><span>${esc(S.nome)}, questão ${S.i+1} de ${n}</span><span id="timer">${tempo(Date.now()-S.inicio)}</span><button class="btn ghost small" id="sair">Sair</button></div>
+    <div class="bar" aria-hidden="true"><i style="width:${(S.i+1)/n*100}%"></i></div>
+    <span class="tag" style="color:var(--blue)">Aula ${it.q[0]}</span>
+    <p class="question">${esc(it.q[1])}</p>
+    <div class="options">${opcoes(it,revelar)}</div>
+    <div aria-live="polite">${revelar?`<div class="explain"><p class="tag ${acertou(it)?"ok":"bad"}">${acertou(it)?"Você acertou":"Você errou"}</p><p>${esc(it.q[3])}</p></div>`:""}</div>
+    <div class="row">${acoes}</div>`;
+}
+
+function telaResultado(){
+  const n=S.itens.length, ok=S.itens.filter(acertou).length, pct=Math.round(ok/n*100);
+  const frase = pct>=85?"Ótimo domínio do conteúdo.":pct>=60?"Bom caminho. Revise o que errou.":"Vale reler os resumos e tentar de novo.";
+  const barras = Object.keys(AULAS).map(a => {
+    const l=S.itens.filter(x=>x.q[0]===+a); if (!l.length) return "";
+    const c=l.filter(acertou).length;
+    return `<div class="meter"><a href="#aula-${a}">Aula ${a}</a><div class="bar"><i style="width:${c/l.length*100}%"></i></div><span>${c}/${l.length}</span></div>`;
+  }).join("");
+  const rev = S.itens.map((it,k) => (S.soErros && acertou(it)) ? "" :
+    `<div class="review"><span class="tag ${acertou(it)?"ok":"bad"}">Questão ${k+1}: ${acertou(it)?"certa":it.r===null?"em branco":"errada"}</span><p><b>${esc(it.q[1])}</b></p><div class="options">${opcoes(it,true)}</div><p class="best">${esc(it.q[3])}</p></div>`).join("");
+  return `<div class="score"><strong>${ok}/${n}</strong><p>${pct}% de acertos em ${tempo(S.fim-S.inicio)}. ${frase}</p></div>
+    <div class="row center"><button class="btn" id="novo">Novo simulado</button>${ok<n?'<button class="btn ghost" id="refazer">Refazer os erros</button>':""}</div>
+    <h3>Desempenho por aula</h3>${barras}
+    <div class="row" style="justify-content:space-between;margin-top:16px"><h3>Correção</h3>${ok<n?`<button class="btn ghost small" id="filtro">${S.soErros?"Mostrar todas":"Mostrar só os erros"}</button>`:""}</div>${rev}`;
+}
+
+function render(){
+  $("#quiz").innerHTML = !S ? telaInicial() : S.fim ? telaResultado() : telaQuestao();
+}
+
+function responder(k){
+  if (!S || S.fim) return;
+  const it=S.itens[S.i];
+  if (S.modo==="estudo" && it.r!==null) return;
+  it.r=k; S.avisou=false; render();
+  const alvo = S.modo==="estudo" ? $("#prox")||$("#fim") : $(`[data-op="${k}"]`);
+  alvo && alvo.focus({preventScroll:true});
+}
+const ir = d => { const j=S.i+d; if (j<0||j>=S.itens.length) return; S.i=j; S.avisou=false; render(); };
+
+$("#quiz").addEventListener("click", e => {
+  const b=e.target.closest("button"); if (!b) return;
+  if (b.dataset.modo){ modo=b.dataset.modo; render(); }
+  else if (b.dataset.start) iniciar(b.dataset.start);
+  else if (b.dataset.op!==undefined) responder(+b.dataset.op);
+  else if (b.id==="prox") ir(1);
+  else if (b.id==="ant") ir(-1);
+  else if (b.id==="fim"){
+    if (S.modo==="prova" && !S.avisou && S.itens.some(x=>x.r===null)){ S.avisou=true; render(); }
+    else finalizar();
+  }
+  else if (b.id==="sair"){
+    if (b.dataset.certeza){ S=null; clearInterval(relogio); render(); }
+    else { b.dataset.certeza="1"; b.textContent="Confirmar saída"; }
+  }
+  else if (b.id==="novo"){ S=null; render(); window.scrollTo(0,0); }
+  else if (b.id==="refazer") iniciar("erros", S.itens.filter(x=>!acertou(x)).map(x=>x.q));
+  else if (b.id==="filtro"){ S.soErros=!S.soErros; render(); }
+  else if (b.id==="limpar"){
+    if (b.dataset.certeza){ historico=[]; salvar(); cards(); render(); }
+    else { b.dataset.certeza="1"; b.textContent="Confirmar: apagar tudo"; }
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if ($("#v-simulados").hidden || !S || S.fim || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = "abcd".indexOf(e.key.toLowerCase()), d = "1234".indexOf(e.key);
+  const op = k>=0 ? k : d;
+  if (e.key.length===1 && op>=0) responder(op);
+  else if (e.key==="ArrowRight" && (S.modo==="prova" || S.itens[S.i].r!==null)) ir(1);
+  else if (e.key==="ArrowLeft" && S.modo==="prova") ir(-1);
+});
+
+function cards(){
+  $("#cards").innerHTML = Object.entries(AULAS).map(([n,[t,d]]) => {
+    const feitos = historico.filter(h=>h.tipo==="aula-"+n);
+    const melhor = feitos.length ? "Melhor no simulado: "+Math.max(...feitos.map(h=>Math.round(h.ok/h.total*100)))+"%" : "Simulado ainda não feito";
+    return `<div class="card"><span class="n">Aula ${n}</span><h3>${t}</h3><p>${d}</p><span class="best">${melhor}</span><div class="row"><a class="btn small" href="#aula-${n}">Resumo</a><button class="btn ghost small" data-card="${n}">Simulado</button></div></div>`;
+  }).join("");
+}
+function abrirSimulado(n){ iniciar("aula-"+n); location.hash="simulados"; }
+$("#cards").addEventListener("click", e => { const b=e.target.closest("[data-card]"); if (b) abrirSimulado(b.dataset.card); });
+$("#goQuiz").addEventListener("click", () => abrirSimulado(aulaAtual));
+
+function rota(){
+  const h = location.hash.slice(1);
+  const m = h.match(/^aula-(9|1[0-6])$/);
+  if (m) aulaAtual = +m[1];
+  const v = (m || h==="resumos") ? "resumos" : ["simulados","prova","exame"].includes(h) ? h : "inicio";
+  ["inicio","resumos","simulados","prova","exame"].forEach(x => $("#v-"+x).hidden = x!==v);
+  $$("[data-nav]").forEach(a => a.dataset.nav===(v==="exame"?"prova":v) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  $("#tabs").innerHTML = [[9,"Comece aqui"],...Object.keys(AULAS).map(n=>[+n,"Aula "+n]),[16,"Folha final"]].map(([n,t]) => `<a href="#aula-${n}" ${n===aulaAtual?'aria-current="page"':""}>${t}</a>`).join("");
+  $("#goQuiz").hidden = !AULAS[aulaAtual];
+  $$("article[data-aula]").forEach(a => a.hidden = +a.dataset.aula!==aulaAtual);
+  if (v==="simulados") render();
+  if (v==="exame") desenharExame();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", rota);
+// ===== Provas no formato da P1 =====
+const fmt = n => n.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:2});
+const sorteio = (a,n) => shuffle(a).slice(0,n);
+const mc = (pts,texto,ops,c,exp) => ({tipo:"mc",pts,texto,ops,c,exp});
+const OPS3 = ["Apenas uma afirmação é verdadeira","As afirmações I e II são verdadeiras","As afirmações II e III são verdadeiras","As afirmações I e III são verdadeiras","Todas as afirmações são verdadeiras"];
+function iii(intro, st, exp){
+  const [a,b,c] = st.map(s=>s[1]), n = st.filter(s=>s[1]).length;
+  const certa = n===3?4 : n===1?0 : a&&b?1 : b&&c?2 : 3;
+  return mc(1, `<p>${intro}</p><ol type="I">${st.map(s=>`<li>${s[0]}</li>`).join("")}</ol>`, OPS3, certa, exp);
+}
+const OPSAR = ["As duas são verdadeiras, e a II justifica a I","As duas são verdadeiras, mas a II não justifica a I","A I é verdadeira e a II é falsa","A I é falsa e a II é verdadeira","As duas são falsas"];
+const ar = (a,b,c,exp) => mc(1, `<p><b>Asserção I.</b> ${a}</p><p><b>POR ISSO</b></p><p><b>Asserção II.</b> ${b}</p>`, OPSAR, c, exp);
+const assoc = (conceitos,defs) => ({tipo:"assoc",pts:2,conceitos,defs:shuffle(defs)});
+const seq = (pts,texto,resp,exp) => ({tipo:"seq",pts,texto,resp,exp});
+const num = (pts,texto,resp,exp) => ({tipo:"num",pts,texto,resp,exp});
+const aberta = (pts,texto,modelo) => ({tipo:"aberta",pts,texto,modelo});
+
+const no = (x,y,t) => `<rect x="${x}" y="${y}" width="150" height="44" rx="10"/><text x="${x+75}" y="${y+27}" text-anchor="middle">${t}</text>`;
+const seta = d => `<path d="${d}" marker-end="url(#ponta)"/>`;
+const rot = (x,y,t,a="middle") => `<text class="l" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const tabela = (cab,linhas) => `<div class="table"><table><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr>${linhas.map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const diagramaP1 = () => `<div class="diagram"><svg viewBox="0 0 720 500" role="img" aria-label="Diagrama de estados do aplicativo de passagens; a tabela abaixo descreve as transições">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<circle cx="600" cy="62" r="8"/>${seta("M592 62H437")}
+${no(285,40,"1. Tela de consulta")}${no(30,40,"2. Reserva de grupos")}${no(285,160,"3. Horários")}${no(30,300,"6. Pagamento PIX")}${no(285,300,"4. Crédito")}${no(540,300,"5. Débito")}${no(285,420,"7. Resultado")}
+${seta("M285 52H182")}${rot(233,46,"grupos 10+")}${seta("M180 74H283")}${rot(233,90,"dados do grupo")}
+${seta("M360 84V158")}${rot(368,125,"Buscar","start")}${seta("M360 204V298")}${rot(368,255,"Pagar","start")}
+${seta("M285 322H182")}${rot(233,316,"PIX")}${seta("M435 322H538")}${rot(488,316,"débito")}${seta("M360 344V418")}${rot(354,388,"dados ok","end")}
+${seta("M150 344L290 420")}${rot(226,376,"dados ok","start")}${seta("M580 344L437 435")}${rot(520,400,"dados ok","start")}
+<circle class="ring" cx="105" cy="442" r="13"/><circle cx="105" cy="442" r="7"/>${seta("M90 344L103 427")}${rot(86,392,"3º time out","end")}${seta("M285 442H120")}${rot(200,458,"OK")}
+${seta("M330 40C315 2 405 2 390 40")}${rot(410,18,"2 laços","start")}${seta("M435 168C495 145 495 220 437 197")}${rot(488,185,"3 laços","start")}
+${seta("M400 344C420 390 485 368 437 336")}${rot(470,362,"2 laços","start")}${seta("M590 300C575 262 665 262 645 300")}${rot(615,262,"1 laço")}${seta("M75 300C60 262 150 262 130 300")}${rot(105,262,"time out até a 2ª vez")}
+</svg></div>`;
+const TRANS = [
+["1 → 1","Marcar ou desmarcar Apenas IDA / omitir ou reabilitar a data de retorno"],
+["1 → 1","Buscar [passageiros &gt; 10] / alerta \"Máx. 10 passageiros\""],
+["1 → 2","Clique em Grupos 10+ / tela de reserva de grupos"],
+["2 → 1","Dados do grupo preenchidos / restaurar a consulta"],
+["1 → 3","Buscar [passageiros &lt; 10 e ≥ 1] / consultar horários e preços"],
+["3 → 3","Selecionar card de IDA / colorir o card"],
+["3 → 3","Selecionar card de VOLTA [ida selecionada] / colorir o card"],
+["3 → 3","Clique em DETALHES de um card / detalhes e paradas intermediárias"],
+["3 → 4","Clique em PAGAR / tela de pagamento"],
+["4 → 4","Dados de crédito preenchidos [parcelas &gt; 6] / \"Nº de parcelas inválido\""],
+["4 → 4","Campo de crédito vazio ou inválido / alerta do campo"],
+["4 → 6","Clique na opção PIX / tela de pagamento e geração do QR Code"],
+["4 → 5","Clique na opção PIX / tela de pagamento DÉBITO (texto como impresso na prova)"],
+["4 → 7","Dados de crédito preenchidos / acionar o gateway"],
+["5 → 5","Campo de débito vazio ou inválido / alerta do campo"],
+["5 → 7","Dados de débito preenchidos / acionar o gateway"],
+["6 → 6","Time out do QR Code [vez ≤ 2] / gerar novo QR Code"],
+["6 → fim","Time out do QR Code [vez = 3] / abortar a compra"],
+["6 → 7","Dados do PIX preenchidos / acionar o gateway"],
+["7 → fim","Botão OK / enviar bilhete e resultado do pagamento"]];
+
+function provaP1(){
+  const itens = [
+    iii("\"Se não existirem expectativas, não existirão surpresas\". Avalie:", [
+      ["As expectativas são estabelecidas pelo oráculo, que aponta antecipadamente o resultado esperado de cada linha de dados de um caso de teste.",true],
+      ["Em códigos de automação de teste, as surpresas aparecem nas instruções do tipo asserção.",true],
+      ["Expectativas e frustrações estão presentes na verificação dos resultados, manual ou automática.",true]],
+      "O oráculo define a saída esperada, e a verificação a compara com a obtida."),
+    mc(1,"<p>Após aplicada alguma técnica, os ______ são mapeados em casos de teste, cuja ______ é definida pelo ______.</p>",
+      ["Requisitos/elementos de teste, saída esperada, testador","Requisitos/elementos de teste, entrada, oráculo","Objetos de teste, massa de dados, oráculo","Requisitos/elementos de teste, saída esperada, oráculo","Objetos de teste, saída esperada, testador"],3,
+      "O oráculo aponta a saída esperada."),
+    ar("Quanto mais cedo um erro cometido pelo engenheiro de software for descoberto, menor será o custo de consertar a falha introduzida no código.",
+      "O custo de correção de um bug aumenta exponencialmente a cada etapa do ciclo de vida, sendo mais alto na pré-produção.",4,
+      "No slide, conserta-se o defeito; a falha não é introduzida no código. O custo mais alto é em produção."),
+    iii("Sobre a pirâmide do teste:", [
+      ["Testes unitários, na ponta da figura, são fáceis de automatizar e de baixo custo.",false],
+      ["Há menos testes end-to-end, de automação mais trabalhosa e com muitas asserções; um programa pode simular a UI na mesma sequência de serviços do backend.",true],
+      ["A parte intermediária acomoda os testes de integração e de features.",true]],
+      "Testes unitários ficam na base. Na prova fotografada, a correção parece marcar I e III; vale confirmar com o professor."),
+    assoc(["Erro computacional","Teste de software"],[
+      ["Diferença entre o valor obtido (computado, medido, observado) e o valor esperado.",1],
+      ["Atividade de executar um programa com o objetivo de encontrar erros ou, falhando nisso, aumentar a confiança de que está correto.",2],
+      ["Atividade humana que, executada de maneira equivocada, produzirá resultados incorretos.",0],
+      ["Resultado fora da faixa de limites aceitáveis, perceptível pelo usuário, obtido na execução de um sistema.",0],
+      ["Elemento estrutural ou comportamental de um software que pode ser verificado por amostras de seu domínio.",0]]),
+    aberta(1,"<p>A tela do nó 1 recebe origem, destino, data da viagem, a caixa \"apenas ida\" e o número de passageiros. No nó 3 há seleção de cards e o link de detalhes. Descreva o comportamento da thread <code>1-1-3-3-3-4</code>, sem repetir evento.</p>",
+      "<p>Marcar \"Apenas IDA\", o que omite a data de retorno (1 → 1). Preencher os dados com 1 a 9 passageiros e clicar em Buscar (1 → 3). Selecionar o card de ida (3 → 3). Abrir os detalhes de um card (3 → 3). Clicar em PAGAR (3 → 4).</p><p>São só dois laços no nó 3. Com \"apenas ida\", não há card de volta.</p>"),
+    mc(.5,"<p>A thread anterior vai até o nó 4. Qual evento provoca a transição para o pagamento em débito?</p>",
+      ["Clique na opção DÉBITO","Clique em PAGAR","Preenchimento dos dados de crédito","Time out do QR Code"],0,
+      "O diagrama impresso rotula essa seta como \"opção PIX\", o que parece um erro de digitação."),
+    seq(1,"<p>Escreva a thread: viagem só de ida, dois passageiros, ver os detalhes das paradas de um card, selecionar os horários das duas \"pernas\" e pagar por PIX com sucesso na 3ª tentativa.</p>",
+      "1-1-3-3-3-3-4-6-6-6-7",
+      "1 → 1 marca apenas ida; Buscar leva ao 3; três laços (detalhes e as duas pernas); Pagar leva ao 4; PIX leva ao 6; dois time outs; o 3º QR Code é pago e vai ao 7. A compra só é abortada no 3º time out."),
+    aberta(1,"<p>Na tela do nó 4 há número do cartão, código de segurança, número de parcelas e nome (digitáveis), data de validade (selecionável) e os botões PIX, Débito, Voltar e Pagar. <b>Em quais campos você aplicaria particionamento de equivalência? Por quê?</b></p>",
+      "<p>Nos digitáveis: cartão, código de segurança, parcelas e nome. O usuário pode informar qualquer valor, então o domínio se divide em classes válidas e inválidas, e basta um representante de cada.</p><p>Exemplo: parcelas válidas de 1 a 6; inválidas menores que 1, maiores que 6, texto ou vazio. A data entra se a seleção permitir uma data vencida. Botões não entram.</p>"),
+    aberta(.5,"<p><b>Em algum campo você usaria partição limite? Qual? Justifique.</b></p>",
+      "<p>No número de parcelas, porque é uma faixa de valores (o diagrama rejeita acima de 6). Testar 0, 1, 2, 5, 6 e 7. Botões não têm partição.</p>")
+  ];
+  itens[5].cenario = `<h3>Cenário: compra de passagens</h3>${diagramaP1()}${tabela(["Transição","Evento [condição] / ação"],TRANS)}`;
+  return {nome:"P1 refeita", itens};
+}
+
+const P2_III = [
+  ["\"Você não controla aquilo que não pode medir\". Avalie:",[["Uma métrica é uma função, e a medida é o resultado obtido.",true],["Densidade de defeitos se expressa em defeitos por KLOC.",true],["A eficácia dos testes é TF / TCTE.",true]],"As três seguem a aula 15."],
+  ["\"Cada reuso é aplicado em um novo contexto, logo reteste é prudente\". Avalie:",[["Um método herdado sem modificação deve ser retestado na subclasse.",true],["Um alto nível de reuso alivia a necessidade de testes cuidadosos.",false],["O polimorfismo exige testar as implementações em cada contexto.",true]],"A II é o mito citado na aula 10."],
+  ["Sobre análise estática e dinâmica:",[["Atividades estáticas não envolvem a execução do produto.",true],["O objetivo das atividades estáticas é expor falhas.",false],["Atividades dinâmicas exigem um executável.",true]],"Estáticas detectam defeitos; dinâmicas expõem falhas."],
+  ["Sobre reporte e monitoramento:",[["O defeito deve ser aberto muito perto do momento em que a falha foi exposta.",true],["O acompanhamento é realizado sobre os defeitos.",true],["A periodicidade ideal de acompanhamento é mensal.",false]],"O ideal é diário, ou menos."],
+  ["Sobre walkthrough e pair programming:",[["No walkthrough, a preleção substitui a preparação prévia.",true],["O walkthrough trata rapidamente uma grande quantidade de material.",true],["No pair programming os pares devem ser fixos.",false]],"Os pares trocam de papel e não são fixos."],
+  ["Sobre métricas:",[["Retrabalho é o total de defeitos dividido pelos reabertos.",false],["MTTR é a soma dos tempos de correção dividida pelos bugs corrigidos.",true],["Gap é a diferença entre defeitos abertos e corrigidos.",true]],"Retrabalho = reabertos / total."],
+  ["Sobre testes e revisões:",[["Os testes informam sobre a legibilidade e a estrutura do programa.",false],["As revisões de código complementam os testes.",true],["Revisões são eficazes para bugs de sequências incomuns de código.",true]],"Testes não avaliam legibilidade nem estrutura."],
+  ["Sobre revisões e requisitos:",[["Revisores devem focar no estilo, mais que no conteúdo.",false],["O autor é a pessoa mais indicada para revisar o próprio material.",false],["Requisitos são a fonte mais comum de problemas de software.",true]],"Só a III é verdadeira."]
+];
+const P2_AR = [
+  ["Revisões técnicas devem ser aplicadas desde as primeiras fases do processo.","Nessas fases o custo de correção é menor e evita-se a propagação do erro.",0,"A II explica a I."],
+  ["A sessão de inspeção tem o objetivo de corrigir os defeitos.","O produto final da sessão é o código já corrigido.",4,"A sessão encontra defeitos e produz uma lista deles."],
+  ["Métodos herdados sem modificação dispensam reteste.","A herança define um novo contexto para os métodos.",3,"Por causa do novo contexto, é preciso retestar."],
+  ["Atividades estáticas localizam diretamente os defeitos.","O pair programming foi popularizado pelo XP.",1,"As duas são verdadeiras e independentes."],
+  ["O walkthrough permite tratar rapidamente muito material.","Ele exige que todos os participantes se preparem a fundo antes.",2,"A preleção substitui a preparação."],
+  ["Testes não substituem as revisões.","Testes não informam sobre legibilidade, estrutura ou capacidade de evolução do programa.",0,"A II é um dos motivos da I."]
+];
+// Em cada lista de lacunas, a primeira alternativa é a correta.
+const P2_LAC = [
+  ["A ______ define e avalia processos, enquanto o ______ examina os ______ do projeto.",["SQA, SQC, artefatos","SQC, SQA, artefatos","SQA, SQC, processos","SQC, SQA, processos"]],
+  ["Uma ______ é uma função; seu resultado é uma ______; comparada a uma meta, serve de ______.",["métrica, medida, indicador","medida, métrica, indicador","indicador, medida, métrica","métrica, indicador, medida"]],
+  ["Na sessão de inspeção busca-se encontrar ______, com apoio de um ______, e o produto final é a ______.",["defeitos, checklist, lista de defeitos","falhas, checklist, lista de falhas","defeitos, driver, correção do código","falhas, oráculo, suíte de teste"]],
+  ["No particionamento por estados levantam-se os ______, as ______ e as ______ de chamadas de métodos.",["estados, transições, sequências","atributos, classes, assinaturas","estados, subclasses, exceções","métodos, interfaces, heranças"]]
+];
+const P2_ASSOC = [
+  [["Walkthrough","Pair programming"],[["Simulação passo a passo em que a preleção do apresentador substitui a preparação.",1],["Dois desenvolvedores atuam juntos, como controlador e navegador.",2],["Reunião altamente estruturada, com papéis definidos e checklist.",0],["Um colega revisa o produto, buscando erros e sugerindo melhorias.",0],["Demonstração de correção baseada em matemática formal.",0]]],
+  [["Consistência","Completude"],[["As informações não conflitam com outras partes ou documentos.",1],["Não faltam informações necessárias.",2],["As informações não dão margem a interpretações distintas.",0],["Não há repetição ou cópia de conceitos.",0],["Não há itens fora de contexto.",0]]],
+  [["Idade do defeito","Densidade de defeitos"],[["Tempo decorrido entre o defeito ser aberto e encerrado.",1],["Defeitos divididos por KLOC.",2],["Defeitos reabertos divididos pelo total.",0],["Falhas expostas divididas pelos casos executados.",0],["Diferença entre defeitos abertos e corrigidos.",0]]]
+];
+
+function provaP2(){
+  const ciclo = tabela(["De → para","Evento"],[["1 Novo → 2 Pendente","Defeito entra em correção"],["2 Pendente → 3 Corrigido","Correção feita"],["3 Corrigido → 4 Retestado","Revisão ou reteste executado"],["4 Retestado → 2 Pendente","Reteste reprovado"],["4 Retestado → 5 Encerrado","Reteste aprovado"],["5 Encerrado → 6 Recorrente","Defeito reaparece"],["6 Recorrente → 2 Pendente","Volta para correção"]]);
+  const fluxos = shuffle([
+    ["1-2-3-4-2-3-4-5","um defeito novo é corrigido, reprova uma vez no reteste, é corrigido de novo, passa e é encerrado"],
+    ["1-2-3-4-5-6-2-3-4-5","um defeito novo é corrigido, passa no primeiro reteste e é encerrado; depois reaparece, é corrigido, passa e é encerrado outra vez"]]);
+  const novos=[], corr=[]; let saldo=0;
+  for (let i=0;i<3;i++){ const n=3+Math.floor(Math.random()*7); saldo+=n; const c=1+Math.floor(Math.random()*Math.min(8,saldo-1)); saldo-=c; novos.push(n); corr.push(c); }
+  const soma = a => a.reduce((x,y)=>x+y,0);
+  const lac = sorteio(P2_LAC,1)[0], ops = shuffle(lac[1]);
+  const itens = [
+    ...sorteio(P2_III,2).map(x=>iii(...x)),
+    mc(1,`<p>${lac[0]}</p>`,ops,ops.indexOf(lac[1][0]),"Sequência correta: "+lac[1][0]+"."),
+    ar(...sorteio(P2_AR,1)[0]),
+    assoc(...sorteio(P2_ASSOC,1)[0]),
+    aberta(1,`<p>Descreva o comportamento da thread <code>${fluxos[0][0]}</code>.</p>`,`<p>Em resumo: ${fluxos[0][1]}. Cite o estado e o evento de cada transição.</p>`),
+    mc(.5,"<p>Qual evento leva o defeito do estado 4 (Retestado) para o 2 (Pendente)?</p>",["Reteste reprovado","Reteste aprovado","Defeito reaparece","Correção feita"],0,"Se o reteste reprova, a correção volta a ficar pendente."),
+    seq(1,`<p>Escreva a thread em que ${fluxos[1][1]}.</p>`,fluxos[1][0],"Percorra o diagrama transição por transição."),
+    num(.5,`<p>Qual o gap ao fim do sprint 3?</p>${tabela(["Sprint","1","2","3"],[["Defeitos abertos",...novos],["Defeitos corrigidos",...corr]])}`,saldo,`Abertos acumulados (${soma(novos)}) menos corrigidos acumulados (${soma(corr)}).`),
+    aberta(.5,"<p>A curva de defeitos novos por sprint está caindo, e a acumulada estabilizou. Quais conclusões são possíveis?</p>","<p>A equipe pode estar errando menos, com processos melhor executados, ou as estratégias de teste e revisão podem ter deixado de ser eficazes para os defeitos que restam. É preciso investigar.</p>"),
+    aberta(.5,"<p>Na classe <code>Conta</code> (saldo 500, limite 1000), onde você usaria valor limite no método <code>sacar</code>? Quais valores e saídas esperadas?</p>","<p>No parâmetro valor, cuja faixa aceita é maior que 0 e até 1500. 0: recusa. 0,01: aceita. 1500: aceita, saldo −1000. 1500,01: recusa.</p>")
+  ];
+  itens[5].cenario = `<h3>Cenário: ciclo de vida do defeito</h3><p>Estados do diagrama da aula 14, numerados. O estado final aparece como "Encerrado" para não repetir "Corrigido".</p>${ciclo}`;
+  return {nome:"P2 com sorteio", itens};
+}
+
+const DIAGRAMA_P2 = `<div class="diagram grande"><svg viewBox="0 0 900 920" role="img" aria-label="Diagrama de estados do ciclo de vida do defeito" font-family="Arial, sans-serif" font-size="15">
+<defs><marker id="ponta2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="2" y="2" width="896" height="916" fill="none" stroke="#000"/>
+<path d="M2 28H300L318 12V2" fill="none" stroke="#000"/><text x="10" y="21"><tspan font-weight="bold">stm</tspan> Ciclo de vida do defeito</text>
+<circle cx="450" cy="40" r="10"/><path d="M450 50V95" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="462" y="64" text-anchor="start">Falha reportada</text><text x="462" y="82" text-anchor="start">/ abrir defeito</text>
+<path d="M355 108C285 75 285 170 355 134" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="292" y="112" text-anchor="end">Anexar evidência</text><text x="292" y="130" text-anchor="end">/ salvar anexo</text>
+<path d="M545 108C615 75 615 170 545 134" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="608" y="112" text-anchor="start">Alterar severidade ou prioridade</text><text x="608" y="130" text-anchor="start">/ atualizar classificação</text>
+<path d="M450 143V295" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="462" y="196" text-anchor="start">Atribuir responsável</text><text x="462" y="214" text-anchor="start">[com evidência]</text><text x="462" y="232" text-anchor="start">/ registrar início</text>
+<path d="M505 297C515 245 625 262 547 304" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="600" y="276" text-anchor="start">Adicionar comentário</text><text x="600" y="294" text-anchor="start">/ registrar histórico</text>
+<path d="M450 343V445" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="462" y="386" text-anchor="start">Informar correção</text><text x="462" y="404" text-anchor="start">/ registrar data</text>
+<path d="M450 493V595" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="462" y="538" text-anchor="start">Iniciar reteste</text><text x="462" y="556" text-anchor="start">/ carregar caso de teste</text>
+<path d="M450 643V745" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="462" y="712" text-anchor="start">Reteste aprovado</text><text x="462" y="730" text-anchor="start">/ registrar encerramento</text>
+<path d="M355 612C280 560 280 390 355 335" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="288" y="458" text-anchor="end">Reteste reprovado</text><text x="288" y="476" text-anchor="end">[reprovações ≤ 2]</text><text x="288" y="494" text-anchor="end">/ devolver</text>
+<path d="M545 620H663" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="600" y="666" text-anchor="start">Reteste reprovado</text><text x="600" y="684" text-anchor="start">[reprovações = 3]</text><text x="600" y="702" text-anchor="start">/ notificar gerente</text>
+<path d="M760 597C760 430 665 322 547 322" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="738" y="408" text-anchor="start">Gerente reatribui</text><text x="738" y="426" text-anchor="start">/ zerar reprovações</text>
+<path d="M355 770H227" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="291" y="732" text-anchor="middle">Falha reaparece</text><text x="291" y="750" text-anchor="middle">/ reabrir</text>
+<path d="M105 747C35 500 150 315 353 313" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="180" y="292" text-anchor="middle">Atribuir responsável</text><text x="180" y="310" text-anchor="middle">/ iniciar correção</text>
+<path d="M450 793V862" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ponta2)"/><text x="462" y="826" text-anchor="start">Fim da release</text><text x="462" y="844" text-anchor="start">/ arquivar defeito</text>
+<circle class="ring" cx="450" cy="879" r="15" fill="none" stroke="#000" stroke-width="1.6"/><circle cx="450" cy="879" r="9"/>
+<rect x="355" y="97" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="450" y="126" text-anchor="middle" font-weight="bold">1. Novo</text><rect x="355" y="297" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="450" y="326" text-anchor="middle" font-weight="bold">2. Pendente</text><rect x="355" y="447" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="450" y="476" text-anchor="middle" font-weight="bold">3. Corrigido</text><rect x="355" y="597" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="450" y="626" text-anchor="middle" font-weight="bold">4. Em reteste</text><rect x="355" y="747" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="450" y="776" text-anchor="middle" font-weight="bold">5. Encerrado</text><rect x="35" y="747" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="130" y="776" text-anchor="middle" font-weight="bold">6. Recorrente</text><rect x="665" y="597" width="190" height="46" rx="9" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="760" y="626" text-anchor="middle" font-weight="bold">7. Escalado</text>
+</svg></div>`;
+function provaP2Fixa(){
+  const itens = [
+    iii("\"Todo trabalho técnico precisa de revisões pela mesma razão que os lápis precisam de borrachas: errar é humano.\" Avalie:", [
+      ["Revisões devem ser realizadas por terceiros, ou conjuntamente com eles, sob pena de baixa eficácia.",true],
+      ["Quem produz um material tende a olhar por cima durante a revisão e não adota o nível de isenção exigido.",true],
+      ["Por conhecer o material melhor que ninguém, o autor é a pessoa mais indicada para avaliá-lo em uma revisão.",false]],
+      "O autor não é a pessoa indicada para avaliar o próprio material."),
+    mc(1,"<p>O ______ é o conjunto de atividades que examinam ______ específicos do projeto para determinar se estão em ______ com os padrões estabelecidos.</p>",
+      ["Garantia de Qualidade (SQA), artefatos, conformidade","Gerenciamento de Qualidade (SQM), artefatos, consistência","Garantia de Qualidade (SQA), processos, conformidade","Controle de Qualidade (SQC), artefatos, conformidade","Controle de Qualidade (SQC), processos, consistência"],3,
+      "SQA define e avalia processos; SQC examina artefatos."),
+    ar("As revisões técnicas podem e devem ser aplicadas desde as primeiras fases do processo, quando o custo de correção é mais baixo.",
+      "Mesmo sem executar o produto, elas servem para expor falhas que possam ser eliminadas antes de serem passadas adiante e amplificadas.",2,
+      "Revisões servem para descobrir defeitos. Falhas só são expostas na execução."),
+    iii("Sobre o teste de software orientado a objetos:", [
+      ["O teste intra método fica no topo da pirâmide, pois sua unidade é o método.",false],
+      ["Um método herdado sem nenhuma modificação dispensa reteste na subclasse, pois já foi testado na superclasse.",false],
+      ["Na estratégia incremental, integram-se duas classes que trocam mensagens, testando o par pelos métodos que se integram.",true]],
+      "Intra método fica na base, e o método herdado deve ser retestado."),
+    {tipo:"assoc",pts:2,conceitos:["Consistência","Revisão pelos pares"],defs:[
+      ["Não faltam, no documento ou modelo, informações necessárias, ou seja, ele não contém omissões.",0],
+      ["Um colega do projetista ou do programador revisa o produto desenvolvido, buscando encontrar erros ou oferecer sugestões de melhoria.",2],
+      ["Simulação passo a passo de um procedimento, com conjuntos de entradas fictícias.",0],
+      ["As informações contidas no documento ou modelo não conflitam com o conteúdo de outras partes dele ou de documentos que ele referencia.",1],
+      ["Dois desenvolvedores atuam juntos no desenvolvimento de um artefato do processo.",0]]},
+    aberta(1,"<p>Descreva textualmente o comportamento da thread <code>1-1-1-2-3-4-5</code>, sem repetição de evento.</p>",
+      "<p>Falha reportada, defeito aberto como Novo. Anexar evidência (1 → 1). Alterar severidade ou prioridade (1 → 1), em qualquer ordem com a anterior. Atribuir responsável, pois há evidência (1 → 2). Informar correção (2 → 3). Iniciar reteste (3 → 4). Reteste aprovado e encerramento (4 → 5).</p><p>Para a nota cheia, cite evento, condição e ação.</p>"),
+    aberta(.5,"<p>Se a thread anterior vai apenas até o nó 4, qual evento, e sob qual condição, provoca a transição para o nó 7?</p>",
+      "<p>Reteste reprovado, com reprovações igual a 3. Sem a condição a resposta fica incompleta.</p>"),
+    seq(1,"<p>Escreva a thread: um defeito é aberto, recebe a evidência e é atribuído; é reprovado nos dois primeiros retestes e aprovado no terceiro; depois de encerrado, a falha reaparece uma única vez, e o defeito é aprovado no reteste seguinte, voltando a ser encerrado.</p>",
+      "1-1-2-3-4-2-3-4-2-3-4-5-6-2-3-4-5","São três passagens por 2-3-4 antes do primeiro encerramento e mais uma depois da recorrência."),
+    aberta(1,`<p>Calcule o <b>gap de defeitos</b> ao final de cada sprint. O que a evolução do gap indica sobre a equipe? Justifique.</p>${tabela(["Sprint","1","2","3","4","5"],[["Defeitos novos",6,10,9,5,2],["Defeitos corrigidos",2,5,7,9,6]])}`,
+      "<p><b>Gap: 4, 9, 11, 7, 3</b> (acumulado de abertos menos acumulado de corrigidos).</p><p>Cresce até o sprint 3: falta de recursos ou menor prioridade para corrigir. Depois cai: a equipe corrige mais do que se abre e os defeitos residuais diminuem. A queda de defeitos novos, sozinha, não prova melhora de qualidade.</p><p>Metade da nota pelo cálculo e metade pela análise.</p>"),
+    aberta(.5,"<p>A classe <b>Defeito</b> tem os atributos <code>id</code>, <code>titulo</code>, <code>severidade</code>, <code>status</code>, <code>responsavel</code> e <code>numeroReprovacoes</code>. Em algum deles você usaria partição limite? Qual, com quais valores? Justifique.</p>",
+      "<p>Em <code>numeroReprovacoes</code>, um valor numérico com fronteira que muda o comportamento: 2 volta a Pendente e 3 vai para Escalado. O valor 1 serve de ponto próximo ao limite inferior.</p>")
+  ];
+  itens[5].cenario = `<h3>Cenário: aplicativo de reporte e monitoramento de defeitos</h3>${DIAGRAMA_P2}`;
+  return {nome:"Simulado P2", itens};
+}
+
+let X = null;
+const soSeq = s => String(s||"").replace(/\D+/g,"-").replace(/^-+|-+$/g,"");
+function pontos(it,r){
+  if (it.tipo==="mc") return r===it.c ? it.pts : 0;
+  if (it.tipo==="seq") return soSeq(r)===it.resp ? it.pts : 0;
+  if (it.tipo==="num") return String(r??"").trim()!=="" && Number(r)===it.resp ? it.pts : 0;
+  if (it.tipo==="assoc"){
+    let saldo=0; it.defs.forEach((d,k)=>{ const v=r&&r[k]; if (v) saldo += +v===d[1] ? 1 : -1; });
+    return Math.max(0,saldo) * it.pts / it.conceitos.length;
+  }
+  return null;
+}
+const nota = () => X.itens.reduce((s,it,i) => s + (it.tipo==="aberta" ? (X.auto[i]||0) : pontos(it,X.r[i])), 0);
+const emBranco = () => X.itens.filter((it,i) => { const r=X.r[i]; return r===undefined || r==="" || (it.tipo==="assoc" && !Object.values(r).some(Boolean)); }).length;
+
+function questao(it,i){
+  const r=X.r[i], fim=X.entregue; let corpo="", fb="";
+  if (it.tipo==="mc"){
+    corpo = it.ops.map((o,k) => {
+      const cls = !fim ? "" : k===it.c ? "ok" : r===k ? "bad" : "";
+      const marca = !fim ? "" : k===it.c ? " (correta)" : r===k ? " (sua resposta)" : "";
+      return `<label class="choice ${cls}"><input type="radio" id="q${i}-${k}" name="q${i}" data-i="${i}" value="${k}" ${r===k?"checked":""} ${fim?"disabled":""}><span><b>${"abcde"[k]})</b> ${o}<b>${marca}</b></span></label>`;
+    }).join("");
+    if (fim) fb = `<p>${it.exp}</p>`;
+  } else if (it.tipo==="assoc"){
+    corpo = `<p>Associe os conceitos às definições. Há definições sobrando, e cada erro desconta um acerto.</p><p class="flow">${it.conceitos.map((c,k)=>`${k+1}. ${c}`).join("<br>")}</p>` +
+      it.defs.map((d,k) => `<div class="assoc"><select id="q${i}-${k}" data-i="${i}" data-k="${k}" aria-label="Conceito da definição ${k+1}" ${fim?"disabled":""}><option value="">( )</option>${it.conceitos.map((c,n)=>`<option value="${n+1}" ${r&&+r[k]===n+1?"selected":""}>${n+1}</option>`).join("")}</select><div><p>${d[0]}</p>${fim?`<span class="tag ${(+(r&&r[k])||0)===d[1]?"ok":"bad"}">Correto: ${d[1]||"em branco"}</span>`:""}</div></div>`).join("");
+  } else if (it.tipo==="seq" || it.tipo==="num"){
+    corpo = `<input type="text" id="q${i}" data-i="${i}" inputmode="${it.tipo==="num"?"numeric":"text"}" placeholder="${it.tipo==="num"?"Número":"Ex.: 1-2-3"}" aria-label="Resposta" value="${esc(r??"")}" ${fim?"disabled":""}>`;
+    if (fim) fb = `<p><b>Resposta:</b> <code>${it.resp}</code></p><p>${it.exp}</p>`;
+  } else {
+    corpo = `<textarea id="q${i}" data-i="${i}" aria-label="Sua resposta" ${fim?"disabled":""}>${esc(r??"")}</textarea>`;
+    if (fim) fb = `<p><b>Resposta modelo</b></p>${it.modelo}<p>Compare e dê sua nota:</p><div class="seg">${[0,it.pts/2,it.pts].map(v=>`<button data-auto="${i}" data-v="${v}" aria-pressed="${X.auto[i]===v}">${fmt(v)}</button>`).join("")}</div>`;
+  }
+  const ganho = fim ? (it.tipo==="aberta" ? X.auto[i] : pontos(it,r)) : null;
+  const placar = !fim ? `vale ${fmt(it.pts)}` : ganho===undefined ? "falta sua nota" : `${fmt(ganho)} de ${fmt(it.pts)}`;
+  return `${it.cenario?`<div class="q">${it.cenario}</div>`:""}<div class="q"><div class="top"><b>Questão ${i+1}</b><span>${placar}</span></div>${it.texto||""}${corpo}${fb?`<div class="feedback">${fb}</div>`:""}</div>`;
+}
+
+function desenharExame(){
+  const el=$("#folha");
+  if (!X){ el.innerHTML = `<h2>Provas simuladas</h2><p>Escolha uma prova para começar.</p><div class="row"><button class="btn" data-exame="p2s">Simulado P2</button><button class="btn ghost" data-exame="p2">P2 com sorteio</button><button class="btn ghost" data-exame="p1">Refazer a P1</button></div>`; return; }
+  const faltam = X.itens.filter((it,i)=>it.tipo==="aberta" && X.auto[i]===undefined).length;
+  const topo = X.entregue ? `<div class="score" aria-live="polite"><strong>${fmt(nota())}</strong><p>de 10,0. ${faltam?`Faltam ${faltam} questões abertas para você dar nota.`:"Inclui as notas que você deu nas questões abertas."}</p></div>` : `<p class="best">10 pontos, no formato da P1. O gabarito aparece depois da entrega.</p>`;
+  const base = X.entregue ? `<div class="row"><button class="btn" data-exame="${X.id}">Fazer de novo</button><a class="btn ghost" href="#prova">Voltar à análise</a></div>`
+    : `<div class="row"><button class="btn" id="entregar">${X.avisou&&emBranco()?`Entregar com ${emBranco()} em branco`:"Entregar prova"}</button></div>`;
+  el.innerHTML = `<h2>${X.nome}</h2>${topo}${X.itens.map(questao).join("")}${base}`;
+}
+function abrirExame(id){
+  if (!(X && !X.entregue && X.id===id)) X = Object.assign({p1:provaP1,p2:provaP2,p2s:provaP2Fixa}[id](), {id, r:[], auto:[], entregue:false, inicio:Date.now()});
+  if (location.hash==="#exame"){ desenharExame(); window.scrollTo(0,0); } else location.hash="exame";
+}
+document.addEventListener("click", e => { const b=e.target.closest("[data-exame]"); if (b) abrirExame(b.dataset.exame); });
+$("#folha").addEventListener("input", e => {
+  const t=e.target, i=t.dataset.i; if (i===undefined || !X || X.entregue) return;
+  if (t.type==="radio") X.r[i]=+t.value;
+  else if (t.dataset.k!==undefined) (X.r[i] ||= {})[t.dataset.k]=t.value;
+  else X.r[i]=t.value;
+  X.avisou=false; const b=$("#entregar"); if (b) b.textContent="Entregar prova";
+});
+$("#folha").addEventListener("click", e => {
+  const b=e.target.closest("button"); if (!b || !X) return;
+  if (b.id==="entregar"){
+    if (!X.avisou && emBranco()){ X.avisou=true; b.textContent=`Entregar com ${emBranco()} em branco`; return; }
+    X.entregue=true;
+    X.registro = { tipo:"exame", nome:X.nome, modo:"prova", ok:nota(), total:10, data:Date.now(), dur:Date.now()-X.inicio };
+    historico.unshift(X.registro); historico=historico.slice(0,20); salvar(); desenharExame(); window.scrollTo(0,0);
+  } else if (b.dataset.auto!==undefined){
+    X.auto[b.dataset.auto]=+b.dataset.v; X.registro.ok=nota(); salvar();
+    const y=window.scrollY; desenharExame(); window.scrollTo(0,y);
+  }
+});
+
+if (location.protocol==="file:") $$(".local").forEach(e => e.hidden=false);
+cards(); render(); rota();
+</script>

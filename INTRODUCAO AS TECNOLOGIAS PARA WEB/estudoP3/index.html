@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Preparatório P3 de Introdução às Tecnologias Web (PUC-Campinas): Fetch API, DOM, CORS, OracleDB e Autenticação com Sessões.">
+  <title>Preparatório P3 — Fetch API, OracleDB e Autenticação · ITW</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-mark">ITW</span>
+        <span>Revisão P3 · Aulas 08 a 11</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-link" href="#resumo-p3">Resumo</a>
+        <a class="nav-link" href="#gabarito-p3">Gabarito JS</a>
+        <a class="nav-link" href="#simulador-fetch">Simulador Fetch</a>
+        <a class="nav-link" href="#simulado-p3">Simulado</a>
+        <a class="nav-link" href="#laboratorios-p3">Laboratórios</a>
+        <button type="button" class="btn btn-danger-ghost" onclick="reiniciarProgressoP3()">Reiniciar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="topo">
+    <!-- HERO + METRICAS -->
+    <section aria-labelledby="titulo-hero">
+      <div class="card hero-card">
+        <div>
+          <span class="badge" style="margin-bottom: 12px;">Prova 3 · 30/11 · 11h35 às 12h25</span>
+          <h1 id="titulo-hero" class="hero-title">Preparatório P3 — Fetch API, OracleDB e Sessões.</h1>
+          <p class="hero-desc">
+            Núcleo prático em <strong>Fetch API (Aulas 08 e 09)</strong> integrado aos blocos pós-P2 de <strong>OracleDB (Aula 10)</strong> e <strong>Autenticação com Sessões (Aula 11)</strong>. Tudo baseado nos arquivos reais do Prof. José Guilherme Picolo.
+          </p>
+          <div class="progress-box">
+            <div class="progress-top">
+              <span>Progresso geral da revisão</span>
+              <span id="porcentagemProgressoGeral" class="tabular">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="barraProgressoGeral" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="status-panel">
+          <span class="label-caps">Desempenho atual</span>
+          <span id="badgePreparo" class="badge badge-dark">Nível 1: Iniciante na P3</span>
+          <p style="font-size: 0.86rem;">
+            Complete as 12 questões objetivas e os 4 laboratórios de código para simular sua nota oficial com a regra de arredondamento da PUC.
+          </p>
+        </aside>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="label-caps">Simulado teórico</span>
+          <span id="contadorTeorico" class="metric-value tabular">0 / 12</span>
+          <span class="metric-sub">60% da nota (50 XP/questão)</span>
+        </div>
+        <div class="metric-card">
+          <span class="label-caps">Laboratórios</span>
+          <span id="contadorPratico" class="metric-value tabular">0 / 4</span>
+          <span class="metric-sub">40% da nota (250 XP/nível)</span>
+        </div>
+        <div class="metric-card">
+          <span class="label-caps">Nota simulada</span>
+          <span id="notaSimulada" class="metric-value tabular">0.00</span>
+          <span id="detalheArredondamento" class="metric-sub tabular">Arredondamento PUC: 0.0</span>
+        </div>
+        <div class="metric-card">
+          <span class="label-caps">XP acumulado</span>
+          <span id="xpTotal" class="metric-value tabular">0 XP</span>
+          <span class="metric-sub tabular">Meta máxima: 1600 XP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: RESUMO COMPLETO -->
+    <section id="resumo-p3" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Resumo Cirúrgico por Aula.</h2>
+          <p class="section-subtitle">Consulte os conceitos exatos cobrados nas Aulas 08, 09, 10 e 11.</p>
+        </div>
+        <span class="badge">Material Oficial PUC</span>
+      </div>
+
+      <div class="pill-bar-scroll">
+        <div class="pill-bar" role="tablist" aria-label="Aulas da P3">
+          <button type="button" class="pill-btn active" data-tab-group="resumo" data-tab-target="tab-resumo-1">1. Fetch API &amp; CRUD</button>
+          <button type="button" class="pill-btn" data-tab-group="resumo" data-tab-target="tab-resumo-2">2. DOM, Modais &amp; Form</button>
+          <button type="button" class="pill-btn" data-tab-group="resumo" data-tab-target="tab-resumo-3">3. OracleDB (Aula 10)</button>
+          <button type="button" class="pill-btn" data-tab-group="resumo" data-tab-target="tab-resumo-4">4. Autenticação (Aula 11)</button>
+        </div>
+      </div>
+
+      <!-- TAB 1 -->
+      <div id="tab-resumo-1" class="tab-pane active">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h4>Como o fetch() funciona</h4>
+            <ul class="clean-list">
+              <li><strong>Papel:</strong> envia requisições HTTP assíncronas do navegador para a API. <strong>Não atualiza o HTML sozinho</strong>; o JavaScript usa o retorno para manipular o DOM.</li>
+              <li><strong>Fluxo <code>async / await</code>:</strong> <code>const resposta = await fetch(url)</code> espera a resposta HTTP; <code>await resposta.json()</code> converte o corpo JSON em objeto ou array JS.</li>
+              <li><strong>Pegadinha de erro HTTP:</strong> status <code>400</code>, <code>404</code> ou <code>500</code> <strong>não</strong> disparam o <code>catch</code> do <code>fetch</code>. É obrigatório verificar <code>if (!resposta.ok)</code> (que só é <code>true</code> entre <code>200</code> e <code>299</code>).</li>
+              <li><strong>CORS:</strong> acontece quando frontend (ex.: <code>localhost:5500</code>) e backend (<code>localhost:3000</code>) têm origens diferentes. Solução no Express: <code>app.use(cors())</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>8 erros clássicos (Slide 20 · Aula 08)</h4>
+            <ul class="clean-list">
+              <li>Backend desligado ou rodando em porta diferente da <code>API_BASE_URL</code>.</li>
+              <li>URL do <code>fetch</code> escrita diferente da rota no Express.</li>
+              <li>CORS não habilitado no backend antes das rotas.</li>
+              <li>Esquecer <code>headers: { "Content-Type": "application/json" }</code> no <code>POST</code>/<code>PUT</code>.</li>
+              <li>Esquecer <code>JSON.stringify(aluno)</code> no <code>body</code>.</li>
+              <li>Usar <code>await</code> fora de uma função <code>async</code>.</li>
+              <li>IDs do HTML diferentes dos passados em <code>getElementById</code>.</li>
+              <li>Não checar <code>!resposta.ok</code> (400/404) antes de atualizar a tela.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operação</th>
+                <th>Verbo e Rota</th>
+                <th>Onde vão os dados</th>
+                <th>Status</th>
+                <th>Configuração obrigatória no fetch()</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Listar / Filtrar</strong></td>
+                <td><code>GET /alunos?situacao=Ativo</code></td>
+                <td><code>req.query.situacao</code></td>
+                <td><code>200</code></td>
+                <td>Só a URL (GET é padrão). Use <code>encodeURIComponent(situacao)</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Buscar por RA</strong></td>
+                <td><code>GET /alunos/:ra</code></td>
+                <td><code>req.params.ra</code></td>
+                <td><code>200</code> / <code>404</code></td>
+                <td><code>fetch(`${API_BASE_URL}/alunos/${ra}`)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Cadastrar</strong></td>
+                <td><code>POST /alunos</code></td>
+                <td><code>req.body</code></td>
+                <td><code>201</code> / <code>400</code></td>
+                <td><code>method: "POST"</code>, <code>headers</code> JSON, <code>body: JSON.stringify(aluno)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Atualizar</strong></td>
+                <td><code>PUT /alunos/:ra</code></td>
+                <td><code>params</code> + <code>body</code></td>
+                <td><code>200</code> / <code>404</code></td>
+                <td><code>method: "PUT"</code>, <code>headers</code> JSON, <code>body: JSON.stringify(aluno)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Inativar (Lógico)</strong></td>
+                <td><code>DELETE /alunos/:ra</code></td>
+                <td><code>req.params.ra</code></td>
+                <td><code>200</code> / <code>404</code></td>
+                <td><code>method: "DELETE"</code> (sem body). Muda <code>situacao</code> para <code>Inativo</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="tab-resumo-2" class="tab-pane">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h4>Separação em 3 arquivos (Padrão MVC simplificado)</h4>
+            <ul class="clean-list">
+              <li><strong>View (HTML + Bootstrap):</strong> <code>index.html</code>, <code>listar-alunos.html</code>, <code>manipular-aluno.html</code>.</li>
+              <li><strong>Service / API (<code>api.js</code>):</strong> concentra todas as funções de rede (<code>listarAlunosApi</code>, <code>buscarAlunoApi</code>, <code>cadastrarAlunoApi</code>, <code>atualizarAlunoApi</code>, <code>inativarAlunoApi</code>) e <code>tratarRespostaApi</code>.</li>
+              <li><strong>Controller (<code>alunos-lista.js</code> e <code>aluno-formulario.js</code>):</strong> lê campos do DOM, chama o <code>api.js</code> dentro de <code>try/catch</code>, renderiza tabela, cards, modais e mensagens.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Regras de DOM que caem na prova</h4>
+            <ul class="clean-list">
+              <li><strong>Limpar tabela:</strong> <code>tabela.innerHTML = ""</code> antes do <code>forEach</code> evita duplicar linhas ao recarregar.</li>
+              <li><strong>Modais Bootstrap:</strong> abrir com <code>new bootstrap.Modal(el).show()</code>; fechar com <code>bootstrap.Modal.getInstance(el).hide()</code>.</li>
+              <li><strong>Edição pela URL:</strong> <code>new URLSearchParams(window.location.search).get("ra")</code> lê o <code>?ra=</code> ao carregar a página via <code>DOMContentLoaded</code>.</li>
+              <li><strong>Envio do formulário:</strong> <code>evento.preventDefault()</code> bloqueia o reload padrão para o JS decidir entre <code>POST</code> (<code>!modoEdicao</code>) ou <code>PUT</code> (<code>modoEdicao</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="tab-resumo-3" class="tab-pane">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h4>Driver oracledb, .env e Pool</h4>
+            <ul class="clean-list">
+              <li><strong>Credenciais seguras:</strong> ficam no <code>.env</code> no backend (lido por <code>dotenv</code>) e nunca vão para o frontend nem para o Git.</li>
+              <li><strong><code>OUT_FORMAT_OBJECT</code>:</strong> faz os <code>SELECT</code>s retornarem objetos JS. Como o Oracle devolve colunas em MAIÚSCULO, usa-se alias com aspas duplas: <code>SELECT ra AS "ra", nome AS "nome"...</code>.</li>
+              <li><strong>Ciclo do pool:</strong> <code>initPool()</code> cria o pool na inicialização; cada rota pega uma conexão com <code>getConn()</code> e <strong>devolve sempre</strong> no <code>finally { if (conn) await conn.close(); }</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Binds, autoCommit e Contrato HTTP</h4>
+            <ul class="clean-list">
+              <li><strong>Binds seguros:</strong> usa <code>WHERE ra = :ra</code> com objeto <code>{ ra }</code> em vez de concatenar strings SQL.</li>
+              <li><strong><code>{ autoCommit: true }</code>:</strong> obrigatório no <code>conn.execute</code> para <code>INSERT</code> e <code>UPDATE</code> (inclusive no <code>DELETE</code> lógico, que no SQL é <code>UPDATE alunos SET situacao = 'Inativo'</code>).</li>
+              <li><strong><code>result.rowsAffected === 0</code>:</strong> retorna <code>404 Not Found</code> no <code>PUT</code> e <code>DELETE</code>.</li>
+              <li><strong>Contrato da Aula 10:</strong> <code>GET /alunos/:ra</code> sem registro retorna <code>null</code> com status <code>200</code>; <code>POST /alunos</code> retorna só <code>{ mensagem }</code> com status <code>201</code> (o front faz <code>GET</code> por RA se precisar do objeto).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4 -->
+      <div id="tab-resumo-4" class="tab-pane">
+        <div class="grid-2">
+          <div class="sub-box">
+            <h4>Autenticação (401), Sessão e Autorização (403)</h4>
+            <ul class="clean-list">
+              <li><strong>Autenticação ("Quem é você?"):</strong> <code>POST /login</code> verifica e-mail e senha. Sem sessão válida nas rotas <code>/alunos</code>, retorna <strong><code>401 Unauthorized</code></strong>.</li>
+              <li><strong>Sessão (<code>express-session</code>):</strong> dados do usuário (<code>id</code>, <code>nome</code>, <code>email</code>, <code>perfil</code> — nunca a senha/hash) ficam no servidor; o navegador recebe só o cookie assinado <code>portal.sid</code> via <code>Set-Cookie</code>.</li>
+              <li><strong>Autorização ("O que pode fazer?"):</strong> usuário logado com perfil <code>Consulta</code> tentando <code>POST</code>/<code>PUT</code>/<code>DELETE</code> recebe <strong><code>403 Forbidden</code></strong> via middleware <code>exigirAdmin</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Hash bcryptjs e impacto no fetch()</h4>
+            <ul class="clean-list">
+              <li><strong>Hash ≠ Criptografia ≠ Base64:</strong> hash é mão única (não descriptografa). O formato de 60 chars do bcrypt já embute variante (<code>$2b$</code>), custo (<code>12$</code>), <strong>salt</strong> (22 chars) e derivado (31 chars).</li>
+              <li><strong>Verificação:</strong> sempre <code>await bcrypt.compare(senha, hash)</code> — nunca gere outro hash para comparar strings.</li>
+              <li><strong>Cookie no <code>fetch</code>:</strong> <code>credentials: "same-origin"</code> envia o cookie <code>portal.sid</code>. A flag <code>httpOnly: true</code> impede leitura via <code>document.cookie</code>.</li>
+              <li><strong>Segurança de sessão:</strong> <code>req.session.regenerate</code> no login; <code>req.session.destroy</code> + <code>res.clearCookie("portal.sid")</code> no logout.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: GABARITO LINHA A LINHA -->
+    <section id="gabarito-p3" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Gabarito Oficial Comentado (Aula 09).</h2>
+          <p class="section-subtitle">Análise exata dos 3 arquivos JavaScript reais entregues pelo professor.</p>
+        </div>
+        <span class="badge">api.js · alunos-lista.js · aluno-formulario.js</span>
+      </div>
+
+      <div class="pill-bar-scroll">
+        <div class="pill-bar" role="tablist" aria-label="Arquivos do gabarito">
+          <button type="button" class="pill-btn active" data-tab-group="gabarito" data-tab-target="tab-gab-api">api.js (Service)</button>
+          <button type="button" class="pill-btn" data-tab-group="gabarito" data-tab-target="tab-gab-lista">alunos-lista.js (Listagem)</button>
+          <button type="button" class="pill-btn" data-tab-group="gabarito" data-tab-target="tab-gab-form">aluno-formulario.js (Form)</button>
+        </div>
+      </div>
+
+      <!-- GABARITO API.JS -->
+      <div id="tab-gab-api" class="tab-pane active">
+        <div class="labs-stack">
+          <div class="annotated-item">
+            <div class="annotated-head">
+              <strong>1. URL base, GET com filtro opcional e helper de erro (L17–L39)</strong>
+              <span class="badge">GET + tratarRespostaApi</span>
+            </div>
+            <pre class="code-frame">const API_BASE_URL = "http://localhost:3000";
+
+async function listarAlunosApi(situacao = "") {
+  let url = `${API_BASE_URL}/alunos`;
+  if (situacao) {
+    url += `?situacao=${encodeURIComponent(situacao)}`;
+  }
+  const resposta = await fetch(url);
+  return await tratarRespostaApi(resposta);
+}
+
+async function tratarRespostaApi(resposta) {
+  const dados = await resposta.json();
+  if (!resposta.ok) {
+    const mensagem = dados.mensagem || "Erro ao realizar a requisição";
+    throw new Error(mensagem);
+  }
+  return dados;
+}</pre>
+            <div class="annotated-note">
+              <strong>Por que cai na prova:</strong> (1) <code>encodeURIComponent</code> protege caracteres especiais na query string; (2) <code>resposta.json()</code> lê o corpo mesmo em erro (<code>400</code>/<code>404</code>) para extrair <code>dados.mensagem</code>; (3) <code>!resposta.ok</code> converte erro HTTP em exceção com <code>throw new Error</code> para cair no <code>catch</code> da tela.
+            </div>
+          </div>
+
+          <div class="annotated-item">
+            <div class="annotated-head">
+              <strong>2. GET por RA, POST, PUT e DELETE lógico (L41–L73)</strong>
+              <span class="badge">CRUD completo</span>
+            </div>
+            <pre class="code-frame">async function buscarAlunoApi(ra) {
+  const resposta = await fetch(`${API_BASE_URL}/alunos/${ra}`);
+  return await tratarRespostaApi(resposta);
+}
+
+async function cadastrarAlunoApi(aluno) {
+  const resposta = await fetch(`${API_BASE_URL}/alunos`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(aluno)
+  });
+  return await tratarRespostaApi(resposta);
+}
+
+async function atualizarAlunoApi(ra, aluno) {
+  const resposta = await fetch(`${API_BASE_URL}/alunos/${ra}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(aluno)
+  });
+  return await tratarRespostaApi(resposta);
+}
+
+async function inativarAlunoApi(ra) {
+  const resposta = await fetch(`${API_BASE_URL}/alunos/${ra}`, {
+    method: "DELETE"
+  });
+  return await tratarRespostaApi(resposta);
+}</pre>
+            <div class="annotated-note">
+              <strong>Detalhe decisivo:</strong> <code>POST</code> e <code>PUT</code> exigem <code>headers</code> + <code>JSON.stringify(aluno)</code>; <code>GET</code> e <code>DELETE</code> não enviam <code>body</code> nem <code>Content-Type</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GABARITO ALUNOS-LISTA.JS -->
+      <div id="tab-gab-lista" class="tab-pane">
+        <div class="labs-stack">
+          <div class="annotated-item">
+            <div class="annotated-head">
+              <strong>1. Carregamento inicial, filtro e limpeza do tbody (L13–L106)</strong>
+              <span class="badge">listar-alunos.html</span>
+            </div>
+            <pre class="code-frame">async function carregarAlunos() {
+  try {
+    exibirMensagemLista("info", "Carregando alunos...");
+    const alunos = await listarAlunosApi();
+    renderizarTabela(alunos);
+    atualizarCardsResumo(alunos);
+    exibirMensagemLista("success", "Alunos carregados com sucesso.");
+  } catch (erro) {
+    exibirMensagemLista("danger", erro.message);
+  }
+}
+
+function renderizarTabela(alunos) {
+  const tabela = document.getElementById("tabelaAlunos");
+  tabela.innerHTML = ""; // Impede duplicação de linhas!
+  if (!alunos || alunos.length === 0) { /* exibe empty state */ return; }
+  alunos.forEach((aluno) => {
+    tabela.innerHTML += `&lt;tr&gt;&lt;td&gt;${aluno.ra}&lt;/td&gt;...&lt;/tr&gt;`;
+  });
+}
+
+window.addEventListener("DOMContentLoaded", carregarAlunos);</pre>
+            <div class="annotated-note">
+              <strong>Atenção:</strong> Toda chamada de API fica dentro de <code>try/catch</code>. Quando <code>tratarRespostaApi</code> lança <code>Error</code>, o <code>catch</code> chama <code>exibirMensagemLista("danger", erro.message)</code>. O link de edição passa o RA pela query string: <code>manipular-aluno.html?ra=${aluno.ra}</code>.
+            </div>
+          </div>
+
+          <div class="annotated-item">
+            <div class="annotated-head">
+              <strong>2. Cards de resumo e Modais Bootstrap (L108–L198)</strong>
+              <span class="badge">Modal + DELETE</span>
+            </div>
+            <pre class="code-frame">function atualizarCardsResumo(alunos) {
+  document.getElementById("cardTotal").innerText = alunos.length;
+  document.getElementById("cardAtivos").innerText = alunos.filter(a => a.situacao === "Ativo").length;
+  document.getElementById("cardFormados").innerText = alunos.filter(a => a.situacao === "Formado").length;
+  document.getElementById("cardInativos").innerText = alunos.filter(a => a.situacao === "Inativo").length;
+}
+
+async function confirmarInativacao() {
+  await inativarAlunoApi(raSelecionadoParaInativar);
+  const modal = bootstrap.Modal.getInstance(document.getElementById("modalInativarAluno"));
+  if (modal) modal.hide();
+  raSelecionadoParaInativar = null;
+  carregarAlunos(); // Recarrega a tabela para mostrar situacao = "Inativo"
+}</pre>
+            <div class="annotated-note">
+              <strong>Fluxo da inativação em 2 passos:</strong> clicar em "Inativar" na tabela só guarda o RA em <code>raSelecionadoParaInativar</code> e abre o modal. O <code>DELETE</code> só é enviado em <code>confirmarInativacao()</code>, que depois fecha o modal com <code>getInstance().hide()</code> e recarrega a lista.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GABARITO ALUNO-FORMULARIO.JS -->
+      <div id="tab-gab-form" class="tab-pane">
+        <div class="labs-stack">
+          <div class="annotated-item">
+            <div class="annotated-head">
+              <strong>1. Alternância entre modo cadastro e modo edição (L14–L70)</strong>
+              <span class="badge">POST vs PUT</span>
+            </div>
+            <pre class="code-frame">let modoEdicao = false;
+
+async function buscarAlunoPorRa() {
+  const ra = Number(document.getElementById("ra").value);
+  if (!ra) { exibirMensagem("warning", "Informe um RA válido para buscar."); return; }
+  const aluno = await buscarAlunoApi(ra);
+  preencherFormulario(aluno);
+  modoEdicao = true;
+  atualizarModoFormulario();
+}
+
+async function salvarAluno(evento) {
+  evento.preventDefault();
+  const aluno = montarAlunoDoFormulario();
+  if (!validarAluno(aluno)) return;
+
+  if (modoEdicao) {
+    const alunoAtualizado = await atualizarAlunoApi(aluno.ra, aluno);
+    preencherFormulario(alunoAtualizado);
+  } else {
+    const alunoCadastrado = await cadastrarAlunoApi(aluno);
+    preencherFormulario(alunoCadastrado);
+    modoEdicao = true;
+    atualizarModoFormulario();
+  }
+}</pre>
+            <div class="annotated-note">
+              <strong>Conexão com a Aula 10:</strong> Repare que na Aula 09 <code>cadastrarAlunoApi</code> esperava receber o objeto do aluno cadastrado para chamar <code>preencherFormulario(alunoCadastrado)</code>. Na Aula 10 (Oracle), o <code>POST</code> retorna apenas <code>{ mensagem }</code>, então o slide 57 da Aula 11 ensina a fazer um <code>GET /alunos/:ra</code> logo após cadastrar.
+            </div>
+          </div>
+
+          <div class="annotated-item">
+            <div class="annotated-head">
+              <strong>2. Leitura automática do ?ra= na URL (L166–L176)</strong>
+              <span class="badge">URLSearchParams</span>
+            </div>
+            <pre class="code-frame">async function carregarAlunoPelaUrl() {
+  const parametros = new URLSearchParams(window.location.search);
+  const ra = parametros.get("ra");
+  if (ra) {
+    document.getElementById("ra").value = ra;
+    await buscarAlunoPorRa();
+  }
+}
+window.addEventListener("DOMContentLoaded", carregarAlunoPelaUrl);</pre>
+            <div class="annotated-note">
+              <strong>Como funciona:</strong> Quando você clica em "Editar" na listagem, vai para <code>manipular-aluno.html?ra=1</code>. Ao abrir a página, <code>URLSearchParams</code> extrai o <code>1</code> e já dispara o <code>GET /alunos/1</code> ativando o modo edição.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: SIMULADOR FETCH INTERATIVO -->
+    <section id="simulador-fetch" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Simulador Interativo de Fetch API + Sessão.</h2>
+          <p class="section-subtitle">Teste os endpoints de alunos, veja o código <code>fetch()</code> gerado e simule <code>401</code> / <code>403</code>.</p>
+        </div>
+        <span class="badge badge-dark">localhost:3000</span>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <span class="label-caps" style="display: block; margin-bottom: 6px;">Contexto de autenticação (Aula 11)</span>
+        <div class="pill-bar-scroll" style="margin-bottom: 0;">
+          <div class="pill-bar">
+            <button type="button" class="pill-btn active" data-sessao="aberto" onclick="selecionarSessaoSimulador('aberto')">Aula 08/09 (Sem Login)</button>
+            <button type="button" class="pill-btn" data-sessao="deslogado" onclick="selecionarSessaoSimulador('deslogado')">Sem Sessão (401)</button>
+            <button type="button" class="pill-btn" data-sessao="consulta" onclick="selecionarSessaoSimulador('consulta')">Maria (Perfil Consulta)</button>
+            <button type="button" class="pill-btn" data-sessao="admin" onclick="selecionarSessaoSimulador('admin')">João (Perfil Admin)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pill-bar-scroll">
+        <div style="display: flex; gap: 8px; flex-wrap: nowrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(1)">GET /alunos</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(2)">GET ?situacao=Ativo</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(3)">GET /alunos/1</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(4)">GET /alunos/999 (404)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(5)">POST /alunos (201)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(6)">POST Inválido (400)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(7)">PUT /alunos/1</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(8)">DELETE /alunos/1</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="carregarCenarioSimulador(9)">GET /sessao</button>
+        </div>
+      </div>
+
+      <div class="request-bar">
+        <select id="simMetodo" class="field-control" aria-label="Método HTTP">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <input type="text" id="simUrl" class="field-control" value="/alunos" placeholder="/alunos" aria-label="Caminho da rota">
+        <button type="button" class="btn btn-primary" onclick="executarFetchSimulado()">Executar fetch</button>
+      </div>
+
+      <div class="sim-panels">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span class="label-caps">Body JSON enviado (POST / PUT)</span>
+            <span class="label-caps">Ctrl + Enter para enviar</span>
+          </div>
+          <textarea id="simBody" class="field-control" placeholder='{ "ra": 3, "nome": "...", "email": "...", "curso": "...", "semestre": 4, "situacao": "Ativo" }'></textarea>
+
+          <div style="margin-top: 12px;">
+            <span class="label-caps" style="display: block; margin-bottom: 6px;">Chamada fetch() equivalente no api.js</span>
+            <pre id="simCodigoFetch" class="code-frame"></pre>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span id="simStatusBadge" class="badge">Status: 200 OK</span>
+              <span id="simOkBadge" class="badge badge-success">resposta.ok: true</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copiarRespostaSimulador()">Copiar JSON</button>
+          </div>
+          <pre id="simResposta" class="sim-output-pre"></pre>
+          <div id="simRaioX" class="raiox-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: SIMULADO TEÓRICO (12 QUESTÕES) -->
+    <section id="simulado-p3" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Simulado Teórico (12 Questões).</h2>
+          <p class="section-subtitle">Análise de código <code>fetch</code>, pegadinhas de <code>resposta.ok</code>, CORS, OracleDB e Autenticação.</p>
+        </div>
+        <div class="pill-bar-scroll" style="margin-bottom: 0;">
+          <div class="pill-bar" role="tablist" aria-label="Filtrar questões">
+            <button type="button" class="pill-btn active" data-filtro="todas" onclick="filtrarQuestoesP3('todas')">Todas (12)</button>
+            <button type="button" class="pill-btn" data-filtro="fetch" onclick="filtrarQuestoesP3('fetch')">Fetch API (6)</button>
+            <button type="button" class="pill-btn" data-filtro="oracle" onclick="filtrarQuestoesP3('oracle')">OracleDB (3)</button>
+            <button type="button" class="pill-btn" data-filtro="auth" onclick="filtrarQuestoesP3('auth')">Autenticação (3)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="listaQuestoesP3" class="questions-grid"></div>
+    </section>
+
+    <!-- SEÇÃO 5: LABORATÓRIOS PRÁTICOS DE CÓDIGO -->
+    <section id="laboratorios-p3" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Laboratórios Práticos de Código (4 Níveis).</h2>
+          <p class="section-subtitle">Complete as lacunas exatamente como no gabarito da disciplina e pressione Enter ou clique em validar.</p>
+        </div>
+        <span class="badge">250 XP por nível</span>
+      </div>
+
+      <div class="labs-stack">
+        <!-- NÍVEL 1 -->
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Nível 1 (Aula 08/09) — Fetch GET e tratarRespostaApi</h3>
+            <span id="badgePratico1" class="badge">Pendente</span>
+          </div>
+          <p style="font-size: 0.88rem; margin-bottom: 12px;">Complete a função de listagem com filtro opcional e o tratamento de erro HTTP baseado em <code>resposta.ok</code>:</p>
+          <div class="lab-code">
+            <div><input type="text" id="c1_async" class="input-code" style="width: 78px;" placeholder="keyword"> function listarAlunosApi(situacao = "") {</div>
+            <div style="padding-left: 18px;">let url = `${API_BASE_URL}/alunos`;</div>
+            <div style="padding-left: 18px;">if (situacao) url += `?situacao=${<input type="text" id="c1_encode" class="input-code" style="width: 175px;" placeholder="funcao">(situacao)}`;</div>
+            <div style="padding-left: 18px;">const resposta = <input type="text" id="c1_await" class="input-code" style="width: 74px;" placeholder="keyword"> fetch(url);</div>
+            <div style="padding-left: 18px;">return await tratarRespostaApi(resposta);</div>
+            <div>}</div>
+            <div style="margin-top: 8px;">async function tratarRespostaApi(resposta) {</div>
+            <div style="padding-left: 18px;">const dados = await resposta.<input type="text" id="c1_json" class="input-code" style="width: 82px;" placeholder="metodo()">;</div>
+            <div style="padding-left: 18px;">if (!resposta.<input type="text" id="c1_ok" class="input-code" style="width: 55px;" placeholder="prop">) <input type="text" id="c1_throw" class="input-code" style="width: 74px;" placeholder="keyword"> new Error(dados.mensagem);</div>
+            <div style="padding-left: 18px;">return dados;</div>
+            <div>}</div>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="corrigirPraticoP3(1)">Validar Nível 1</button>
+            <div id="msgPratico1" class="feedback-msg"></div>
+          </div>
+        </article>
+
+        <!-- NÍVEL 2 -->
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Nível 2 (Aula 08/09) — POST, PUT e DELETE lógico com Fetch</h3>
+            <span id="badgePratico2" class="badge">Pendente</span>
+          </div>
+          <p style="font-size: 0.88rem; margin-bottom: 12px;">Complete os métodos, o cabeçalho JSON e a serialização do objeto aluno:</p>
+          <div class="lab-code">
+            <div>async function cadastrarAlunoApi(aluno) {</div>
+            <div style="padding-left: 18px;">const resposta = await fetch(`${API_BASE_URL}/alunos`, {</div>
+            <div style="padding-left: 36px;">method: "<input type="text" id="c2_post" class="input-code" style="width: 72px;" placeholder="VERBO">",</div>
+            <div style="padding-left: 36px;">headers: { "Content-Type": "<input type="text" id="c2_ctype" class="input-code" style="width: 165px;" placeholder="mime-type">" },</div>
+            <div style="padding-left: 36px;">body: <input type="text" id="c2_stringify" class="input-code" style="width: 145px;" placeholder="Objeto.metodo">(aluno)</div>
+            <div style="padding-left: 18px;">});</div>
+            <div style="padding-left: 18px;">return await tratarRespostaApi(resposta);</div>
+            <div>}</div>
+            <div style="margin-top: 8px;">await fetch(`${API_BASE_URL}/alunos/${ra}`, { method: "<input type="text" id="c2_put" class="input-code" style="width: 65px;" placeholder="VERBO">", headers: { "Content-Type": "application/json" }, body: JSON.stringify(aluno) });</div>
+            <div>await fetch(`${API_BASE_URL}/alunos/${ra}`, { method: "<input type="text" id="c2_delete" class="input-code" style="width: 82px;" placeholder="VERBO">"});</div>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="corrigirPraticoP3(2)">Validar Nível 2</button>
+            <div id="msgPratico2" class="feedback-msg"></div>
+          </div>
+        </article>
+
+        <!-- NÍVEL 3 -->
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Nível 3 (Aula 08/09) — DOM, Tabela, URLSearchParams e CORS</h3>
+            <span id="badgePratico3" class="badge">Pendente</span>
+          </div>
+          <p style="font-size: 0.88rem; margin-bottom: 12px;">Complete a limpeza da tabela, prevenção do reload no submit, leitura do RA da URL e CORS no Express:</p>
+          <div class="lab-code">
+            <div>function renderizarTabela(alunos) {</div>
+            <div style="padding-left: 18px;">const tabela = document.getElementById("tabelaAlunos");</div>
+            <div style="padding-left: 18px;">tabela.<input type="text" id="c3_inner" class="input-code" style="width: 105px;" placeholder="propriedade"> = "";</div>
+            <div>}</div>
+            <div style="margin-top: 8px;">async function salvarAluno(evento) { evento.<input type="text" id="c3_prevent" class="input-code" style="width: 155px;" placeholder="metodo()">; }</div>
+            <div>const parametros = new <input type="text" id="c3_params" class="input-code" style="width: 165px;" placeholder="Classe">(window.location.search);</div>
+            <div>window.addEventListener("<input type="text" id="c3_dom" class="input-code" style="width: 175px;" placeholder="evento">", carregarAlunos);</div>
+            <div style="margin-top: 8px;">// Backend Express (evita bloqueio entre localhost:5500 e localhost:3000)</div>
+            <div>app.use(<input type="text" id="c3_cors" class="input-code" style="width: 82px;" placeholder="funcao()">);</div>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="corrigirPraticoP3(3)">Validar Nível 3</button>
+            <div id="msgPratico3" class="feedback-msg"></div>
+          </div>
+        </article>
+
+        <!-- NÍVEL 4 -->
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Nível 4 (Aulas 10 e 11) — OracleDB + Cookie de Sessão no Fetch</h3>
+            <span id="badgePratico4" class="badge">Pendente</span>
+          </div>
+          <p style="font-size: 0.88rem; margin-bottom: 12px;">Complete os pontos-chave de persistência Oracle e proteção de rotas com sessão:</p>
+          <div class="lab-code">
+            <div>oracledb.outFormat = oracledb.<input type="text" id="c4_out" class="input-code" style="width: 185px;" placeholder="CONSTANTE">;</div>
+            <div>await conn.execute(sql, binds, { <input type="text" id="c4_commit" class="input-code" style="width: 120px;" placeholder="opcao">: true });</div>
+            <div><input type="text" id="c4_finally" class="input-code" style="width: 82px;" placeholder="bloco"> { if (conn) await conn.close(); }</div>
+            <div style="margin-top: 8px;">// Frontend (api.js da Aula 11) + Status de Login/Permissão</div>
+            <div>const resposta = await fetch(url, { credentials: "<input type="text" id="c4_creds" class="input-code" style="width: 125px;" placeholder="valor">" });</div>
+            <div>// Sem sessão -&gt; HTTP <input type="text" id="c4_401" class="input-code" style="width: 60px;" placeholder="cod"> | Logado sem perfil Admin -&gt; HTTP <input type="text" id="c4_403" class="input-code" style="width: 60px;" placeholder="cod"></div>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="corrigirPraticoP3(4)">Validar Nível 4</button>
+            <div id="msgPratico4" class="feedback-msg"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Introdução às Tecnologias Web · PUC-Campinas</span>
+      <span>Preparatório P3 (Aulas 08 a 11) · Progresso salvo localmente</span>
+    </footer>
+  </main>
+</body>
+</html>

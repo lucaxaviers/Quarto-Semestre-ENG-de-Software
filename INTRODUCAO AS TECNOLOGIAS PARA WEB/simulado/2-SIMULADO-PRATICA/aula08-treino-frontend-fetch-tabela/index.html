@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulado Aula 08 — Tabela Dinâmica e Consumo de API (Fetch)</title>
+  <!-- CSS Externo separado -->
+  <link rel="stylesheet" href="style.css">
+  <!-- JavaScript com defer para garantir que a tabela e botões já existam no DOM -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Catálogo de Músicas — Tabela Dinâmica e Filtro</h2>
+    <p>Exercício para praticar renderização no <code>&lt;tbody&gt;</code>, filtro com <code>.filter()</code> e consumo com <code>fetch()</code>.</p>
+
+    <div class="linha-flex">
+      <!-- Select para escolher o filtro de situação -->
+      <label for="filtroSituacao" style="font-weight: 600; font-size: 14px;">Filtrar:</label>
+      <select id="filtroSituacao">
+        <option value="">Todas as situações</option>
+        <option value="Ativa">Ativa</option>
+        <option value="Inativa">Inativa</option>
+      </select>
+      <button type="button" id="btnFiltrar">Aplicar Filtro</button>
+      <button type="button" id="btnRecarregar">Recarregar Todas</button>
+    </div>
+
+    <!-- Tabela com cabeçalho estático e tbody dinâmico -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Artista</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <!-- O tbody começa vazio e o JavaScript preenche usando .innerHTML -->
+      <tbody id="tabelaMusicas"></tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+      <h3>Console de Testes da API (Fetch):</h3>
+      <div class="linha-flex">
+        <button type="button" id="btnTestarFetch">Listar Músicas da API (GET /musicas)</button>
+      </div>
+      <pre id="saidaApi">// O retorno do fetch aparecerá aqui...</pre>
+    </div>
+  </div>
+
+</body>
+
+</html>

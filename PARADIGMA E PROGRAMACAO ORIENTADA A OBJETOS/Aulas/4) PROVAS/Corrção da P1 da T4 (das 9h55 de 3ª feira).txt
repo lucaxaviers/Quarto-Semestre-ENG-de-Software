@@ -1,0 +1,122 @@
+public class Equipamento implements Cloneable
+{
+    private int codigo;
+    private String identificacao;
+    private Data aquisicao;
+    private float valAquis, valAtual, txDeprec;
+
+    public Equipamento (int     c, String i,   Data a,
+                        float vaq, float  vat, float txd) throws Exception
+    {
+        if (c<=0) throw new Exception ("código inválido");
+        if (i==null || i.equals("")) throw new Exception ("identificação inválida");
+        if (d==null) throw new Exception ("data inválida");
+        if (vaq<0) throw new Exception ("valor de aquisição inválido");
+        if (vat<0) throw new Exception ("valor atual inválido");
+        if (txd<=0 || txd>100) throw new Exception ("taxa de depreciação inválida");
+
+        this.codigo       =c;
+        this.identificacao=i;
+        
+        this.aquisicao=(Data)a.clone();
+
+        this.valAquis=vaq;
+        this.valAtual=val;
+        this.txDeprec=txd;
+    }
+
+    public void valorizar (float valor) throws Exception
+    {
+        if (valor<=0) throw new Exception ("valor inválido");
+        this.valAtual+=valor;
+    }
+
+    public void depreciar (float valor) throws Exception
+    {
+        if (valor<=0 || valor>this.valAtual) throw new Exception ("valor inválido");
+        this.valAtual-=valor;
+    }
+
+    public float calcularDepreciacaoMensal ()
+    {
+        return this.valAtual*this.txDeprec;
+    }
+
+    @Override
+    public String toString ()
+    {
+        return "Código..........: " + this.codigo        + "\n" +
+               "Identificação...: " + this.identificacao + "\n" +
+               "Data Aquisição..: " + this.aquisicao     + "\n" +
+               "Valor Aquisição.: " + this.valAquis      + "\n" +
+               "Valor Atual.....: " + this.valAtual      + "\n" +
+               "Taxa Depreciação: " + this.txDeprec;
+    }
+
+    @Override
+    public boolean equals (Object obj)
+    {
+        if (obj==this) return true;
+        if (obj==null) return false;
+
+        if (obj.getClass() != this.getClass()) return false;
+        Equipamento eqp = (Equipamento)obj;
+
+        if (this.codigo!=eqp.codigo) return false;
+
+        if (!this.identificacao.equals(eqp.identificacao) return false;
+        if (!this.aquisicao    .equals(eqp.aquisicao)     return false;
+
+        if (this.valAquis!=eqp.valAquis) return false;
+        if (this.valAtual!=eqp.valAtual) return false;
+        if (this.txDeprec!=eqp.txDeprec) return false;
+
+        return true;
+    }
+
+    @Override
+    public int hashCode ()
+    {
+        int retorno = 1;
+
+        retorno = retorno*2 + ((Integer)this.codigo).hashCode();
+
+        retorno = retorno*2 + this.identificacao.hashCode();
+        retorno = retorno*2 + this.aquisicao    .hashCode(); 
+
+        retorno = retorno*2 + ((Float)this.valAquis).hashCode();
+        retorno = retorno*2 + ((Float)this.valAtual).hashCode();
+        retorno = retorno*2 + ((Float)this.txDeprec).hashCode(); 
+
+        if (retorno<0) retorno = -retorno;
+        return retorno;
+    }
+
+    // construtor de cópia
+    public Equipamento (Equipamento modelo) throws Exception
+    {
+        if (modelo==null) throw new Exception ("modelo ausente");
+
+        this.codigo        =  modelo.codigo;
+        this.identificacao = modelo.identificacao;
+        this.aquisicao     = modelo.aquisicao;
+        this.valAquis      = modelo.valAquis;
+        this.valAtual      = modelo.valAtual;
+        this.txDeprec      = modelo.txDeprec;
+    }
+
+    @Override
+    public Object clone ()
+    {
+        Equipamento retorno=null;
+
+        try
+        {
+            retorno = new Equipamento (this);
+        }
+        catch (Exception erro)
+        {} // sei que não vai dar erro
+
+        return retorno;
+    }
+}

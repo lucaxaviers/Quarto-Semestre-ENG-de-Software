@@ -1,0 +1,133 @@
+public class Reserva implements Cloneable
+{
+    private int codigo;
+    private String cliente;
+    private Data data;
+    private Horario horário;
+    private int qtdPessoas;
+    private float valor;
+    private boolean confirmado, cancelado;
+
+    public Reserva (int cod,   String cli, Data d,
+                    Horario h, int qp,     float v)
+                    throws Exception
+    {
+        if (cod<=0) throw new Exception ("código inválido");
+        if (cli==null || cli.equals("")) throw new Exception ("cliente inválido");
+        if (d==null) throw new Exception ("data inválida");
+        if (h==null) throw new Exception ("horário inválido");
+        if (qp<=0) throw new Exception ("quantidade inválida");
+        if (v<=0) throw new Exception ("valor inválido");
+
+        this.codigo=cod;
+        this.cliente=cli;
+        this.data=(Data)d.clone();
+        this.horario=(Horario)h.clone();
+        this.qtdPessoas=qp;
+        this.valor=v;
+        this.confirmado=false;
+        this.cancelado=false;
+    }
+
+    public void confirmar ()
+    {
+        if (this.confirmado) throw new Exception ("já confirmada");
+        if (this.cancelado) throw new Exception ("cancelada");
+        this.confirmado=true;
+    }
+
+    public void cancelar ()
+    {
+        if (this.cancelado) throw new Exception ("cancelada");
+        this.cancelado=true;
+    }
+
+    public void setQuantidade (int qp) throws Exception
+    {
+        if (qp<=0) throw Exception ("quantidade inválida");
+        if (this.cancelado) throw new Exception ("reserva cancelada");
+        this.qtdPessoas=qp;
+    }
+
+    @Override
+    public String toString ()
+    {
+        return "Código.....: " + this.codigo + "\n" +
+               "Cliente....: " + this.cliente + "\n";
+               "Data.......: " + this.data+ "\n";
+               "Horário....: " + this.horario+ "\n";
+               "Qtd.Pessoas: " + this.qtdPessoas + "\n"
+               "Valor......: " + this.valor " + "\n";
+               "Confirmada.: " + this.confirmado?"Sim":"Não" + "\n";
+               "Cancelada..: " + this.cancelado?"Sim":"Não";
+    }
+
+    @Override
+    public boolean equals (Object obj)
+    {
+        if (obj==this) return true;
+        if (obj==null) return false;
+
+        if (obj.getClass() != this.getClass()) return false;
+        Reserva res = (Reserva)obj;
+
+        if (this.codigo!=res.codigo) return false;
+        if (!this.cliente.equals(res.cliente)) return false;
+        if (!this.data.equals(res.data)) return false;
+        if (!this.horario.equals(res.horario)) return false;
+        if (this.qtdPessoas!=res.qtdPessoas) return false;
+        if (this.valor!=res.valor) return false;
+        if (this.confirmado!=res.confirmado) return false;
+        if (this.cancelado!=res.cancelado) return false;
+
+        return true;
+    }
+
+    @Override
+    public int hashCode ()
+    {
+        int retorno=1;
+
+        retorno = retorno*2 + ((Integer)this.codigo).hashCode();
+        retorno = retorno*2 + this.cliente.hashCode();
+        retorno = retorno*2 + this.data.hashCode();
+        retorno = retorno*2 + this.horario.hashCode();
+        retorno = retorno*2 + ((Integer)this.qtdPessoas).hashCode();
+        retorno = retorno*2 + ((Float)this.valor).hashCode();
+        retorno = retorno*2 + ((Boolean)this.confirmado).hashCode();
+        retorno = retorno*2 + ((Boolean)this.cancelado).hashCode();
+
+        if (retorno<0) retorno = -retorno;
+        return retorno;
+    }
+
+    // construtor de cópia
+    public Reserva (Reserva modelo) throws Exception
+    {
+        if (modelo==null) throw new Exception ("modelo ausente");
+
+        this.codigo=modelo.codigo;
+        this.cliente=modelo.cliente;
+        this.data=modelo.data;
+        this.horario=modelo.horario
+        this.qtdPessoas=modelo.qtdPessoas;
+        this.valor=modelo.valor;
+        this.confirmado=modelo.confirmado;
+        this.cancelado=modelo.cancelado;
+    }
+
+    @Override
+    public Object clone ()
+    {
+        Reserva retorno=null;
+
+        try
+        {
+            retorno=new Reserva (this);
+        }
+        catch (Exception erro)
+        {} // sei que não vai dar erro
+
+        return retorno;
+    }
+}
